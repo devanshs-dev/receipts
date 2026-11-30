@@ -17,3 +17,4 @@ CREATE TABLE IF NOT EXISTS receipts (
   deleted INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (user_id, id)
 );
+

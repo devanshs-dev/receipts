@@ -1,0 +1,9 @@
+*{box-sizing:border-box}
+body{width:340px;margin:0;padding:14px;font:14px/1.4 system-ui,sans-serif;background:#fffbe6;color:#111}
+h1{margin:0 0 8px;font-size:20px;letter-spacing:-.5px}h1 span{color:#1a2be0}
+label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin:8px 0 2px}
+input,textarea{width:100%;padding:7px 8px;border:2px solid #111;border-radius:8px;font:inherit;background:#fff}
+textarea{resize:vertical}
+.btn{margin-top:10px;width:100%;padding:9px;border:2px solid #111;border-radius:10px;background:#ffe23d;font:700 14px system-ui;cursor:pointer}
+.btn.alt{background:#fff}.btn:disabled{opacity:.5;cursor:wait}
+.msg{font-size:12px;margin:4px 0}.msg.err{color:#c00}.msg.ok{color:#087f3c;font-weight:700}

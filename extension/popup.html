@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head>
+<body>
+<h1>receipts<span>.</span></h1>
+<div id="msg" class="msg">loading…</div>
+<div id="signin" hidden><p>sign in on the site first, then come back.</p><button id="openSite" class="btn">open receipts.</button></div>
+<form id="f" hidden>
+  <label>company<input id="company" required></label>
+  <label>role<input id="role" required></label>
+  <label>location<input id="location"></label>
+  <label>via<input id="platform"></label>
+  <label>job text (what the page said)<textarea id="jd" rows="5"></textarea></label>
+  <button type="button" id="ai" class="btn alt">✨ AI fill from the text</button>
+  <button type="submit" class="btn">save receipt</button>
+</form>
+<script src="popup.js"></script>
+</body></html>

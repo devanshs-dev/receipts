@@ -74,7 +74,7 @@ export async function onRequestPost({ request, env }) {
 
   // same-site only
   const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin) return json({ error: "forbidden" }, 403);
+  if (origin && origin !== new URL(request.url).origin && !origin.startsWith("chrome-extension://")) return json({ error: "forbidden" }, 403);
 
   // best-effort rate limit: 12 requests / 10 min / IP
   const ip = request.headers.get("cf-connecting-ip") || "x";

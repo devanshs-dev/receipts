@@ -90,7 +90,7 @@ export async function onRequestPost({ request, env }) {
   const jd = String(body.jd || "").slice(0, MAX_JD);
   let url = String(body.url || "").slice(0, 500);
   if (!/^https:\/\//i.test(url)) url = "";
-  if (!jd && !url) return json({ error: "empty" }, 400);
+  if (jd.trim().length < 80) return json({ error: "jd_required" }, 400);
 
   try {
     const text = await callModel(c.p, c.key, env, buildPrompt(url, jd));

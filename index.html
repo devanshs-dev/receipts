@@ -459,7 +459,7 @@ $("delBtn").onclick=async()=>{if(!editing)return;lastDel=editing;closeOv("formOv
 
 $("aiBtn").onclick=async()=>{
   const jd=$("jd").value.trim(),url=$("url").value.trim();
-  if(!jd&&!url){$("aiMsg").textContent="paste the JD text first (links alone don't say much)";return}
+  if(jd.length<80){$("aiMsg").textContent="paste the full JD text first. a link alone isn't enough, the AI can't open job pages";return}
   $("aiBtn").disabled=true;$("aiBox").classList.add("busy");$("aiMsg").textContent="reading the JD so you don't have to…";
   try{
     let j;

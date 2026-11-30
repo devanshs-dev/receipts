@@ -18,3 +18,4 @@ CREATE TABLE IF NOT EXISTS receipts (
   PRIMARY KEY (user_id, id)
 );
 
+

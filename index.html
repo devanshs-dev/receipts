@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>receipts. job tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, playful gen z energy on top of a tool that's calm and fast mid-call.
+   IDEA: a job-hunt till. every application is a printed receipt; a receipt printer on top prints each one, status changes slam a rubber stamp.
+   PICTURE: a chunky printer feeding paper, a wall of tilting torn receipts with barcodes, sticky-note nudges, an incoming-call cheat sheet.
+   COLOUR and TYPE: electric blue ground with dot grid, white paper, sticker yellow, stamp inks; Unbounded + DM Sans + JetBrains Mono + Caveat handwriting.
+   LAYOUT: hero (title left, printer right) → ticker → stub stats + pipeline → sticky nudges → filters → receipt wall. */
+:root{color-scheme:light dark;
+--bg:light-dark(#2338ff,#080c33);--bg2:light-dark(#1b2de6,#10175a);--dotc:light-dark(rgba(255,255,255,.13),rgba(255,255,255,.07));
+--paper:light-dark(#ffffff,#f3f3ee);--pink:#ff8ad8;
+--ink:#121433;--soft:#5d6290;--line:#e3e5f3;--y:#ffe23d;--yink:#1a1600;
+--applied:#2338ff;--call:#ff6a00;--interview:#a62bff;--offer:#0a9e5f;--rejected:#ff2d55;
+--shadow:0 22px 40px -20px rgba(0,0,30,.7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg) radial-gradient(var(--dotc) 1.2px,transparent 1.3px) 0 0/24px 24px;color:#fff;font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.mono{font-family:"JetBrains Mono",monospace}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(24px,5vw,56px) 0 clamp(36px,5vw,60px)}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px Unbounded,sans-serif;margin-bottom:clamp(18px,3vw,34px)}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--y);display:grid;place-items:center;color:var(--yink);font-style:normal;transform:rotate(-8deg)}
+h1{font:900 clamp(44px,8.4vw,104px)/.9 Unbounded,sans-serif;letter-spacing:-.04em;margin:0;text-wrap:balance}
+h1 .hl{display:inline-block;background:var(--y);color:var(--yink);padding:0 .12em;border-radius:.12em;transform:rotate(-2deg);margin-top:.06em}
+.lead{font-size:clamp(17px,2vw,20px);color:#dfe3ff;max-width:34em;margin:20px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:2.5px solid transparent;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;transition:transform .12s,box-shadow .12s}
+.btn.y{background:var(--y);color:var(--yink);box-shadow:0 5px 0 #a88f00}
+.btn.y:hover{transform:translateY(-2px);box-shadow:0 7px 0 #a88f00}
+.btn.y:active{transform:translateY(4px);box-shadow:0 1px 0 #a88f00}
+.btn.w{background:#fff;color:#1a2be0;box-shadow:0 5px 0 #0d1aa8}
+.btn.w:active{transform:translateY(4px);box-shadow:0 1px 0 #0d1aa8}
+.btn.pl{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.red{background:transparent;color:var(--rejected);border-color:var(--rejected)}
+.btn.big{min-height:58px;font-size:17px;padding:0 26px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--rejected);animation:pulse 1.5s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,45,85,.7)}70%{box-shadow:0 0 0 12px rgba(255,45,85,0)}100%{box-shadow:0 0 0 0 rgba(255,45,85,0)}}
+.kbd{font:600 12px "JetBrains Mono";opacity:.7;border:1.5px solid currentColor;border-radius:6px;padding:1px 5px}
+/* printer */
+.pr{position:relative;width:min(100%,400px);margin-inline:auto;padding-top:8px}
+.pbody{position:relative;z-index:2;background:linear-gradient(#ffffff,#dfe2f2);border-radius:26px 26px 18px 18px;padding:18px 20px 26px;box-shadow:0 10px 0 #b6bad6,0 30px 50px -18px rgba(0,0,40,.8),inset 0 2px 0 #fff;color:var(--ink)}
+.ptop{display:flex;align-items:center;gap:10px}
+.lcd{flex:1;background:#12301f;color:#6dff9c;border-radius:10px;padding:10px 12px;font:700 15px/1.2 "JetBrains Mono",monospace;letter-spacing:.06em;box-shadow:inset 0 3px 8px rgba(0,0,0,.6);text-shadow:0 0 8px rgba(109,255,156,.7);white-space:nowrap;overflow:hidden;min-height:40px}
+.lcd span{display:inline-block;animation:lcdIn .4s}
+@keyframes lcdIn{from{transform:translateY(100%);opacity:0}}
+.leds{display:flex;gap:6px}.leds i{width:10px;height:10px;border-radius:50%;background:#c6c9de}
+.leds i.on{background:#24e07a;box-shadow:0 0 8px #24e07a}.leds i.r{background:var(--rejected);box-shadow:0 0 8px var(--rejected);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.pbtn{margin-top:14px;width:100%;min-height:48px;border:0;border-radius:14px;background:var(--y);color:var(--yink);font:800 15px Unbounded,sans-serif;box-shadow:0 5px 0 #a88f00}
+.pbtn:active{transform:translateY(4px);box-shadow:0 1px 0 #a88f00}
+.slot{position:absolute;left:14%;right:14%;bottom:8px;height:10px;border-radius:6px;background:#1b1e3a;box-shadow:inset 0 3px 4px #000}
+.feed{position:relative;z-index:1;margin:-14px 17% 0;height:240px;overflow:hidden}
+.paper{background:var(--paper);color:var(--ink);padding:26px 16px 22px;font:13px/1.7 "JetBrains Mono",monospace;box-shadow:var(--shadow);transform:translateY(0);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 9px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 9px) no-repeat;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 9px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 9px) no-repeat}
+.paper.printing{animation:printOut 1.6s steps(14) both}
+@keyframes printOut{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+.paper .pc{font:800 17px/1.15 Unbounded,sans-serif;margin:4px 0 6px;overflow-wrap:anywhere}
+.paper .dl{border-top:1px dashed #c9cce0;display:flex;justify-content:space-between;gap:8px}
+.sticker{position:absolute;z-index:3;font:700 22px/1 Caveat,cursive;padding:8px 14px;border-radius:999px;box-shadow:0 6px 14px -6px rgba(0,0,0,.5);white-space:nowrap}
+.s1{top:-6px;right:-14px;background:var(--pink);color:#3d0029;transform:rotate(10deg);animation:bob 3s ease-in-out infinite}
+.s2{bottom:56px;left:-18px;background:#7dffb1;color:#00331a;transform:rotate(-9deg);animation:bob 3.4s ease-in-out .6s infinite}
+@keyframes bob{50%{translate:0 -6px}}
+/* ticker */
+.ticker{background:var(--y);color:var(--yink);overflow:hidden;border-block:3px solid var(--yink);transform:rotate(-1.2deg);margin:0 -2vw;box-shadow:0 10px 0 rgba(0,0,0,.15)}
+.track{display:flex;width:max-content;animation:marq 26s linear infinite}
+.track span{font:800 clamp(18px,2.6vw,26px)/1 Unbounded,sans-serif;padding:14px 20px;white-space:nowrap}
+.track span b{color:var(--applied)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* stats */
+section.band{padding:clamp(34px,5vw,60px) 0 0}
+.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.sh h2{font:800 clamp(24px,3.4vw,34px)/1.1 Unbounded,sans-serif;margin:0}
+.sh p{margin:0;color:#cfd4ff}
+.stubs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stub{position:relative;background:#fff;color:var(--ink);border-radius:16px;padding:16px 18px 14px;overflow:hidden;
+  -webkit-mask:radial-gradient(circle 10px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 10px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat}
+.stub b{display:block;font:900 clamp(34px,5vw,52px)/1 Unbounded,sans-serif;letter-spacing:-.03em}
+.stub span{display:block;margin-top:10px;padding-top:8px;border-top:2px dashed var(--line);font-weight:700;color:var(--soft);font-size:14px}
+.stub::after{content:"";position:absolute;right:14px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.pipe{margin-top:16px;background:var(--bg2);border-radius:18px;padding:16px}
+.pbar{display:flex;height:34px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.1)}
+.pbar div{background:var(--c);transition:flex-grow .8s cubic-bezier(.2,.9,.2,1.2);min-width:0}
+.plg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:#dfe3ff}
+.plg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+/* nudges */
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;padding-top:8px}
+.note{position:relative;background:#fff27a;color:#2b2400;padding:22px 18px 16px;box-shadow:0 14px 22px -12px rgba(0,0,0,.6);transform:rotate(var(--rot));animation:drop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*70ms)}
+.note:nth-child(3n+2){background:#ffb6e6}.note:nth-child(3n){background:#9dfcc4}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;translate:-50% 0;background:rgba(255,255,255,.55);transform:rotate(-3deg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.note h4{font:700 27px/1 Caveat,cursive;margin:0 0 6px}
+.note p{margin:0 0 12px;font-size:15px}
+.note .nb{display:flex;gap:8px}
+.note button{min-height:38px;border-radius:999px;border:2px solid currentColor;background:transparent;padding:0 12px;font-weight:700;font-size:14px}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) rotate(calc(var(--rot)*-3))}}
+.allgood{font:700 26px Caveat,cursive;color:#dfe3ff;margin:0}
+/* toolbar */
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0 22px}
+.search{flex:1 1 240px;min-height:50px;border-radius:999px;border:0;padding:0 20px;background:#fff;color:var(--ink);font-size:16px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:2.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:700;font-size:15px;transition:background .2s,color .2s}
+.chip[aria-pressed=true]{background:#fff;color:var(--c,#1a2be0);border-color:#fff}
+.chip em{font-style:normal;opacity:.65;margin-left:4px}
+/* receipts */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px 22px;padding:6px 0 30px;perspective:1100px}
+.rc{position:relative;background:var(--paper);color:var(--ink);border:0;text-align:left;padding:20px 18px 30px;border-radius:4px 4px 0 0;box-shadow:var(--shadow);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--tilt,0deg));transition:transform .25s ease,box-shadow .25s;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat}
+.rc:hover{--tilt:0deg;box-shadow:0 34px 50px -22px rgba(0,0,30,.85)}
+.rc.in{animation:cardIn .55s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) rotate(-4deg) scale(.94)}}
+.rc.print{animation:cardPrint 1.3s steps(12) both}
+@keyframes cardPrint{from{clip-path:inset(0 0 100% 0);transform:translateY(-40px)}to{clip-path:inset(0 0 0 0)}}
+.rc .top{display:flex;justify-content:space-between;font:600 12px/1 "JetBrains Mono",monospace;color:var(--soft)}
+.rc h3{font:800 22px/1.12 Unbounded,sans-serif;margin:14px 0 4px;padding-right:76px;overflow-wrap:anywhere}
+.rc .role{margin:0 0 14px;color:var(--soft);font-weight:600;font-size:15px}
+.li{display:flex;justify-content:space-between;gap:10px;font:400 13px/2 "JetBrains Mono",monospace;border-top:1px dashed var(--line)}
+.li b{font-weight:700;white-space:nowrap}
+.bc{display:flex;align-items:flex-end;gap:1.5px;height:30px;margin-top:12px}
+.bc i{display:block;background:var(--ink);height:100%}
+.bcn{font:600 11px "JetBrains Mono";color:var(--soft);letter-spacing:.2em;margin-top:3px}
+.stamp{position:absolute;top:44px;right:10px;transform:rotate(12deg);font:900 12px/1 Unbounded,sans-serif;text-transform:uppercase;padding:7px 8px;border:3px double currentColor;border-radius:7px;mix-blend-mode:multiply;opacity:.88;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stamp.slam{animation:slam .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes slam{0%{transform:rotate(30deg) scale(3.2);opacity:0}60%{opacity:1}100%{transform:rotate(12deg) scale(1)}}
+.shake{animation:shake .35s .25s}
+@keyframes shake{25%{translate:-3px 2px}50%{translate:3px -2px}75%{translate:-2px 1px}}
+.tagx{display:inline-block;margin:10px 6px 0 0;font-size:12.5px;font-weight:700;background:#eef0fb;padding:3px 10px;border-radius:999px}
+.tagx.g{background:#ffe1e8;color:#b0002a}
+/* empty */
+.empty{grid-column:1/-1;text-align:center;padding:clamp(20px,4vw,40px) 0 20px}
+.empty h3{font:800 clamp(24px,4vw,34px)/1.1 Unbounded,sans-serif;margin:0 0 8px}
+.empty p{color:#dfe3ff;margin:0 auto 20px;max-width:32em}
+.foot{border-top:2px dashed rgba(255,255,255,.25);color:#cfd4ff;font-size:14px;padding:18px 0 40px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
+.foot button{background:none;border:0;color:#fff;text-decoration:underline;min-height:44px;font-weight:600}
+/* modals */
+.ov{position:fixed;inset:0;background:rgba(4,6,30,.72);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto;z-index:20}
+.ov.open{display:flex;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{position:relative;background:#fff;color:var(--ink);width:100%;max-width:740px;border-radius:24px;padding:clamp(18px,4vw,34px);box-shadow:var(--shadow);animation:up .35s cubic-bezier(.2,1.2,.4,1)}
+@keyframes up{from{transform:translateY(40px) scale(.97);opacity:0}}
+.sheet h2{font:800 26px/1.1 Unbounded,sans-serif;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 18px;font-size:15px}
+.step{display:flex;gap:10px;align-items:center;font:700 14px "DM Sans";margin:18px 0 10px;color:var(--applied)}
+.step i{font:800 13px Unbounded;font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--applied);color:#fff;display:grid;place-items:center}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f .full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+input,select,textarea{width:100%;min-height:46px;border-radius:12px;border:2px solid var(--line);background:#f7f8ff;color:var(--ink);padding:10px 12px;font-size:16px;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--applied);outline:0}
+textarea{min-height:90px;resize:vertical}
+.ai{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#f0f2ff;border-radius:14px;padding:12px}
+.aimsg{font-size:14px;color:var(--soft);flex:1 1 200px}
+.spin{width:18px;height:18px;border:3px solid rgba(0,0,0,.2);border-top-color:var(--yink);border-radius:50%;animation:sp .7s linear infinite;display:none}
+.busy .spin{display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.filled{animation:glow 1s}
+@keyframes glow{0%{background:#fff4a8;border-color:var(--y)}}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.row .sp{flex:1}
+/* call mode */
+#callOv{background:radial-gradient(circle at 50% 0,#2b1a6b,#06081f 70%);backdrop-filter:none}
+.callwrap{width:100%;max-width:880px;color:#fff;animation:up .35s}
+.ring{position:relative;width:86px;height:86px;margin:6px auto 30px;border-radius:50%;background:var(--offer);display:grid;place-items:center}
+.ring::before,.ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--offer);animation:ripple 1.8s infinite}
+.ring::after{animation-delay:.9s}
+@keyframes ripple{to{transform:scale(2.1);opacity:0}}
+.ring svg{width:38px;animation:wig 1.2s infinite}
+@keyframes wig{0%,40%,100%{rotate:0}10%{rotate:-14deg}20%{rotate:14deg}30%{rotate:-8deg}}
+.ctitle{text-align:center;font:800 clamp(22px,4vw,30px) Unbounded,sans-serif;margin:0}
+.csub{text-align:center;color:#bfc4ff;margin:6px 0 18px}
+.cin{font:800 clamp(22px,5vw,36px)/1.2 Unbounded,sans-serif;background:#fff;color:var(--ink);border:0;border-radius:20px;min-height:72px;padding:10px 22px;text-align:center}
+.alts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.alts button{min-height:40px;border-radius:999px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;padding:0 14px;font-weight:700}
+.alts button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.creceipt{background:var(--paper);color:var(--ink);padding:clamp(20px,4vw,34px);border-radius:6px 6px 0 0;margin-top:8px;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/20px 12px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/20px 12px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat}
+.creceipt.print{animation:cardPrint 1s steps(10) both}
+.creceipt h3{font:900 clamp(30px,6vw,52px)/1 Unbounded,sans-serif;margin:0 0 8px;letter-spacing:-.03em;overflow-wrap:anywhere}
+.creceipt .meta{color:var(--soft);font-weight:600;margin:0 0 16px}
+.sbtns{display:flex;gap:8px;flex-wrap:wrap}
+.sbtns button{min-height:42px;border-radius:999px;border:2.5px solid var(--c);background:#fff;color:var(--c);padding:0 14px;font-weight:700}
+.sbtns button[aria-pressed=true]{background:var(--c);color:#fff}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.blk{border-top:2px dashed var(--line);padding:14px 0}
+.blk.full{grid-column:1/-1}
+.blk h4{margin:0 0 6px;font:700 22px/1 Caveat,cursive;color:var(--applied)}
+.blk p{margin:0;font-size:17px;white-space:pre-wrap}
+.blk ul{margin:0;padding-left:20px;font-size:17px}
+.blk li{margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:#fff;color:var(--ink);padding:10px 10px 10px 20px;border-radius:999px;display:none;gap:12px;align-items:center;z-index:40;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);font-weight:600;animation:up .3s}
+.toast button{background:var(--y);color:var(--yink);border:0;border-radius:999px;min-height:38px;padding:0 16px;font-weight:700}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.pr{max-width:360px}.stubs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.f,.cg{grid-template-columns:1fr}.cta .btn{flex:1 1 100%}.s2{left:-4px}.s1{right:-4px}.feed{height:200px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="brand"><i>r</i>receipts.</div>
+      <h1>keep the <span class="hl">receipts.</span></h1>
+      <p class="lead">every job you apply to, printed and saved: the JD, what you wrote, and where it's at. when a recruiter calls, type their name and you're instantly in the loop. no more "uhh which role was this?"</p>
+      <div class="cta">
+        <button class="btn y big" id="addBtn">+ print a new receipt</button>
+        <button class="btn w big" id="callBtn"><span class="dot"></span> I'm on a call <span class="kbd">⌘K</span></button>
+      </div>
+    </div>
+    <div class="pr" aria-hidden="true">
+      <span class="sticker s1">no more blanking</span>
+      <span class="sticker s2">ur doing great</span>
+      <div class="pbody">
+        <div class="ptop"><div class="lcd" id="lcd"><span>READY_</span></div><div class="leds"><i class="on"></i><i></i><i id="led3"></i></div></div>
+        <button class="pbtn" id="pBtn" tabindex="-1">PRINT RECEIPT</button>
+        <div class="slot"></div>
+      </div>
+      <div class="feed"><div class="paper" id="paper"></div></div>
+    </div>
+  </section>
+</div>
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<div class="wrap">
+  <section class="band">
+    <div class="sh"><h2>the tally</h2><p id="tallySub">your hunt so far</p></div>
+    <div class="stubs" id="stubs"></div>
+    <div class="pipe"><div class="pbar" id="pbar"></div><div class="plg" id="plg"></div></div>
+  </section>
+  <section class="band">
+    <div class="sh"><h2>nudges</h2><p>follow-ups that are due</p></div>
+    <div class="notes" id="notes"></div>
+  </section>
+  <section class="band">
+    <div class="sh"><h2>the receipt wall</h2><p>tap one to open or edit</p></div>
+    <div class="bar">
+      <input class="search" id="q" type="search" placeholder="search company, role, platform…" aria-label="Search applications">
+      <div class="chips" id="chips"></div>
+    </div>
+    <main id="grid" class="grid"></main>
+  </section>
+  <div class="foot"><span id="where">saved on this device</span>·<button id="copyBk">copy backup</button></div>
+</div>
+
+<div class="ov" id="formOv" role="dialog" aria-modal="true" aria-labelledby="fTitle">
+  <form class="sheet" id="form">
+    <h2 id="fTitle">print a new receipt</h2>
+    <p class="sub">paste it, auto-fill it, save it. 30 seconds now saves you on the call later.</p>
+    <div class="step"><i>1</i> drop the job</div>
+    <div class="f">
+      <div class="full"><label for="url">job link</label><input id="url" type="url" placeholder="https://www.linkedin.com/jobs/view/…"></div>
+      <div class="full"><label for="jd">job description (paste the full text)</label><textarea id="jd" rows="5" placeholder="copy the JD from the job page and paste here. it stays saved even if they take the post down"></textarea></div>
+      <div class="full ai" id="aiBox"><button type="button" class="btn y" id="aiBtn"><span class="spin"></span>auto-fill with AI</button><span class="aimsg" id="aiMsg">pulls the company, role, a 10-sec summary and talking points</span></div>
+    </div>
+    <div class="step"><i>2</i> the details</div>
+    <div class="f">
+      <div><label for="company">company *</label><input id="company" required></div>
+      <div><label for="role">role *</label><input id="role" required></div>
+      <div><label for="platform">applied via</label><select id="platform"></select></div>
+      <div><label for="location">location / mode</label><input id="location" placeholder="Gurugram · hybrid"></div>
+      <div><label for="applied">applied on</label><input id="applied" type="date"></div>
+      <div><label for="status">status</label><select id="status"></select></div>
+      <div><label for="follow">nudge me on</label><input id="follow" type="date"></div>
+      <div><label for="contact">recruiter / contact</label><input id="contact" placeholder="name, email or phone"></div>
+      <div class="full"><label for="summary">JD in 10 seconds</label><textarea id="summary" rows="3"></textarea></div>
+      <div class="full"><label for="points">talking points (one per line)</label><textarea id="points" rows="3"></textarea></div>
+    </div>
+    <div class="step"><i>3</i> your side</div>
+    <div class="f">
+      <div class="full"><label for="wrote">what I wrote when applying</label><textarea id="wrote" rows="4" placeholder="cover note, answers to their questions, which resume version…"></textarea></div>
+      <div class="full"><label for="notes2">notes</label><textarea id="notes2" rows="2" placeholder="call notes, salary talk, vibes…"></textarea></div>
+    </div>
+    <div class="row"><button type="button" class="btn red" id="delBtn">delete</button><span class="sp"></span><button type="button" class="btn pl" id="cancelBtn">cancel</button><button class="btn y" type="submit">save + print</button></div>
+  </form>
+</div>
+
+<div class="ov" id="callOv" role="dialog" aria-modal="true" aria-label="Call mode">
+  <div class="callwrap">
+    <div class="row" style="margin:0"><span class="sp"></span><button class="btn pl" id="callClose">close · esc</button></div>
+    <div class="ring"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></div>
+    <p class="ctitle">incoming call</p>
+    <p class="csub">stay calm. type who's calling, your cheat sheet prints below.</p>
+    <input class="cin" id="cq" placeholder="company name…" aria-label="Company name" autocomplete="off">
+    <div class="alts" id="alts"></div>
+    <div id="callOut"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo">undo</button></div>
+
+<script>
+{
+const ST=[["applied","applied"],["call","they called"],["interview","interview"],["offer","offer"],["rejected","rejected"]];
+const SL=Object.fromEntries(ST);
+const PF=["LinkedIn","Naukri","Internshala","Indeed","Wellfound","Unstop","Instahyre","Cutshort","Company site","Referral","Other"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const today=()=>new Date().toLocaleDateString("en-CA");
+const addDays=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return x.toLocaleDateString("en-CA")};
+const days=d=>Math.round((new Date(today()+"T12:00:00")-new Date(d+"T12:00:00"))/864e5);
+const ago=d=>{if(!d)return"";const n=days(d);return n<=0?"today":n===1?"yesterday":n+"d ago"};
+const nice=d=>d?new Date(d+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"—";
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const detect=u=>{try{const h=new URL(u).hostname;const m=[["linkedin","LinkedIn"],["naukri","Naukri"],["internshala","Internshala"],["indeed","Indeed"],["wellfound","Wellfound"],["angel.co","Wellfound"],["unstop","Unstop"],["instahyre","Instahyre"],["cutshort","Cutshort"]].find(([k])=>h.includes(k));return m?m[1]:"Company site"}catch{return""}};
+const ghosting=a=>a.status==="applied"&&a.applied&&days(a.applied)>=21;
+const active=a=>["applied","call","interview"].includes(a.status);
+const dueList=()=>items.filter(a=>a.follow&&a.follow<=today()&&active(a)).sort((a,b)=>a.follow.localeCompare(b.follow));
+
+let paperKey=null,items=[],filter="all",editing=null,mode="local",col=null,lastDel=null,sampleFn=null,justSaved=null,slamId=null,animateGrid=true;
+const LK="receipts.v1";
+const loadLocal=()=>{try{return JSON.parse(localStorage.getItem(LK)||"[]")}catch{return[]}};
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(items))}catch{}};
+
+async function persist(a){
+  if(mode==="cloud"){try{await col.doc(a.id).set(JSON.parse(JSON.stringify(a)));return}catch(e){if(e&&e.code==="invalid_argument"){mode="local";setWhere()}else toast("couldn't sync, kept on this device")}}
+  const i=items.findIndex(x=>x.id===a.id);i>-1?items[i]=a:items.push(a);saveLocal();render();
+}
+async function unpersist(id){
+  if(mode==="cloud"){try{await col.doc(id).delete();return}catch{}}
+  items=items.filter(x=>x.id!==id);saveLocal();render();
+}
+function setWhere(){$("where").textContent=mode==="cloud"?"synced to your account · private to you · phone + laptop":"saved on this device only"}
+
+/* ticker */
+const TK=["applied","→","they called","→","interview","→","<b>offer</b>","✦","keep the receipts","✦","never blank on a call","✦","the JD lives here now","✦"];
+$("track").innerHTML=[...TK,...TK].map(t=>`<span>${t}</span>`).join("");
+
+/* printer */
+let lcdMsgs=["READY_"],lcdI=0;
+function lcdTick(){const el=$("lcd");lcdI=(lcdI+1)%lcdMsgs.length;el.innerHTML="";const s=document.createElement("span");s.textContent=lcdMsgs[lcdI];el.appendChild(s)}
+setInterval(lcdTick,2600);
+function paperFor(a,anim){
+  const p=$("paper");
+  const rows=a?[["ROLE",a.role],["VIA",a.platform||"—"],["DATE",nice(a.applied)],["STATUS",SL[a.status]||a.status]]:[["ROLE","your dream job"],["VIA","anywhere"],["DATE",nice(today())],["STATUS","manifesting"]];
+  p.innerHTML=`<div style="text-align:center">*** RECEIPTS. ***<br>job hunt till #${esc(String(items.length).padStart(3,"0"))}</div><div class="pc">${esc(a?a.company:"print your first receipt")}</div>${rows.map(([k,v])=>`<div class="dl"><span>${k}</span><b>${esc(String(v).slice(0,22))}</b></div>`).join("")}<div style="text-align:center;margin-top:8px">thank u, next ✶</div>`;
+  if(anim&&!RM){p.classList.remove("printing");void p.offsetWidth;p.classList.add("printing");const l=$("led3");l.className="r";setTimeout(()=>l.className="",1700)}
+}
+$("pBtn").onclick=()=>openForm();
+
+/* count up */
+function countUp(el,to){const from=+el.dataset.v||0;el.dataset.v=to;if(RM||from===to){el.textContent=to;return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(to-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+function tally(){
+  const n=s=>items.filter(a=>a.status===s).length;
+  const S=[["sent",items.length,"apps sent","--applied"],["calls",n("call")+n("interview"),"calls + interviews","--call"],["offers",n("offer"),"offers","--offer"],["due",dueList().length,"follow-ups due","--rejected"]];
+  if(!$("stubs").children.length)$("stubs").innerHTML=S.map(([k,,l,c])=>`<div class="stub" style="--c:var(${c})"><b id="st-${k}" data-v="0">0</b><span>${l}</span></div>`).join("");
+  S.forEach(([k,v])=>countUp($("st-"+k),v));
+  const resp=items.length?Math.round((n("call")+n("interview")+n("offer")+n("rejected"))/items.length*100):0;
+  $("tallySub").textContent=items.length?`${resp}% heard back so far`:"your hunt so far";
+  $("pbar").innerHTML=ST.map(([k])=>`<div style="--c:var(--${k});flex-grow:${n(k)}" title="${SL[k]}"></div>`).join("")+(items.length?"":`<div style="flex-grow:1;background:transparent"></div>`);
+  $("plg").innerHTML=ST.map(([k,l])=>`<span style="--c:var(--${k})">${l} · ${n(k)}</span>`).join("");
+  lcdMsgs=["READY_",`APPS SENT ${String(items.length).padStart(3,"0")}`,`CALLS ${String(n("call")+n("interview")).padStart(2,"0")}`,`FOLLOW-UPS ${String(dueList().length).padStart(2,"0")}`,"STAY DELULU","HIRED SOON?"];
+}
+function nudges(){
+  const due=dueList();
+  $("notes").innerHTML=due.length?due.map((a,i)=>`<div class="note" style="--i:${i};--rot:${(hash(a.id)%7-3)*.8}deg"><h4>${esc(a.company)}</h4><p>${a.status==="interview"?"interview stage. prep + send a thank-you.":`${esc(a.role)}. quiet since ${esc(nice(a.applied))}, slide a follow-up.`}</p><div class="nb"><button data-done="${esc(a.id)}">done ✓</button><button data-snooze="${esc(a.id)}">snooze 3d</button></div></div>`).join(""):`<p class="allgood">all caught up. nothing to chase today ✌</p>`;
+}
+function chips(){
+  const c=s=>s==="all"?items.length:items.filter(a=>a.status===s).length;
+  $("chips").innerHTML=[["all","all"],...ST].map(([k,l])=>`<button class="chip" data-f="${k}" style="--c:${k==="all"?"#1a2be0":"var(--"+k+")"}" aria-pressed="${filter===k}">${l}<em>${c(k)}</em></button>`).join("");
+}
+function barcode(id){let h=hash(id),out="";for(let i=0;i<34;i++){h=(h*1103515245+12345)>>>0;const w=1+(h>>>16)%4;out+=`<i style="width:${w}px;${i%7===3?"height:80%":""}"></i>`}return out}
+function card(a,i){
+  const cls=["rc"];if(a.id===justSaved)cls.push("print");else if(animateGrid)cls.push("in");
+  return `<button class="${cls.join(" ")}" data-id="${esc(a.id)}" style="--i:${Math.min(i,12)};--tilt:${(hash(a.id)%5-2)*.6}deg">
+  <div class="top"><span>via ${esc(a.platform||"—")}</span><span>#${esc(a.id.slice(-5).toUpperCase())}</span></div>
+  <span class="stamp${a.id===slamId?" slam":""}" style="color:var(--${esc(a.status)})">${esc(SL[a.status]||a.status)}</span>
+  <h3>${esc(a.company)}</h3><p class="role">${esc(a.role)}${a.location?" · "+esc(a.location):""}</p>
+  <div class="li"><span>applied</span><b>${esc(nice(a.applied))} · ${esc(ago(a.applied))}</b></div>
+  <div class="li"><span>follow-up</span><b>${esc(nice(a.follow))}</b></div>
+  <div class="li"><span>JD saved</span><b>${a.jd?"yes ✓":"nope"}</b></div>
+  <div class="li"><span>what u wrote</span><b>${a.wrote?"saved ✓":"—"}</b></div>
+  ${ghosting(a)?'<span class="tagx g">getting ghosted? 3+ wks</span>':""}${a.sample?'<span class="tagx">sample</span>':""}
+  <div class="bc">${barcode(a.id)}</div><div class="bcn">${esc(String(hash(a.id)).padStart(10,"0"))}</div></button>`;
+}
+function render(){
+  tally();nudges();chips();
+  const q=$("q").value.trim().toLowerCase();
+  const list=items.filter(a=>(filter==="all"||a.status===filter)&&(!q||[a.company,a.role,a.platform,a.location].join(" ").toLowerCase().includes(q))).sort((a,b)=>(b.applied||"").localeCompare(a.applied||"")||(b.created||0)-(a.created||0));
+  const latest=[...items].sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
+  const pk=latest?latest.id+latest.updated+items.length:"none";if(pk!==paperKey){paperFor(latest,!!justSaved||(!!latest&&paperKey!==null));paperKey=pk}
+  if(!items.length)$("grid").innerHTML=`<div class="empty"><h3>no receipts yet</h3><p>print your first one: paste the job link + JD and AI fills in the rest. when a recruiter calls, hit "I'm on a call" and type their name.</p><div class="cta" style="justify-content:center"><button class="btn y" data-act="add">+ print your first receipt</button><button class="btn w" data-act="demo">try with sample data</button></div></div>`;
+  else $("grid").innerHTML=list.length?list.map(card).join(""):`<div class="empty"><h3>nothing here</h3><p>no receipts match that. try another filter.</p></div>`;
+  if(slamId){const c=$("grid").querySelector(`.rc[data-id="${CSS.escape(slamId)}"]`);if(c)c.classList.add("shake")}
+  justSaved=null;slamId=null;animateGrid=false;
+}
+
+/* tilt */
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+if(fine&&!RM){
+  $("grid").addEventListener("pointermove",e=>{const c=e.target.closest(".rc");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*14+"deg");c.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*10+"deg")});
+  $("grid").addEventListener("pointerout",e=>{const c=e.target.closest(".rc");if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty("--rx");c.style.removeProperty("--ry")}});
+}
+
+/* confetti */
+function confetti(){
+  if(RM)return;const cv=$("fx"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  const cols=["#ffe23d","#ff8ad8","#7dffb1","#ffffff","#ff6a00","#2338ff"];
+  const P=Array.from({length:160},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*18,vy:Math.random()*-16-4,s:6+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.random()*cols.length|0]}));
+  const t0=performance.now();
+  (function f(t){x.clearRect(0,0,cv.width,cv.height);for(const p of P){p.vy+=.5;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}if(t-t0<3000)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)})(t0);
+}
+async function setStatus(a,s){if(!a||a.status===s)return;slamId=a.id;await persist({...a,status:s,updated:Date.now()});if(s==="offer"){confetti();toast("OFFER?! we love to see it")}else toast("stamped: "+SL[s])}
+
+/* form */
+$("platform").innerHTML=PF.map(p=>`<option>${p}</option>`).join("");
+$("status").innerHTML=ST.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
+const F={url:"url",jd:"jd",company:"company",role:"role",platform:"platform",location:"location",applied:"applied",status:"status",follow:"follow",contact:"contact",summary:"summary",wrote:"wrote",notes:"notes2"};
+function openForm(a){
+  editing=a||null;$("fTitle").textContent=a?"edit receipt":"print a new receipt";$("delBtn").style.display=a?"":"none";
+  const d=a||{applied:today(),status:"applied",follow:addDays(today(),7),platform:"LinkedIn"};
+  for(const[k,id]of Object.entries(F))$(id).value=d[k]||"";$("points").value=(d.points||[]).join("\n");
+  $("aiMsg").textContent=sampleFn?"pulls the company, role, a 10-sec summary and talking points":"AI auto-fill isn't on here. fill it by hand, still ~30 sec.";
+  $("aiBtn").disabled=!sampleFn;
+  $("formOv").classList.add("open");setTimeout(()=>$(a?"company":"url").focus(),60);
+}
+const closeOv=id=>$(id).classList.remove("open");
+$("url").addEventListener("change",()=>{const p=detect($("url").value);if(p)$("platform").value=p});
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const a={...(editing||{id:uid(),created:Date.now()})};const wasNew=!editing;const prev=editing&&editing.status;
+  for(const[k,id]of Object.entries(F))a[k]=$(id).value.trim();
+  a.points=$("points").value.split("\n").map(s=>s.replace(/^[-•*\d.\s]+/,"").trim()).filter(Boolean);
+  if(a.url&&!/^https:\/\//i.test(a.url))a.url="";
+  a.updated=Date.now();delete a.sample;
+  closeOv("formOv");
+  if(wasNew){justSaved=a.id;window.scrollTo({top:0,behavior:RM?"auto":"smooth"})}else if(prev!==a.status)slamId=a.id;
+  await persist(a);
+  if(a.status==="offer"&&prev!=="offer")confetti();
+  toast(wasNew?"printed. you're so organised fr":"receipt updated");
+});
+$("cancelBtn").onclick=()=>closeOv("formOv");
+$("delBtn").onclick=async()=>{if(!editing)return;lastDel=editing;closeOv("formOv");await unpersist(editing.id);toast("tossed "+editing.company,true)};
+
+$("aiBtn").onclick=async()=>{
+  const jd=$("jd").value.trim(),url=$("url").value.trim();
+  if(!jd&&!url){$("aiMsg").textContent="paste the JD text first (links alone don't say much)";return}
+  $("aiBtn").disabled=true;$("aiBox").classList.add("busy");$("aiMsg").textContent="reading the JD so you don't have to…";
+  try{
+    const r=await sampleFn(`You extract job application details. Return ONLY a JSON object, no prose, with keys:
+company (string), role (string), location (string, city and remote/hybrid/onsite if stated, else ""),
+summary (2-3 short plain sentences: what the team does and the 3 main things this role does, written so a candidate can say it out loud on a call),
+points (array of exactly 3 short talking points: how a candidate could connect their skills to this role's key requirements).
+Use "" when a field is not in the text. Do not invent facts.
+JOB LINK: ${url||"none"}
+JOB DESCRIPTION:
+${jd.slice(0,12000)||"(not provided)"}`,{modelTier:"quick"});
+    const m=(r.text||"").match(/\{[\s\S]*\}/);const j=JSON.parse(m?m[0]:"{}");
+    const put=(id,v)=>{if(!v)return;const el=$(id);el.value=v;el.classList.remove("filled");void el.offsetWidth;el.classList.add("filled")};
+    if(!$("company").value)put("company",j.company);if(!$("role").value)put("role",j.role);if(!$("location").value)put("location",j.location);
+    put("summary",j.summary);if(Array.isArray(j.points))put("points",j.points.join("\n"));
+    const p=detect(url);if(p)$("platform").value=p;
+    $("aiMsg").textContent="done ✨ give it a quick check, then save";
+  }catch(e){$("aiMsg").textContent=e&&e.code==="rate_limited"?"too many tries, wait a min":e&&e.code==="not_granted"?"AI access wasn't allowed. fill it by hand":"couldn't read that one. fill it by hand"}
+  $("aiBtn").disabled=false;$("aiBox").classList.remove("busy");
+};
+
+/* call mode */
+let callPick=null,lastShown=null;
+function openCall(){$("callOv").classList.add("open");$("cq").value="";callPick=null;lastShown=null;callRender();setTimeout(()=>$("cq").focus(),60)}
+function matches(q){q=q.toLowerCase().trim();if(!q)return[];return items.map(a=>{const c=(a.company||"").toLowerCase();const s=c.startsWith(q)?3:c.includes(q)?2:(a.role||"").toLowerCase().includes(q)?1:0;return[s,a]}).filter(x=>x[0]).sort((x,y)=>y[0]-x[0]||(y[1].applied||"").localeCompare(x[1].applied||"")).map(x=>x[1])}
+function callRender(){
+  const m=matches($("cq").value);const a=callPick&&m.some(x=>x.id===callPick)?m.find(x=>x.id===callPick):m[0];
+  $("alts").innerHTML=m.length>1?m.slice(0,6).map(x=>`<button data-pick="${esc(x.id)}" aria-pressed="${a&&x.id===a.id}">${esc(x.company)} · ${esc(x.role)}</button>`).join(""):"";
+  if(!$("cq").value.trim()){$("callOut").innerHTML=`<p class="csub">you've got ${items.length} receipt${items.length===1?"":"s"} on file.</p>`;lastShown=null;return}
+  if(!a){$("callOut").innerHTML=`<div class="creceipt"><h3>no receipt 😶</h3><p class="meta">try a shorter spelling or the role name. or log it right after the call.</p></div>`;lastShown=null;return}
+  const fresh=a.id!==lastShown;lastShown=a.id;
+  const blk=(t,b,full)=>b?`<div class="blk${full?" full":""}"><h4>${t}</h4>${b}</div>`:"";
+  $("callOut").innerHTML=`<div class="creceipt${fresh&&!RM?" print":""}"><h3>${esc(a.company)}</h3>
+  <p class="meta">${esc(a.role)}${a.location?" · "+esc(a.location):""} · applied ${esc(ago(a.applied))} (${esc(nice(a.applied))}) via ${esc(a.platform||"—")}</p>
+  <div class="sbtns">${ST.map(([k,l])=>`<button data-st="${k}" data-id="${esc(a.id)}" style="--c:var(--${k})" aria-pressed="${a.status===k}">${l}</button>`).join("")}</div>
+  <div class="cg">
+  ${blk("the JD in 10 seconds",a.summary?`<p>${esc(a.summary)}</p>`:"",1)}
+  ${blk("flex these",a.points&&a.points.length?`<ul>${a.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:"")}
+  ${blk("what you sent them",a.wrote?`<p>${esc(a.wrote)}</p>`:"")}
+  ${blk("contact",a.contact?`<p>${esc(a.contact)}</p>`:"")}
+  ${blk("notes",a.notes?`<p>${esc(a.notes)}</p>`:"")}
+  ${blk("full JD",a.jd?`<details><summary>show the whole thing</summary><p style="font-size:15px;margin-top:8px">${esc(a.jd)}</p></details>`:"",1)}
+  </div>
+  <div class="row" style="margin-top:10px">${a.url?`<a class="btn pl" href="${esc(a.url)}" target="_blank" rel="noopener">open job post ↗</a>`:""}<button class="btn y" data-editc="${esc(a.id)}">add call notes</button></div></div>`;
+}
+$("cq").addEventListener("input",()=>{callPick=null;callRender()});
+$("callOv").addEventListener("click",async e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.pick){callPick=t.dataset.pick;callRender()}
+  if(t.dataset.st){callPick=t.dataset.id;await setStatus(items.find(x=>x.id===t.dataset.id),t.dataset.st);callRender()}
+  if(t.dataset.editc){closeOv("callOv");openForm(items.find(x=>x.id===t.dataset.editc));setTimeout(()=>$("notes2").focus(),90)}
+});
+$("callClose").onclick=()=>closeOv("callOv");
+
+/* global events */
+$("addBtn").onclick=()=>openForm();$("callBtn").onclick=openCall;
+$("q").addEventListener("input",render);
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.f){filter=t.dataset.f;animateGrid=true;render()}
+  else if(t.classList.contains("rc"))openForm(items.find(x=>x.id===t.dataset.id));
+  else if(t.dataset.act==="add")openForm();
+  else if(t.dataset.act==="demo")demo();
+  else if(t.dataset.snooze){const a=items.find(x=>x.id===t.dataset.snooze);if(a)await persist({...a,follow:addDays(today(),3)});toast("snoozed for 3 days")}
+  else if(t.dataset.done){const a=items.find(x=>x.id===t.dataset.done);if(a)await persist({...a,follow:addDays(today(),7)});toast("nice. next nudge in a week")}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeOv("formOv");closeOv("callOv")}
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCall()}
+});
+["formOv","callOv"].forEach(id=>$(id).addEventListener("mousedown",e=>{if(e.target.id===id)closeOv(id)}));
+$("copyBk").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(items,null,1));toast("backup copied")}catch{toast("couldn't copy")}};
+
+let tt;function toast(m,undo){$("tMsg").textContent=m;$("tUndo").style.display=undo?"":"none";const el=$("toast");el.style.display="none";void el.offsetWidth;el.style.display="flex";clearTimeout(tt);tt=setTimeout(()=>el.style.display="none",4000)}
+$("tUndo").onclick=async()=>{if(lastDel){const a=lastDel;lastDel=null;$("toast").style.display="none";await persist(a)}};
+
+async function demo(){
+  const t=today(),S=[
+   {company:"Zomato",role:"Brand Design Intern",platform:"LinkedIn",location:"Gurugram · onsite",applied:addDays(t,-4),status:"applied",follow:addDays(t,3),summary:"Brand team behind Zomato's campaigns and in-app moments. You'd design social creatives, campaign assets and keep the brand voice consistent.",points:["Show 2 campaign-style pieces with copy + visuals","Talk about designing fast for trends and meme formats","Mention Figma + motion basics"],wrote:"Short note: love their push notification humour. Attached portfolio with 3 social campaign concepts."},
+   {company:"CRED",role:"Visual Designer",platform:"Company site",location:"Bengaluru · onsite",applied:addDays(t,-9),status:"call",follow:t,summary:"Design team known for premium, detail-heavy visuals. Role covers marketing visuals, illustrations and in-app banners.",points:["Bring your most polished, craft-heavy work","Explain your process from idea to final","Be ready to talk typography choices"],wrote:"Answered 'why CRED': the craft in their ads and product."},
+   {company:"Swiggy",role:"Marketing Intern",platform:"Internshala",location:"Remote",applied:addDays(t,-26),status:"applied",follow:addDays(t,-5),summary:"Growth marketing team running city campaigns and social. Role: content calendars, creative briefs, tracking campaign results.",points:["Show a content calendar you made","Talk about a post that did well and why","Mention basic analytics"],wrote:""},
+   {company:"Spotify",role:"Design Intern",platform:"Wellfound",location:"Mumbai · hybrid",applied:addDays(t,-14),status:"interview",follow:addDays(t,1),summary:"Creative team making local campaigns and playlist art. Role: social assets, cover art, campaign mockups.",points:["Show music-related visuals","Talk about designing for Gen Z","Share a quick concept idea"],wrote:"Cover note about my playlist cover art side project."}];
+  animateGrid=true;
+  for(const s of S)await persist({...s,id:uid(),sample:true,created:Date.now(),updated:Date.now(),jd:"",url:"",contact:"",notes:""});
+  toast("sample receipts added. delete them anytime");
+}
+
+/* boot */
+items=loadLocal();setWhere();render();
+(async()=>{
+  const C=window.claude;if(!C||!C.use)return;
+  try{sampleFn=await C.use("sample")}catch{}
+  let db=null,me=null;try{[db,me]=await Promise.all([C.use("db"),C.use("user")])}catch{}
+  const id=me?await me.id().catch(()=>null):null;
+  if(!db||!id)return;
+  col=db.collection("data/users/"+id);
+  const timer=setTimeout(()=>{if(mode!=="cloud")$("where").textContent="couldn't reach your account yet, showing this device"},10000);
+  col.onSnapshot(s=>{
+    clearTimeout(timer);
+    const cloud=s.docs.map(d=>({...d.data(),id:d.id}));
+    if(mode!=="cloud"){mode="cloud";setWhere();animateGrid=true;
+      const local=loadLocal().filter(l=>!cloud.some(c=>c.id===l.id));
+      if(local.length&&!s.metadata.fromCache)(async()=>{for(const l of local){try{await col.doc(l.id).set(l)}catch{mode="local";setWhere();break}}})();
+    }
+    items=cloud;render();
+    if($("callOv").classList.contains("open"))callRender();
+  },()=>{clearTimeout(timer);mode="local";items=loadLocal();setWhere();render()});
+})();
+}
+</script>
+</body>
+</html>

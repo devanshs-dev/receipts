@@ -324,7 +324,7 @@ const ghosting=a=>a.status==="applied"&&a.applied&&days(a.applied)>=21;
 const active=a=>["applied","call","interview"].includes(a.status);
 const dueList=()=>items.filter(a=>a.follow&&a.follow<=today()&&active(a)).sort((a,b)=>a.follow.localeCompare(b.follow));
 
-let paperKey=null,items=[],filter="all",editing=null,mode="local",col=null,lastDel=null,sampleFn=null,justSaved=null,slamId=null,animateGrid=true;
+let remoteAI=false,paperKey=null,items=[],filter="all",editing=null,mode="local",col=null,lastDel=null,sampleFn=null,justSaved=null,slamId=null,animateGrid=true;
 const LK="receipts.v1";
 const loadLocal=()=>{try{return JSON.parse(localStorage.getItem(LK)||"[]")}catch{return[]}};
 const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(items))}catch{}};
@@ -420,6 +420,13 @@ function confetti(){
 }
 async function setStatus(a,s){if(!a||a.status===s)return;slamId=a.id;await persist({...a,status:s,updated:Date.now()});if(s==="offer"){confetti();toast("OFFER?! we love to see it")}else toast("stamped: "+SL[s])}
 
+/* AI: claude.ai artifact uses sample(); on your own site we call /api/extract */
+const aiReady=()=>!!sampleFn||remoteAI;
+async function extractRemote(jd,url){
+  const r=await fetch("/api/extract",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jd,url})});
+  if(!r.ok){throw {code:r.status===429?"rate_limited":r.status===503?"not_configured":"failed"}}
+  return await r.json();
+}
 /* form */
 $("platform").innerHTML=PF.map(p=>`<option>${p}</option>`).join("");
 $("status").innerHTML=ST.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
@@ -428,8 +435,8 @@ function openForm(a){
   editing=a||null;$("fTitle").textContent=a?"edit receipt":"print a new receipt";$("delBtn").style.display=a?"":"none";
   const d=a||{applied:today(),status:"applied",follow:addDays(today(),7),platform:"LinkedIn"};
   for(const[k,id]of Object.entries(F))$(id).value=d[k]||"";$("points").value=(d.points||[]).join("\n");
-  $("aiMsg").textContent=sampleFn?"pulls the company, role, a 10-sec summary and talking points":"AI auto-fill isn't on here. fill it by hand, still ~30 sec.";
-  $("aiBtn").disabled=!sampleFn;
+  $("aiMsg").textContent=aiReady()?"pulls the company, role, a 10-sec summary and talking points":"AI auto-fill isn't switched on for this site yet. fill it by hand, still ~30 sec.";
+  $("aiBtn").disabled=!aiReady();
   $("formOv").classList.add("open");setTimeout(()=>$(a?"company":"url").focus(),60);
 }
 const closeOv=id=>$(id).classList.remove("open");
@@ -455,6 +462,9 @@ $("aiBtn").onclick=async()=>{
   if(!jd&&!url){$("aiMsg").textContent="paste the JD text first (links alone don't say much)";return}
   $("aiBtn").disabled=true;$("aiBox").classList.add("busy");$("aiMsg").textContent="reading the JD so you don't have to…";
   try{
+    let j;
+    if(!sampleFn){j=await extractRemote(jd.slice(0,12000),url)}
+    else{
     const r=await sampleFn(`You extract job application details. Return ONLY a JSON object, no prose, with keys:
 company (string), role (string), location (string, city and remote/hybrid/onsite if stated, else ""),
 summary (2-3 short plain sentences: what the team does and the 3 main things this role does, written so a candidate can say it out loud on a call),
@@ -463,13 +473,14 @@ Use "" when a field is not in the text. Do not invent facts.
 JOB LINK: ${url||"none"}
 JOB DESCRIPTION:
 ${jd.slice(0,12000)||"(not provided)"}`,{modelTier:"quick"});
-    const m=(r.text||"").match(/\{[\s\S]*\}/);const j=JSON.parse(m?m[0]:"{}");
+    const m=(r.text||"").match(/\{[\s\S]*\}/);j=JSON.parse(m?m[0]:"{}");
+    }
     const put=(id,v)=>{if(!v)return;const el=$(id);el.value=v;el.classList.remove("filled");void el.offsetWidth;el.classList.add("filled")};
     if(!$("company").value)put("company",j.company);if(!$("role").value)put("role",j.role);if(!$("location").value)put("location",j.location);
     put("summary",j.summary);if(Array.isArray(j.points))put("points",j.points.join("\n"));
     const p=detect(url);if(p)$("platform").value=p;
     $("aiMsg").textContent="done ✨ give it a quick check, then save";
-  }catch(e){$("aiMsg").textContent=e&&e.code==="rate_limited"?"too many tries, wait a min":e&&e.code==="not_granted"?"AI access wasn't allowed. fill it by hand":"couldn't read that one. fill it by hand"}
+  }catch(e){$("aiMsg").textContent=e&&e.code==="rate_limited"?"too many tries, wait a min":e&&e.code==="not_granted"?"AI access wasn't allowed. fill it by hand":e&&e.code==="not_configured"?"AI isn't set up on this site yet. fill it by hand":"couldn't read that one. fill it by hand"}
   $("aiBtn").disabled=false;$("aiBox").classList.remove("busy");
 };
 
@@ -542,7 +553,8 @@ async function demo(){
 /* boot */
 items=loadLocal();setWhere();render();
 (async()=>{
-  const C=window.claude;if(!C||!C.use)return;
+  const C=window.claude;
+  if(!C||!C.use){try{const r=await fetch("/api/extract");if(r.ok){const d=await r.json();remoteAI=!!d.ok}}catch{}return}
   try{sampleFn=await C.use("sample")}catch{}
   let db=null,me=null;try{[db,me]=await Promise.all([C.use("db"),C.use("user")])}catch{}
   const id=me?await me.id().catch(()=>null):null;

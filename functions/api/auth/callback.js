@@ -1,4 +1,5 @@
-import { cookies, rand, sha256, setCookie } from "../../../lib/auth.js";
+import { cookies, rand, sha256, setCookie, getUser } from "../../../lib/auth.js";
+import { encrypt } from "../../../lib/crypto.js";
 
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
@@ -20,7 +21,18 @@ export async function onRequestGet({ request, env }) {
     }),
   });
   if (!tr.ok) return new Response("login failed (token)", { status: 400 });
-  const { access_token } = await tr.json();
+  const tj = await tr.json();
+  const { access_token } = tj;
+  if (state.startsWith("g-")) {
+    // Gmail connect flow: user must already be signed in
+    const me = await getUser(request, env);
+    if (!me || !tj.refresh_token) return new Response(null, { status: 302, headers: { location: "/?gmail=failed" } });
+    await env.DB.prepare("INSERT INTO gmail (user_id,refresh_token,connected) VALUES (?,?,?) ON CONFLICT(user_id) DO UPDATE SET refresh_token=excluded.refresh_token, connected=excluded.connected")
+      .bind(me.id, await encrypt(env, tj.refresh_token), Date.now()).run();
+    const h2 = new Headers({ location: "/?gmail=connected" });
+    h2.append("set-cookie", setCookie("rc_state", "", 0));
+    return new Response(null, { status: 302, headers: h2 });
+  }
   const ur = await fetch("https://openidconnect.googleapis.com/v1/userinfo", { headers: { authorization: "Bearer " + access_token } });
   if (!ur.ok) return new Response("login failed (profile)", { status: 400 });
   const p = await ur.json();

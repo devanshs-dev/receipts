@@ -19,3 +19,8 @@ CREATE TABLE IF NOT EXISTS receipts (
 );
 
 
+CREATE TABLE IF NOT EXISTS gmail (
+  user_id TEXT PRIMARY KEY,
+  refresh_token TEXT NOT NULL,
+  connected INTEGER NOT NULL
+);

@@ -562,6 +562,22 @@ async function demo(){
   toast("sample receipts added. delete them anytime");
 }
 
+async function gmailSync(){
+  const b=$("gSync");b.disabled=true;let tok=null,scanned=0,added=0,pages=0;
+  try{
+    do{
+      b.textContent="syncing… "+scanned+" emails, "+added+" found";
+      const r=await fetch("/api/gmail/sync",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({pageToken:tok})});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok){toast(d.error==="reconnect"?"Gmail access expired. hit connect Gmail again":"sync hit a snag, try again");break}
+      scanned+=d.scanned;added+=d.added;tok=d.nextPageToken;pages++;
+    }while(tok&&pages<8);
+    const rr=await fetch("/api/receipts");if(rr.ok){items=(await rr.json()).items;animateGrid=true;render()}
+    toast("scanned "+scanned+" emails, added "+added+" receipts"+(tok?" · hit sync again for older ones":""));
+  }catch{toast("sync failed")}
+  b.disabled=false;b.textContent="sync Gmail";
+}
+
 /* boot */
 items=loadLocal();setWhere();render();
 (async()=>{
@@ -580,7 +596,12 @@ items=loadLocal();setWhere();render();
       if(extra.length){server=await srv(extra)}
       try{localStorage.removeItem(LK)}catch{}
       mode="server";items=server;animateGrid=true;setWhere();render();
-      box.innerHTML='·<span>'+esc(m.user.email)+'</span> <button id="signOut">sign out</button>';
+      box.innerHTML='·<span>'+esc(m.user.email)+'</span> <button id="signOut">sign out</button>·'+(m.gmail?'<button id="gSync">sync Gmail</button><button id="gOff">disconnect Gmail</button>':'<button id="gConnect">connect Gmail</button>');
+      if($("gConnect"))$("gConnect").onclick=()=>{location.href="/api/gmail/connect"};
+      if($("gOff"))$("gOff").onclick=async()=>{await fetch("/api/gmail/disconnect",{method:"POST"});toast("Gmail disconnected");setTimeout(()=>location.reload(),900)};
+      if($("gSync"))$("gSync").onclick=gmailSync;
+      const gp=new URLSearchParams(location.search).get("gmail");
+      if(gp){history.replaceState(null,"","/");if(gp==="connected"){toast("Gmail connected. hit sync Gmail to pull your old applications");}else toast("couldn't connect Gmail. try again")}
       $("signOut").onclick=async()=>{await fetch("/api/auth/logout",{method:"POST"});try{localStorage.removeItem(LK)}catch{}location.reload()};
     }catch{}
     return}

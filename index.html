@@ -116,16 +116,16 @@ section.band{padding:clamp(34px,5vw,60px) 0 0}
 .chip[aria-pressed=true]{background:#fff;color:var(--c,#1a2be0);border-color:#fff}
 .chip em{font-style:normal;opacity:.65;margin-left:4px}
 /* receipts */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px 22px;padding:6px 0 30px;perspective:1100px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px 22px;padding:6px 0 30px}
 .rc{position:relative;background:var(--paper);color:var(--ink);border:0;text-align:left;padding:20px 18px 30px;border-radius:4px 4px 0 0;box-shadow:var(--shadow);
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--tilt,0deg));transition:transform .25s ease,box-shadow .25s;
+  transform:rotate(var(--tilt,0deg));transition:transform .28s cubic-bezier(.2,1,.3,1),filter .28s;
   -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat;
   mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat}
-.rc:hover{--tilt:0deg;box-shadow:0 34px 50px -22px rgba(0,0,30,.85)}
-.rc.in{animation:cardIn .55s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i)*45ms)}
-@keyframes cardIn{from{opacity:0;transform:translateY(40px) rotate(-4deg) scale(.94)}}
-.rc.print{animation:cardPrint 1.3s steps(12) both}
-@keyframes cardPrint{from{clip-path:inset(0 0 100% 0);transform:translateY(-40px)}to{clip-path:inset(0 0 0 0)}}
+.rc:hover{--tilt:0deg}
+.rc.in{animation:cardIn .5s cubic-bezier(.2,1,.3,1) both;animation-delay:calc(var(--i)*40ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px) rotate(var(--tilt,0deg))}}
+.rc.print{animation:cardPrint 1s steps(16) both}
+@keyframes cardPrint{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 .rc .top span:last-child{opacity:0}
 .rc .top{display:flex;justify-content:space-between;font:600 12px/1 "JetBrains Mono",monospace;color:var(--soft)}
 .rc h3{font:800 22px/1.12 Unbounded,sans-serif;margin:14px 0 4px;padding-right:76px;overflow-wrap:anywhere}
@@ -151,7 +151,7 @@ section.band{padding:clamp(34px,5vw,60px) 0 0}
 .foot{border-top:2px dashed rgba(255,255,255,.25);color:#cfd4ff;font-size:14px;padding:18px 0 40px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
 .foot button{background:none;border:0;color:#fff;text-decoration:underline;min-height:44px;font-weight:600}
 /* modals */
-.ov{position:fixed;inset:0;background:rgba(4,6,30,.72);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto;z-index:20}
+.ov{position:fixed;inset:0;background:rgba(4,6,30,.72);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto;z-index:45}
 .ov.open{display:flex;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
 .sheet{position:relative;background:#fff;color:var(--ink);width:100%;max-width:740px;border-radius:24px;padding:clamp(18px,4vw,34px);box-shadow:var(--shadow);animation:up .35s cubic-bezier(.2,1.2,.4,1)}
@@ -206,7 +206,7 @@ textarea{min-height:90px;resize:vertical}
 .blk p{margin:0;font-size:17px;white-space:pre-wrap}
 .blk ul{margin:0;padding-left:20px;font-size:17px}
 .blk li{margin-bottom:4px}
-.toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:#fff;color:var(--ink);padding:10px 10px 10px 20px;border-radius:999px;display:none;gap:12px;align-items:center;z-index:40;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);font-weight:600;animation:up .3s}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:#fff;color:var(--ink);padding:10px 10px 10px 20px;border-radius:999px;display:none;gap:12px;align-items:center;z-index:70;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);font-weight:600;animation:up .3s}
 .toast button{background:var(--y);color:var(--yink);border:0;border-radius:999px;min-height:38px;padding:0 16px;font-weight:700}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.pr{max-width:360px}.stubs{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -518,7 +518,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .fr:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--k)!important}
 .fr:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--k)!important}
 .rc{box-shadow:none!important;filter:drop-shadow(5px 6px 0 var(--k))}
-.rc:hover{filter:drop-shadow(9px 11px 0 var(--k))}
+.rc:hover{filter:drop-shadow(8px 10px 0 var(--k));transform:translateY(-6px) rotate(0)}
+.rc:active{transform:translateY(-1px) rotate(0);filter:drop-shadow(4px 5px 0 var(--k))}
 .qbox:focus-within{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--k)!important}
 .hb{border:2px solid #fff;background:transparent;box-shadow:2px 2px 0 var(--k)}
 .ticker{border-block:3px solid var(--k);box-shadow:0 6px 0 var(--k)}
@@ -740,6 +741,24 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 @media (max-width:760px){.tweek{display:none}.tpaper{background:#05061a!important;padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}.tpaper::after{display:none}.tabs{filter:none!important}}
 #hrCv{display:block;width:auto;max-width:100%;height:min(62vh,640px);margin:12px auto;border-radius:14px;border:2.5px solid var(--k)}
 .hrh{display:flex;align-items:center;gap:8px;font-weight:700;margin-top:6px}.hrh input{width:20px;height:20px}
+
+/* ===== momentum card ===== */
+.mmb{padding-block:clamp(14px,2vw,22px)!important}
+.mmc{display:flex;gap:18px;align-items:center;background:var(--th);color:var(--ink);border:2.5px solid var(--k);box-shadow:6px 6px 0 var(--k);border-radius:6px;padding:18px 22px}
+.mmi{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--y);border:2.5px solid var(--k);font:900 26px Unbounded,sans-serif;box-shadow:3px 3px 0 var(--k)}
+.mmc.done .mmi{background:#7dffa8}
+.mmt{min-width:0}
+.mmt h3{font:800 clamp(18px,2.4vw,24px)/1.2 Unbounded,sans-serif;margin:0 0 4px}
+.mmt p{margin:0;color:var(--soft);font-weight:600}.mmt p b{color:var(--ink)}
+.mma{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.mma .btn{min-height:42px;padding:0 18px}
+.ring{--p:0%;flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--offer) var(--p),#e2e1d6 0);position:relative;border:2.5px solid var(--k)}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--th)}
+.ring b{position:relative;font:700 20px "JetBrains Mono",monospace}
+@media (prefers-reduced-motion:no-preference){.mmc{animation:rise .5s .2s cubic-bezier(.2,1,.3,1) both}.mmc.run .ring{animation:breathe 4s ease-in-out infinite}}
+@keyframes breathe{50%{transform:scale(1.04)}}
+@media (max-width:760px){.toast{bottom:96px}}
+@media (max-width:640px){.mmc{flex-direction:column;align-items:flex-start;padding:16px}.mmc.run{align-items:center;text-align:center}.mma .btn{flex:1 1 auto}}
 </style>
 </head>
 <body>
@@ -775,6 +794,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 
 <div class="wrap">
   <header class="vhead" id="vhead" data-in="wall chase inbox stats"><a class="vlogo" href="#home"><i>r</i>receipts.</a><div class="vslip"><span class="vm" id="vM"></span><h1 id="vT"></h1></div><p id="vP"></p></header>
+  <section class="band mmb" id="mmBand" data-in="home" hidden><div id="mm"></div></section>
   <section class="band" id="onbBand" data-in="home" hidden><div id="onb"></div></section>
   <section class="band" id="upBand" data-in="home chase" hidden>
     <div class="sh"><h2>coming up</h2><p>assessments, calls and interviews with a date. add them to your calendar.</p><a class="all" href="#chase">see all</a></div>
@@ -1066,8 +1086,37 @@ function actLog(){
   const IC={applied:"📨",assessment:"📝",call:"📞",interview:"🎤",offer:"🎉",rejected:"✖",ghosted:"👻"};
   $("actLog").innerHTML=L.length?L.slice(0,40).map(([a,e],i)=>`<button class="fr" data-open="${esc(a.id)}" style="--c:var(--${esc(e.kind||"applied")});--i:${Math.min(i,10)}"><span class="ic">${e.type==="wrote"?"✍️":IC[e.kind]||"✉️"}</span><span><b>${esc(a.company)}</b><span>${esc(e.title||"")}</span></span><time>${esc(e.t?ago(ymd(e.t)):"")}</time></button>`).join(""):`<p class="allgood">nothing yet. log an application or connect Gmail and it shows up here.</p>`;
 }
+/* momentum: one calm card. no push, no guilt. */
+let mmTick=0;
+function mmRender(){
+  const band=$("mmBand"),real=items.filter(a=>!a.sample);
+  if(!signedIn&&!real.length){band.hidden=true;return}
+  const td=today();if(localStorage.getItem("rc.mmX")===td){band.hidden=true;return}
+  const g=+localStorage.getItem("rc.goal")||3,n=real.filter(a=>a.applied===td).length,end=+localStorage.getItem("rc.mmT")||0,S=real.length,H=real.filter(a=>HEARD.includes(a.status)).length;
+  const odds=S>=5&&H>0?`at your rate, 10 more applications is about <b>${Math.max(1,Math.round(10*H/S))}</b> ${Math.round(10*H/S)<=1?"reply":"replies"} (${H} of ${S} have replied so far)`:`send 5 and ana will work out your real odds`;
+  const due=dueList(),pick=due[0];
+  let tone="start",ttl,sub,acts="";
+  if(end&&end>Date.now()){tone="run"}
+  else if(end&&end<=Date.now()){tone="end";localStorage.removeItem("rc.mmT")}
+  if(tone==="run"){const left=Math.max(0,Math.ceil((end-Date.now())/1000));
+    ttl="10 minutes. one job.";sub="open a job, paste the link above or tap + receipt. that's the whole task.";
+    acts=`<button class="btn y" data-mm="add">+ add one now</button><button class="btn pl" data-mm="stop">stop timer</button>`;
+    $("mm").innerHTML=`<div class="mmc run"><div class="ring" style="--p:${(1-left/600)*100}%"><b id="mmT">${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}</b></div><div class="mmt"><h3>${ttl}</h3><p>${sub}</p><div class="mma">${acts}</div></div></div>`;
+    band.hidden=false;clearInterval(mmTick);mmTick=setInterval(()=>{const l=Math.max(0,Math.ceil((end-Date.now())/1000)),e=$("mmT");if(!e||l<=0){clearInterval(mmTick);mmRender();return}e.textContent=String(Math.floor(l/60)).padStart(2,"0")+":"+String(l%60).padStart(2,"0");e.parentNode.style.setProperty("--p",(1-l/600)*100+"%")},1000);return}
+  clearInterval(mmTick);
+  if(tone==="end"){ttl="time. nice.";sub="did you get one in? logging it keeps the streak and the numbers honest.";acts=`<button class="btn y" data-mm="add">yes, log it</button><button class="btn pl" data-mm="skip">not this time</button>`}
+  else if(n>=g){tone="done";ttl="goal done. you can stop.";sub="rest is part of the plan. "+odds+".";acts=`<button class="btn pl" data-mm="skip">got it</button>`}
+  else if(pick&&n===0){ttl="easiest win: one follow-up";sub=`${esc(pick.company)} is due a nudge. ana already knows what to say, you only hit send. then try the 10-minute timer if you have energy.`;acts=`<button class="btn y" data-draft="${esc(pick.id)}">write it with ana</button><button class="btn w" data-mm="start">10 min, one job</button><button class="btn pl" data-mm="skip">not today</button>`}
+  else{ttl=n?`${n} of ${g} sent. one more is a 10-minute job.`:S?"start tiny. just 10 minutes.":"start with one job.";sub=(n?"":"no list, no pressure: one job, one receipt. ")+odds+".";acts=`<button class="btn y" data-mm="start">start 10 min</button><button class="btn pl" data-mm="skip">not today</button>`}
+  $("mm").innerHTML=`<div class="mmc ${tone}"><div class="mmi" aria-hidden="true">${tone==="done"?"✓":tone==="end"?"⏱":"→"}</div><div class="mmt"><h3>${ttl}</h3><p>${sub}</p><div class="mma">${acts}</div></div></div>`;band.hidden=false;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mm]");if(!b)return;const k=b.dataset.mm;
+  if(k==="start"){localStorage.setItem("rc.mmT",String(Date.now()+600000));mmRender();$("qIn").focus({preventScroll:true})}
+  else if(k==="stop"){localStorage.removeItem("rc.mmT");mmRender()}
+  else if(k==="skip"){localStorage.setItem("rc.mmX",today());localStorage.removeItem("rc.mmT");mmRender()}
+  else if(k==="add"){localStorage.removeItem("rc.mmT");openForm();mmRender()}});
 function render(){
-  tabCounts();statsX();actLog();footR();clk();
+  mmRender();tabCounts();statsX();actLog();footR();clk();
   tally();goalRender();nudges();chips();upcoming();feed();onbRender();
   const q=$("q").value.trim().toLowerCase();
   const list=items.filter(a=>(filter==="all"||a.status===filter)&&(!q||[a.company,a.role,a.platform,a.location].join(" ").toLowerCase().includes(q))).sort((a,b)=>(b.applied||"").localeCompare(a.applied||"")||(b.created||0)-(a.created||0));
@@ -1079,13 +1128,6 @@ function render(){
   justSaved=null;slamId=null;animateGrid=false;
 }
 
-/* tilt */
-const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
-if(fine&&!RM){
-  $("grid").addEventListener("pointermove",e=>{const c=e.target.closest(".rc");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*14+"deg");c.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*10+"deg")});
-  $("grid").addEventListener("pointerout",e=>{const c=e.target.closest(".rc");if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty("--rx");c.style.removeProperty("--ry")}});
-}
-
 /* confetti */
 function confetti(){
   if(RM)return;const cv=$("fx"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
@@ -1094,7 +1136,7 @@ function confetti(){
   const t0=performance.now();
   (function f(t){x.clearRect(0,0,cv.width,cv.height);for(const p of P){p.vy+=.5;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}if(t-t0<3000)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)})(t0);
 }
-async function setStatus(a,s){if(!a||a.status===s)return;slamId=a.id;await persist({...a,status:s,updated:Date.now(),events:[...(a.events||[]),{id:"s"+uid(),t:Date.now(),type:"status",kind:s,title:"you moved it to "+SL[s],src:"you"}]});if(s==="offer"){confetti();toast("OFFER?! we love to see it")}else toast("stamped: "+SL[s])}
+async function setStatus(a,s){if(!a||a.status===s)return;slamId=a.id;await persist({...a,status:s,updated:Date.now(),events:[...(a.events||[]),{id:"s"+uid(),t:Date.now(),type:"status",kind:s,title:"you moved it to "+SL[s],src:"you"}]});if(s==="offer"){confetti();toast("OFFER?! we love to see it")}else if(s==="rejected"){const t=items.filter(x=>!x.sample).length,r=items.filter(x=>!x.sample&&HEARD.includes(x.status)).length;toast("stamped: rejected. "+r+" of "+t+" have replied so far. keep going")}else toast("stamped: "+SL[s])}
 
 /* AI: claude.ai artifact uses sample(); on your own site we call /api/extract */
 const aiReady=()=>!!sampleFn||remoteAI;

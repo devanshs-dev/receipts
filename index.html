@@ -694,8 +694,8 @@ body:not([data-view=home]) .sh::after{display:none}
 :root[data-theme=dark]{--k:#3346ff}
 /* header: soft scalloped paper edge, soft shadow */
 .tabs{filter:drop-shadow(0 10px 14px rgba(0,0,30,.28))!important}
-.tpaper{padding-bottom:18px;background:linear-gradient(var(--th) 0 0) top/100% calc(100% - 7px) no-repeat,radial-gradient(circle 7px at 50% 0,var(--th) 96%,#0000 100%) bottom left/16px 7px repeat-x!important}
-.tpaper::after{content:"";position:absolute;left:0;right:0;bottom:13px;border-bottom:2px dashed rgba(14,16,64,.14)}
+.tpaper{padding-bottom:12px;background:var(--th)!important}
+.tpaper::after{display:none}
 .tpaper{position:relative}
 .tweek{background:none;border:0;color:var(--ink);font:700 14px "JetBrains Mono",monospace;padding:6px 4px;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
 .tweek:hover{color:var(--applied)}
@@ -738,6 +738,8 @@ body:not([data-view=home]) .sh::after{display:none}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  background:radial-gradient(520px circle at var(--mx,70%) var(--my,10%),rgba(255,255,255,.10),transparent 65%),radial-gradient(1200px 600px at 80% -10%,rgba(255,138,216,.16),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(125,255,168,.08),transparent 60%)}
 @media (max-width:760px){.tweek{display:none}.tpaper{background:#05061a!important;padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}.tpaper::after{display:none}.tabs{filter:none!important}}
+#hrCv{display:block;width:auto;max-width:100%;height:min(62vh,640px);margin:12px auto;border-radius:14px;border:2.5px solid var(--k)}
+.hrh{display:flex;align-items:center;gap:8px;font-weight:700;margin-top:6px}.hrh input{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -813,7 +815,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       <div class="dash"></div>
       <nav class="fl" aria-label="More"><a href="/how" class="li2"><span>how it works</span><i></i><b>free</b></a><a href="/install" class="li2"><span>get the capture button</span><i></i><b>free</b></a><a href="/faq" class="li2"><span>faq</span><i></i><b>free</b></a><a href="/about" class="li2"><span>about + contact</span><i></i><b>free</b></a><a href="/legal/privacy" class="li2"><span>privacy</span><i></i><b>yours</b></a><a href="/legal/terms" class="li2"><span>terms</span><i></i><b>fair</b></a></nav>
       <div class="dash"></div>
-      <div class="who2"><span id="where">saved on this device</span><span id="authBox"></span><button id="copyBk">copy backup</button></div>
+      <div class="who2"><span id="where">saved on this device</span><span id="authBox"></span><button id="copyBk">copy backup</button><button id="fHunt" type="button">print this as an image</button></div>
       <div class="bc2" id="fBc" aria-hidden="true"></div>
       <div class="sc">thank u, next ✶<br><small>keep this receipt for your records</small></div>
     </div></div>
@@ -915,6 +917,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 <div class="ov" id="storyOv" role="dialog" aria-modal="true" aria-label="Application story"><div class="sheet story" id="story"></div></div>
 
 <div class="ov" id="recapOv" role="dialog" aria-modal="true" aria-label="Weekly recap"><div class="sheet recap"><button class="x2" id="rcX" aria-label="Close">✕</button><h2>your week, printed</h2><p class="sub">a card you can post. the numbers are live.</p><canvas id="rcCv" width="1080" height="1350"></canvas><div class="row"><button class="btn y" id="rcShare">share / save image</button><button class="btn pl" id="rcCopy">copy as text</button></div></div></div>
+<div class="ov" id="hrOv" role="dialog" aria-modal="true" aria-label="Print my hunt"><div class="sheet recap"><button class="x2" id="hrX" aria-label="Close">✕</button><h2>your hunt, printed</h2><p class="sub">every job you applied to on one receipt, sized for stories and reels.</p><label class="hrh"><input type="checkbox" id="hrHide"> hide company names</label><canvas id="hrCv" width="1080" height="1920"></canvas><div class="row"><button class="btn y" id="hrShare">share / save image</button></div></div></div>
 <div class="ov" id="fitOv" role="dialog" aria-modal="true" aria-label="Resume fit"><div class="sheet fitw"><button class="x2" id="fitX" aria-label="Close">✕</button><div id="fitBody"></div></div></div>
 
 <div class="ov" id="callOv" role="dialog" aria-modal="true" aria-label="Call mode">
@@ -1055,8 +1058,8 @@ function statsX(){
   const R=Object.entries(pl).sort((a,b)=>b[1].n-a[1].n);const mx=Math.max(1,...R.map(r=>r[1].n));
   const MS=myStats();
   $("statsX").innerHTML=(R.length?`<div class="plt">${R.map(([k,v])=>`<div class="plr"><b>${esc(k)}</b><div class="plb"><i style="width:${v.n/mx*100}%"></i><i class="h" style="width:${v.h/mx*100}%"></i></div><span>${v.n} sent · ${v.h} replied${v.n?" · "+Math.round(v.h/v.n*100)+"%":""}</span></div>`).join("")}</div><p class="plk"><i></i>sent <i class="h"></i>got a reply</p>`:`<p class="allgood">log a few applications and this fills in.</p>`)
-  +`<div class="sx"><div><b>${MS.streak||0}</b><span>day streak</span></div><div><b>${real.filter(a=>a.applied&&days(a.applied)<=6).length}</b><span>sent this week</span></div><div><b>${real.filter(ghosting).length}</b><span>going quiet</span></div><button class="btn y" type="button" id="sxRecap">see my week</button></div>`;
-  $("sxRecap").onclick=()=>$("recapBtn").click();
+  +`<div class="sx"><div><b>${MS.streak||0}</b><span>day streak</span></div><div><b>${real.filter(a=>a.applied&&days(a.applied)<=6).length}</b><span>sent this week</span></div><div><b>${real.filter(ghosting).length}</b><span>going quiet</span></div><button class="btn y" type="button" id="sxRecap">see my week</button><button class="btn w" type="button" id="sxHunt">print my hunt</button></div>`;
+  $("sxRecap").onclick=()=>$("recapBtn").click();$("sxHunt").onclick=openHunt;
 }
 function actLog(){
   const L=[];items.forEach(a=>(a.events||[]).forEach(e=>L.push([a,e])));L.sort((x,y)=>(y[1].t||0)-(x[1].t||0));
@@ -1348,7 +1351,7 @@ document.addEventListener("click",async e=>{
   else if(t.dataset.done){const a=items.find(x=>x.id===t.dataset.done);if(a)await persist({...a,follow:addDays(today(),7),followAuto:false,events:[...(a.events||[]),{id:"f"+uid(),t:Date.now(),type:"wrote",title:"you followed up",src:"you"}]});toast("nice. next nudge in a week")}
 });
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){closeOv("formOv");closeOv("callOv");closeOv("storyOv");closeOv("draftOv");closeOv("youOv");closeChat();$("resPop").hidden=true}
+  if(e.key==="Escape"){closeOv("formOv");closeOv("callOv");closeOv("storyOv");closeOv("draftOv");closeOv("youOv");closeOv("recapOv");closeOv("hrOv");closeOv("fitOv");closeChat();$("resPop").hidden=true}
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="j"){e.preventDefault();openChat()}
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCall()}
 });
@@ -1610,6 +1613,56 @@ $("rcShare").onclick=async()=>{
   const file=new File([blob],"my-week-receipts.png",{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:recapText()});return}catch(e){if(e.name==="AbortError")return}}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-week-receipts.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("saved the image");
+};
+
+/* ---- print my hunt: story-size receipt */
+function huntDraw(){
+  const cv=$("hrCv");let x=cv.getContext("2d");const W=1080,H=1920,hide=$("hrHide").checked,M='"JetBrains Mono",monospace',INK="#121433";
+  const real=items.filter(a=>!a.sample),n=s=>real.filter(a=>a.status===s).length;
+  const list=[...real].sort((a,b)=>(b.applied||"").localeCompare(a.applied||"")||(b.created||0)-(a.created||0));
+  const T=(t,X,Y,f,c,al)=>{x.font=f;x.fillStyle=c;x.textAlign=al||"left";x.fillText(t,X,Y)};
+  x.clearRect(0,0,W,H);x.fillStyle="#2338ff";x.fillRect(0,0,W,H);
+  x.fillStyle="rgba(255,255,255,.13)";for(let i=18;i<W;i+=36)for(let j=18;j<H;j+=36){x.beginPath();x.arc(i,j,2.4,0,7);x.fill()}
+  const pw=780,main=x,oc=document.createElement("canvas");oc.width=pw;oc.height=1800;x=oc.getContext("2d");
+  let ph=0;const paper=(ox,oy)=>{x.beginPath();x.moveTo(ox,oy+12);for(let i=0;i<pw;i+=24){x.lineTo(ox+i+12,oy);x.lineTo(ox+i+24,oy+12)}x.lineTo(ox+pw,oy+ph-12);for(let i=pw;i>0;i-=24){x.lineTo(ox+i-12,oy+ph);x.lineTo(ox+i-24,oy+ph-12)}x.closePath()};
+  const L=50,R=pw-50,C=pw/2;let y=100;
+  const dash=()=>{x.strokeStyle="#b8bbd3";x.lineWidth=3;x.setLineDash([12,10]);x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.stroke();x.setLineDash([]);y+=54};
+  const row=(a,b,f,c)=>{T(a,L,y,f,c||INK);T(b,R,y,f,c||INK,"right");const wa=x.measureText(b).width;x.font=f;const w1=x.measureText(a).width;x.fillStyle="#b8bbd3";for(let d=L+w1+12;d<R-wa-14;d+=12)x.fillRect(d,y-6,4,4);y+=50};
+  T("*** receipts. ***",C,y,'900 40px Unbounded,sans-serif',INK,"center");y+=50;
+  T("job hunt till #"+String(real.length).padStart(3,"0"),C,y,`500 28px ${M}`,INK,"center");y+=40;
+  T(new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).toLowerCase(),C,y,`500 26px ${M}`,"#5d6290","center");y+=40;dash();
+  const MAX=12;
+  if(!list.length){T("nothing printed yet",C,y,`600 30px ${M}`,"#5d6290","center");y+=50}
+  list.slice(0,MAX).forEach((a,i)=>{let nm=hide?"company #"+(i+1):String(a.company||"?");if(nm.length>20)nm=nm.slice(0,19)+"…";row(nm,String(SL[a.status]||a.status).toLowerCase(),`600 30px ${M}`)});
+  if(list.length>MAX){T(`+ ${list.length-MAX} more`,L,y,`600 28px ${M}`,"#5d6290");y+=50}
+  dash();
+  row("apps sent",String(real.length),`600 30px ${M}`);
+  row("heard back",String(real.filter(a=>HEARD.includes(a.status)).length),`600 30px ${M}`);
+  row("calls + interviews",String(n("call")+n("interview")),`600 30px ${M}`);
+  row("offers",String(n("offer")),`600 30px ${M}`,n("offer")?"#0a9e5f":INK);
+  row("ghosted",String(n("ghosted")),`600 30px ${M}`);
+  y+=8;row("hope","∞",`800 40px ${M}`);dash();
+  const tag=n("offer")?"offer secured. receipts kept.":real.some(a=>HEARD.includes(a.status))?"they're calling back. keep going.":"every no is a receipt. keep going.";
+  T(tag,C,y+6,'700 50px Caveat,cursive',"#e0409f","center");y+=70;
+  let h=hash("hunt"+real.length);x.fillStyle=INK;let bx=C-200;while(bx<C+200){h=(h*1103515245+12345)>>>0;const w=2+(h>>>16)%6;x.fillRect(bx,y,w,90);bx+=w+3+(h>>>20)%4}y+=130;
+  T("thank u, next ✶",C,y,`600 28px ${M}`,INK,"center");
+  ph=y+70;const px=(W-pw)/2,py=Math.max(200,Math.round((H-ph)/2+30));x=main;
+  T("my job hunt, printed",W/2,py-56,'900 54px Unbounded,sans-serif',"#fff","center");
+  x.fillStyle="#0e1040";paper(px+18,py+18);x.fill();x.fillStyle="#fbfaf3";paper(px,py);x.fill();
+  x.drawImage(oc,0,0,pw,ph,px,py,pw,ph);
+  T("receipts-28k.pages.dev",W/2,H-80,'700 30px "DM Sans",sans-serif',"rgba(255,255,255,.9)","center");
+}
+async function openHunt(){
+  $("hrOv").classList.add("open");
+  try{await Promise.all([document.fonts.load("900 40px Unbounded"),document.fonts.load('600 28px "JetBrains Mono"'),document.fonts.load('700 28px "DM Sans"'),document.fonts.load("700 46px Caveat")])}catch{}
+  huntDraw();
+}
+$("hrHide").onchange=huntDraw;$("hrX").onclick=()=>closeOv("hrOv");$("fHunt").onclick=openHunt;
+$("hrShare").onclick=async()=>{
+  const blob=await new Promise(r=>$("hrCv").toBlob(r,"image/png"));if(!blob){toast("couldn't make the image");return}
+  const file=new File([blob],"my-job-hunt-receipt.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-job-hunt-receipt.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("saved the image");
 };
 
 /* ---- people (recruiter memory) */

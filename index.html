@@ -761,11 +761,118 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 @keyframes breathe{50%{transform:scale(1.04)}}
 @media (max-width:760px){.toast{bottom:96px}}
 @media (max-width:640px){.mmc{flex-direction:column;align-items:flex-start;padding:16px}.mmc.run{align-items:center;text-align:center}.mma .btn{flex:1 1 auto}}
+
+/* ===== first shift: setup checklist ===== */
+#onb{padding:0!important;overflow:hidden}
+.onbh{padding:16px 20px 12px;border-bottom:2px dashed #b8bbd3}
+.onbh small,.onl small{display:block;font:700 12px "JetBrains Mono",monospace;color:var(--soft)}
+.onbh b{font:800 20px Unbounded,sans-serif}
+.onbx{display:flex;gap:8px;align-items:center}
+.onbx .mini{font:700 12px "JetBrains Mono",monospace;background:none;border:0;text-decoration:underline;color:var(--ink);cursor:pointer}
+.onbp{margin:0 20px;border-radius:0!important}
+.onw{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;padding:16px 20px 20px}
+@media (max-width:760px){.onw{grid-template-columns:1fr}}
+.onn{background:#fff;border:2.5px solid var(--k);box-shadow:5px 5px 0 var(--k);padding:18px;display:grid;gap:10px;align-content:start;position:relative;animation:onPop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes onPop{from{transform:translateY(10px) scale(.97);opacity:0}}
+.onn .ic{width:54px;height:54px;display:grid;place-items:center;font-size:26px;background:var(--y);border:2.5px solid var(--k);border-radius:10px;transform:rotate(-4deg)}
+.onn small{font:700 12px "JetBrains Mono",monospace;color:var(--soft)}
+.onn b{font:800 21px/1.15 Unbounded,sans-serif}
+.onn p{margin:0;color:var(--soft);font-size:15px;line-height:1.45}
+.onn .btn{justify-self:start;margin-top:4px}
+.onn .why{position:absolute;right:14px;top:14px;font:700 22px Caveat,cursive;color:var(--interview);transform:rotate(6deg)}
+.onl{font-family:"JetBrains Mono",monospace;font-size:13.5px;align-self:start}
+.onl ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}
+.onl li button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:baseline;gap:8px;padding:7px 6px;border-radius:6px;cursor:pointer}
+.onl li button:hover,.onl li button:focus-visible{background:#fff;outline:2px solid var(--k)}
+.onl .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.onl .dots{flex:1;border-bottom:2px dotted #b8bbd3;transform:translateY(-4px);min-width:12px}
+.onl .tm{white-space:nowrap;color:var(--soft)}
+.onl li.d .nm{text-decoration:line-through;opacity:.55}
+.onl li.d .tm{color:var(--offer);font-weight:900;border:2px solid currentColor;border-radius:4px;padding:0 5px;transform:rotate(-6deg);display:inline-block}
+.onl li.n button{background:#fff;outline:2px solid var(--k);font-weight:800}
+.onl li.n .nm::before{content:"▸ ";color:var(--interview)}
+.onl li.l{opacity:.6}
+.onl .tot{display:flex;justify-content:space-between;border-top:2px dashed #b8bbd3;margin-top:8px;padding:8px 6px 0;font-weight:800}
+.onl .bon{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.onl .bon button{font:700 12px "JetBrains Mono",monospace;border:2px dashed #8c91b8;background:none;border-radius:99px;padding:4px 10px;color:var(--ink);cursor:pointer}
+.onl .bon button.d{border-style:solid;border-color:var(--offer);color:var(--offer)}
+.onfin{padding:26px 20px;text-align:center;display:grid;gap:8px;justify-items:center}
+.onfin .stamp{font:900 26px Unbounded,sans-serif;color:var(--offer);border:4px solid currentColor;border-radius:8px;padding:6px 16px;transform:rotate(-6deg);animation:stampIn .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampIn{from{transform:scale(2.4) rotate(-20deg);opacity:0}}
+.thelp{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--ink);background:none;color:var(--ink);font:900 15px "JetBrains Mono",monospace;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.thelp:hover{background:var(--y)}
+@media (max-width:760px){.thelp{display:none}}
+
+/* ===== quick tour: a receipt that prints each step ===== */
+#tourOv{align-items:center}
+.tour{width:100%;max-width:470px;margin:auto}
+.tslot{height:26px;margin:0 -8px;background:var(--k);border:2.5px solid #000;border-radius:14px 14px 6px 6px;position:relative;z-index:2;box-shadow:0 5px 0 #000}
+.tslot::after{content:"";position:absolute;left:18px;right:18px;bottom:6px;height:5px;background:#000;border-radius:3px}
+.tslot::before{content:"";position:absolute;right:14px;top:7px;width:8px;height:8px;border-radius:50%;background:#7dffa8;box-shadow:0 0 8px #7dffa8}
+.tpap{background:var(--th);color:var(--ink);margin:-4px 10px 0;padding:24px 22px 16px;font-family:"JetBrains Mono",monospace;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.4);touch-action:pan-y}
+.tpap.print{animation:tprint .55s steps(9) both}
+@keyframes tprint{from{clip-path:inset(0 0 100% 0);transform:translateY(-24px)}to{clip-path:inset(0);transform:none}}
+.tpap .tm{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);border-bottom:2px dashed #b8bbd3;padding-bottom:8px}
+.tpap h2{font:800 clamp(22px,5vw,27px)/1.1 Unbounded,sans-serif;margin:14px 0 12px;letter-spacing:-.01em}
+.tpap>p{font:500 15.5px/1.5 "DM Sans",sans-serif;margin:12px 0 0}
+.tpap>p b{background:var(--y);color:var(--yink);padding:0 3px}
+.tdemo{background:#ecebe3;border:2px solid var(--k);border-radius:8px;padding:14px;min-height:150px;font-size:12.5px;position:relative;overflow:hidden;display:grid;align-content:center}
+.tnav{display:flex;align-items:center;gap:12px;padding:16px 10px 0;margin:0 10px;background:var(--th);border-top:2px dashed #b8bbd3}
+.tnav{padding:14px 22px 20px;margin:0 10px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.tnav #tBack{background:none;border:0;font:700 14px "JetBrains Mono",monospace;color:var(--ink);cursor:pointer;text-decoration:underline}
+.tdots{flex:1;display:flex;gap:6px;justify-content:center}
+.tdots i{width:8px;height:8px;border-radius:2px;background:#cfd0dd;transition:width .25s,background .25s}
+.tdots i.past{background:var(--k)}.tdots i.on{width:22px;background:var(--interview)}
+.tnav .btn{min-height:44px}
+.tskip{display:block;margin:14px auto 0;background:none;border:0;color:#fff;opacity:.8;font:700 13px "JetBrains Mono",monospace;text-decoration:underline;cursor:pointer}
+.tfine{font:500 12.5px "JetBrains Mono",monospace;color:var(--soft);margin-top:8px!important}
+/* demo bits */
+.ms{display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid var(--k);padding:8px 10px;margin:4px 0;box-shadow:3px 3px 0 var(--k)}
+.ms span{color:var(--c);font-weight:800;border:2px solid currentColor;padding:0 6px;border-radius:4px;transform:rotate(-3deg)}
+.d1 .ms{animation:msIn 4.2s var(--d) infinite both}
+@keyframes msIn{0%{opacity:0;transform:translateY(-16px)}10%,86%{opacity:1;transform:none}100%{opacity:0}}
+.bw{background:#fff;border:2px solid var(--k);border-radius:8px;overflow:hidden;position:relative}
+.bbar{display:flex;gap:4px;align-items:center;padding:6px 8px;background:#d9d8cc;border-bottom:2px solid var(--k);font-size:11px}
+.bbar i{width:8px;height:8px;border-radius:50%;background:var(--k);opacity:.35}
+.bbar span{margin-left:6px;background:#fff;padding:1px 8px;border-radius:99px;flex:1;opacity:.75;overflow:hidden;white-space:nowrap}
+.bj{padding:12px;display:grid;gap:2px}
+.bj small{opacity:.65}
+.cbtn{position:absolute;right:10px;top:42px;font-style:normal;background:var(--y);color:var(--yink);border:2px solid var(--k);border-radius:99px;padding:3px 10px;font-weight:800;animation:cpress 4.4s infinite}
+@keyframes cpress{0%,42%{transform:none;box-shadow:2px 2px 0 var(--k)}46%{transform:translate(2px,2px);box-shadow:0 0 0 var(--k)}52%,100%{transform:none;box-shadow:2px 2px 0 var(--k)}}
+.cur{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--interview);border:3px solid #fff;box-shadow:0 0 0 2px var(--k);animation:cur 4.4s infinite;pointer-events:none}
+@keyframes cur{0%{left:12%;top:88%;opacity:0}12%{opacity:1}40%,50%{left:calc(100% - 56px);top:48px;opacity:1}68%,100%{left:calc(100% - 56px);top:48px;opacity:0}}
+.d2 .ok{color:var(--offer);font-weight:800;margin-top:10px;animation:okIn 4.4s infinite}
+@keyframes okIn{0%,50%{opacity:0;transform:translateY(12px)}58%,92%{opacity:1;transform:none}100%{opacity:0}}
+.mail{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--k);border-radius:8px;padding:8px 10px;margin-bottom:12px;animation:mail 4.6s infinite}
+.mail>span{font-size:20px}.mail small{display:block;opacity:.7}
+@keyframes mail{0%{opacity:0;transform:translateX(50px)}12%,92%{opacity:1;transform:none}100%{opacity:0}}
+.st{display:grid!important;grid-template-columns:1fr auto}.st b{grid-area:1/1}.st span{grid-area:1/2}
+.s1{--c:var(--applied);animation:s1 4.6s infinite}
+.s2{--c:var(--interview);animation:s2 4.6s infinite}
+@keyframes s1{0%,40%{opacity:1}44%,100%{opacity:0}}
+@keyframes s2{0%,42%{opacity:0;transform:scale(2.4) rotate(-14deg)}50%,92%{opacity:1;transform:rotate(-3deg)}100%{opacity:0}}
+.stk{background:var(--y);color:var(--yink);padding:8px 12px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--k);font:600 20px/1.1 Caveat,cursive;width:max-content;max-width:100%;margin-bottom:12px}
+.dr{background:#fff;border:2px solid var(--k);border-radius:8px;padding:8px 10px}
+.dr small{opacity:.6}
+.dr p{margin:4px 0 8px;white-space:nowrap;overflow:hidden;width:0;max-width:100%;border-right:2px solid var(--k);animation:type 5s steps(32) infinite}
+@keyframes type{0%,8%{width:0}55%,100%{width:32ch}}
+.dr em{font-style:normal;font-weight:800;background:var(--offer);color:#fff;padding:2px 12px;border-radius:99px;display:inline-block;animation:send 5s infinite}
+@keyframes send{0%,60%{opacity:.3;transform:none}66%{transform:scale(1.15)}72%,100%{opacity:1;transform:none}}
+.br{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;margin:7px 0}
+.br i{display:block;height:20px;width:var(--w);background:var(--c);border:2px solid var(--k);transform-origin:left;animation:grow 4.4s var(--d) infinite both;position:relative}
+.br i::after{content:attr(data-r);position:absolute;left:calc(100% + 6px);top:0;font-style:normal;white-space:nowrap;font-weight:800}
+@keyframes grow{0%{transform:scaleX(0)}30%,94%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+.d5 .hint{font:600 19px Caveat,cursive;color:var(--interview);margin:6px 0 0;transform:rotate(-2deg)}
+.ck{display:flex;gap:10px;align-items:center;padding:4px 0}
+.ck i{width:20px;height:20px;border:2px solid var(--k);background:#fff;display:grid;place-items:center;flex:none;font-style:normal}
+.ck i::after{content:"✓";color:var(--offer);font-weight:900;animation:pop 6s calc(var(--i)*.55s) infinite both}
+@keyframes pop{0%{transform:scale(0)}8%,90%{transform:scale(1)}100%{transform:scale(0)}}
+@media (prefers-reduced-motion:reduce){.tdemo *,.tdemo *::after,.tpap.print{animation:none!important;opacity:1!important}.dr p{width:32ch}}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
-<nav class="tabs" id="tabs" aria-label="Sections"><div class="tpaper"><a class="tlogo" href="#home"><i>r</i>receipts.</a><div class="tl2"><a href="#home" data-go="home"><b>⌂</b>home</a><a href="#wall" data-go="wall"><b>▤</b>receipts<em id="tbWall"></em></a><a href="#chase" data-go="chase"><b>✓</b>to-do<em id="tbChase"></em></a><a href="#inbox" data-go="inbox"><b>✉</b>replies<em id="tbInbox"></em></a><a href="#stats" data-go="stats"><b>↗</b>stats</a></div><div class="tmeta"><button class="tweek" id="recapBtn" type="button">my week</button><span class="tclk" id="tClock"></span><button class="tyou" id="tYou" type="button"><b>G</b>sign in</button></div></div></nav>
+<nav class="tabs" id="tabs" aria-label="Sections"><div class="tpaper"><a class="tlogo" href="#home"><i>r</i>receipts.</a><div class="tl2"><a href="#home" data-go="home"><b>⌂</b>home</a><a href="#wall" data-go="wall"><b>▤</b>receipts<em id="tbWall"></em></a><a href="#chase" data-go="chase"><b>✓</b>to-do<em id="tbChase"></em></a><a href="#inbox" data-go="inbox"><b>✉</b>replies<em id="tbInbox"></em></a><a href="#stats" data-go="stats"><b>↗</b>stats</a></div><div class="tmeta"><button class="thelp" id="tHelp" type="button" aria-label="Quick tour of receipts" title="quick tour">?</button><button class="tweek" id="recapBtn" type="button">my week</button><span class="tclk" id="tClock"></span><button class="tyou" id="tYou" type="button"><b>G</b>sign in</button></div></div></nav>
 <div class="wrap">
   <section class="hero" data-in="home">
     <div>
@@ -796,8 +903,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 
 <div class="wrap">
   <header class="vhead" id="vhead" data-in="wall chase inbox stats"><a class="vlogo" href="#home"><i>r</i>receipts.</a><div class="vslip"><span class="vm" id="vM"></span><h1 id="vT"></h1></div><p id="vP"></p></header>
-  <section class="band mmb" id="mmBand" data-in="home" hidden><div id="mm"></div></section>
   <section class="band" id="onbBand" data-in="home" hidden><div id="onb"></div></section>
+  <section class="band mmb" id="mmBand" data-in="home" hidden><div id="mm"></div></section>
   <section class="band" id="upBand" data-in="home chase" hidden>
     <div class="sh"><h2>coming up</h2><p>assessments, calls and interviews with a date. add them to your calendar.</p><a class="all" href="#chase">see all</a></div>
     <div class="ups" id="ups"></div>
@@ -835,7 +942,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       <div class="li2"><span>offers</span><i></i><b id="fO">0</b></div>
       <div class="li2 tot"><span>hope</span><i></i><b>∞</b></div>
       <div class="dash"></div>
-      <nav class="fl" aria-label="More"><a href="/how" class="li2"><span>how it works</span><i></i><b>free</b></a><a href="/install" class="li2"><span>get the capture button</span><i></i><b>free</b></a><a href="/faq" class="li2"><span>faq</span><i></i><b>free</b></a><a href="/about" class="li2"><span>about + contact</span><i></i><b>free</b></a><a href="/legal/privacy" class="li2"><span>privacy</span><i></i><b>yours</b></a><a href="/legal/terms" class="li2"><span>terms</span><i></i><b>fair</b></a></nav>
+      <nav class="fl" aria-label="More"><a href="/?tour=1" class="li2"><span>40-sec tour</span><i></i><b>new</b></a><a href="/how" class="li2"><span>how it works</span><i></i><b>free</b></a><a href="/install" class="li2"><span>get the capture button</span><i></i><b>free</b></a><a href="/faq" class="li2"><span>faq</span><i></i><b>free</b></a><a href="/about" class="li2"><span>about + contact</span><i></i><b>free</b></a><a href="/legal/privacy" class="li2"><span>privacy</span><i></i><b>yours</b></a><a href="/legal/terms" class="li2"><span>terms</span><i></i><b>fair</b></a></nav>
       <div class="dash"></div>
       <div class="who2"><span id="where">saved on this device</span><span id="authBox"></span><button id="copyBk">copy backup</button><button id="fHunt" type="button">print this as an image</button></div>
       <div class="bc2" id="fBc" aria-hidden="true"></div>
@@ -844,6 +951,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   </footer>
 </div>
 
+<div class="ov" id="tourOv" role="dialog" aria-modal="true" aria-label="Quick tour"><div class="tour"><div class="tslot"></div><div class="tpap" id="tPap"></div><div class="tnav"><button id="tBack" type="button">back</button><div class="tdots" id="tDots"></div><button class="btn y" id="tNext" type="button">next</button></div><button class="tskip" id="tSkip" type="button">skip the tour</button></div></div>
 <div class="ov" id="formOv" role="dialog" aria-modal="true" aria-labelledby="fTitle">
   <form class="sheet" id="form">
     <h2 id="fTitle">print a new receipt</h2>
@@ -1093,7 +1201,7 @@ function actLog(){
 let mmTick=0;
 function mmRender(){
   const band=$("mmBand"),real=items.filter(a=>!a.sample);
-  if(!signedIn&&!real.length){band.hidden=true;return}
+  if(!real.length){band.hidden=true;return}
   const td=today();if(localStorage.getItem("rc.mmX")===td){band.hidden=true;return}
   const g=+localStorage.getItem("rc.goal")||3,n=real.filter(a=>a.applied===td).length,end=+localStorage.getItem("rc.mmT")||0,S=real.length,H=real.filter(a=>HEARD.includes(a.status)).length;
   const odds=S>=5&&H>0?`at your rate, 10 more applications is about <b>${Math.max(1,Math.round(10*H/S))}</b> ${Math.round(10*H/S)<=1?"reply":"replies"} (${H} of ${S} have replied so far)`:`send 5 and ana will work out your real odds`;
@@ -1396,7 +1504,7 @@ document.addEventListener("click",async e=>{
   else if(t.dataset.done){const a=items.find(x=>x.id===t.dataset.done);if(a)await persist({...a,follow:addDays(today(),7),followAuto:false,events:[...(a.events||[]),{id:"f"+uid(),t:Date.now(),type:"wrote",title:"you followed up",src:"you"}]});toast("nice. next nudge in a week")}
 });
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){closeOv("formOv");closeOv("callOv");closeOv("storyOv");closeOv("draftOv");closeOv("youOv");closeOv("recapOv");closeOv("hrOv");closeOv("fitOv");closeChat();$("resPop").hidden=true}
+  if(e.key==="Escape"){closeOv("tourOv");closeOv("formOv");closeOv("callOv");closeOv("storyOv");closeOv("draftOv");closeOv("youOv");closeOv("recapOv");closeOv("hrOv");closeOv("fitOv");closeChat();$("resPop").hidden=true}
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="j"){e.preventDefault();openChat()}
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCall()}
 });
@@ -1871,14 +1979,62 @@ function goalRender(){
   if(n>=g&&items.length&&localStorage.getItem("rc.goalDay")!==today()){localStorage.setItem("rc.goalDay",today());if(!RM)toast("daily goal hit 🎉 that's the habit")}
 }
 $("goalPill").onclick=()=>{const o=[1,2,3,5,8,10],g=+localStorage.getItem("rc.goal")||3;localStorage.setItem("rc.goal",o[(o.indexOf(g)+1)%o.length]);goalRender();toast("daily goal: "+localStorage.getItem("rc.goal")+" a day")};
+let meKnown=false,authOK=false;
 function onbRender(){
-  const band=$("onbBand");if(!signedIn||localStorage.getItem("rc.onbX")){band.hidden=true;return}
-  const S=[["🧲","get the capture button","log applications from any site, no email needed",!!localStorage.getItem("rc.capSeen"),()=>openYou("capture")],["📄","add your resume","ana scores it against every job",resumes.length>0,()=>openYou("resumes")],["📬","connect Gmail","replies + interviews fill in by themselves",gConn,()=>{location.href="/api/gmail/connect"}],["🔔","turn on alerts","never miss a deadline or a reply",typeof Notification!=="undefined"&&Notification.permission==="granted",()=>openYou("alerts")],["🫶","share with a friend","accountability + cheers",!!(bd&&bd.enabled),()=>openYou("friends")]];
-  const done=S.filter(s=>s[3]).length;if(done===S.length){band.hidden=true;return}
-  band.hidden=false;$("onb").innerHTML=`<div class="onbh"><b>get set up · ${done}/${S.length}</b><button class="x2" id="onbX" aria-label="Hide setup">✕</button></div><div class="onbp"><i style="width:${done/S.length*100}%"></i></div><div class="onbs">${S.map((s,i)=>`<button class="onbi${s[3]?" done":""}" data-onb="${i}"><span>${s[3]?"✓":s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></button>`).join("")}</div>`;
-  $("onbX").onclick=()=>{localStorage.setItem("rc.onbX","1");band.hidden=true};
-  $("onb").onclick=e=>{const b=e.target.closest("[data-onb]");if(b)S[+b.dataset.onb][4]()};
+  const band=$("onbBand");
+  if(!meKnown||!authOK||localStorage.getItem("rc.onbX")){band.hidden=true;return}
+  const real=items.filter(a=>!a.sample),nOK=typeof Notification!=="undefined"&&Notification.permission==="granted";
+  const S=[
+   ["☺","sign in with Google","so your receipts are saved to your account and show up on your phone and laptop.","10 sec",signedIn,()=>{location.href="/api/auth/login"}],
+   ["＋","log your first application","paste a job link or type the company. ana fills in the rest.","20 sec",real.length>0,()=>$("addBtn").click()],
+   ["🧲","get the capture button","one tap logs a job from LinkedIn, Internshala or any site. works on phone too.","1 min",!!localStorage.getItem("rc.capSeen"),()=>openYou("capture")],
+   ["📄","add your resume","ana checks how well it fits each job and tells you what to change.","30 sec",resumes.length>0,()=>openYou("resumes")],
+   ["🔔","turn on alerts","get a ping for test deadlines, interviews and new replies.","5 sec",nOK,()=>openYou("alerts")]];
+  const B=[["📬","connect Gmail (beta)",gConn,()=>{if(!needSignin())location.href="/api/gmail/connect"}],["🫶","add a hype friend",!!(bd&&bd.enabled),()=>openYou("friends")]];
+  const done=S.filter(x=>x[4]).length,ni=S.findIndex(x=>!x[4]);
+  const prev=+localStorage.getItem("rc.onbN");
+  if(signedIn){if(done>prev&&localStorage.getItem("rc.onbN")!==null&&ni>-1)toast("✓ step done. next up: "+S[ni][1]);try{localStorage.setItem("rc.onbN",done)}catch{}}
+  if(ni<0){
+    if(localStorage.getItem("rc.onbDone")){band.hidden=true;return}
+    band.hidden=false;$("onb").innerHTML=`<div class="onfin"><div class="stamp">shift complete</div><b style="font:800 19px Unbounded,sans-serif">you're fully set up 🎉</b><p class="sub" style="margin:0">now go apply. every job you log prints a receipt.</p><button class="btn y" id="onbOk" type="button">let's go</button></div>`;
+    $("onbOk").onclick=()=>{try{localStorage.setItem("rc.onbDone","1")}catch{}band.hidden=true};return}
+  const n=S[ni],left=S.filter(x=>!x[4]).map(x=>parseInt(x[3])*(x[3].includes("min")?60:1)).reduce((a,b)=>a+b,0);
+  const hint=["start here","the fun part","the big time saver","ana's favourite","last one!"][ni];
+  band.hidden=false;
+  $("onb").innerHTML=`<div class="onbh"><div><small>your first shift</small><b>${done} of ${S.length} done</b></div><div class="onbx"><button class="mini" id="onbT" type="button">replay tour</button><button class="x2" id="onbX" aria-label="Hide setup">✕</button></div></div><div class="onbp"><i style="width:${done/S.length*100}%"></i></div>
+  <div class="onw"><div class="onn" data-k="${ni}"><span class="why">${hint}</span><span class="ic">${n[0]}</span><small>next up · takes ${n[3]}</small><b>${n[1]}</b><p>${n[2]}</p><button class="btn y" data-onb="${ni}" type="button">${ni?"do it":"sign in with Google"}</button></div>
+  <div class="onl"><small>setup receipt</small><ol>${S.map((x,i)=>`<li class="${x[4]?"d":i===ni?"n":"l"}"><button data-onb="${i}" type="button"><span class="nm">${x[1]}</span><span class="dots"></span><span class="tm">${x[4]?"done":x[3]}</span></button></li>`).join("")}</ol>
+  <div class="tot"><span>time left</span><span>≈ ${left>=60?Math.round(left/60)+" min":left+" sec"}</span></div>
+  <div class="bon"><small>bonus:</small>${B.map((x,i)=>`<button class="${x[2]?"d":""}" data-onbb="${i}" type="button">${x[2]?"✓ ":x[0]+" "}${x[1]}</button>`).join("")}</div></div></div>`;
+  $("onbX").onclick=()=>{try{localStorage.setItem("rc.onbX","1")}catch{}band.hidden=true;toast("setup hidden. the ? button brings back the tour")};
+  $("onbT").onclick=openTour;
+  $("onb").onclick=e=>{const b=e.target.closest("[data-onb]");if(b){const x=S[+b.dataset.onb];if(x[4])toast("already done ✓");else x[5]()}const c=e.target.closest("[data-onbb]");if(c)B[+c.dataset.onbb][3]()};
 }
+/* quick tour */
+const TOUR=[
+ ["every job you apply to becomes a receipt.","receipts. keeps your whole job hunt in one place: <b>what you applied to, who replied, what's next</b>. 40-second tour?",`<div class="d1"><div class="ms" style="--d:0s;--c:var(--applied)"><b>Pixelpop</b><span>applied</span></div><div class="ms" style="--d:.45s;--c:var(--interview)"><b>Chai Labs</b><span>interview</span></div><div class="ms" style="--d:.9s;--c:var(--offer)"><b>Nimbus</b><span>offer 🎉</span></div></div>`],
+ ["apply anywhere. log it in one tap.","on LinkedIn, Internshala or any job site, hit <b>capture</b>. company, role and link get saved for you. no typing.",`<div class="d2"><div class="bw"><div class="bbar"><i></i><i></i><i></i><span>linkedin.com/jobs/brand-designer</span></div><div class="bj"><b>Brand Designer</b><small>Pixelpop · Bengaluru</small><small>posted 2 days ago</small></div><em class="cbtn">🧲 capture</em><span class="cur"></span></div><div class="ms ok">✓ logged: Pixelpop, Brand Designer</div></div>`],
+ ["replies sort themselves.","got an email about a test, a call or an interview? the receipt <b>updates its status</b> and adds the date. no spreadsheet stress.",`<div class="d3"><div class="mail"><span>✉</span><div><b>Pixelpop HR</b><small>loved your portfolio. free thursday 11am?</small></div></div><div class="ms st"><b>Pixelpop</b><span class="s1">applied</span><span class="s2">interview</span></div></div>`],
+ ["never forget to follow up.","quiet for a week? ana tells you <b>who to nudge</b> and writes the message. you just hit send.",`<div class="d4"><div class="stk">Chai Labs · quiet for 7 days. nudge?</div><div class="dr"><small>ana wrote:</small><p>Hi Riya, any update on the role?</p><em>send</em></div></div>`],
+ ["see what's actually working.","stats show <b>where replies come from</b>, so you put your energy in the right place. print your week and flex it.",`<div class="d5">${[["LinkedIn","90%","2 replies","var(--applied)",0],["Internshala","55%","3 replies","var(--assessment)",.2],["cold email","28%","4 replies","var(--offer)",.4]].map(r=>`<div class="br"><span>${r[0]}</span><i style="--w:${r[1]};--c:${r[3]};--d:${r[4]}s" data-r="${r[2]}"></i></div>`).join("")}<p class="hint">cold email: fewest sent, most replies 👀</p></div>`],
+ ["your first shift: 2 minutes.","five quick steps and you're set. the checklist on your home page walks you through each one.",`<div class="d6">${["sign in with Google","log your first application","get the capture button","add your resume","turn on alerts"].map((t,i)=>`<div class="ck" style="--i:${i}"><i></i><span>${t}</span></div>`).join("")}</div>`]];
+let tI=0;
+function tourShow(i){
+  tI=Math.max(0,Math.min(TOUR.length-1,i));const s=TOUR[tI],last=tI===TOUR.length-1,p=$("tPap");
+  p.innerHTML=`<div class="tm"><span>receipts. quick tour</span><span>${tI+1} of ${TOUR.length}</span></div><h2>${s[0]}</h2><div class="tdemo">${s[2]}</div><p>${s[1]}</p>${last&&!signedIn&&authOK?`<p class="tfine">no account? it still works. receipts stay on this device.</p>`:""}`;
+  p.classList.remove("print");void p.offsetWidth;p.classList.add("print");
+  $("tDots").innerHTML=TOUR.map((_,j)=>`<i class="${j===tI?"on":j<tI?"past":""}"></i>`).join("");
+  $("tBack").style.visibility=tI?"visible":"hidden";
+  $("tNext").textContent=last?(signedIn||!authOK?"start setup":"sign in with Google"):tI?"next":"show me";
+  $("tSkip").textContent=last&&!signedIn&&authOK?"look around first":"skip the tour";
+}
+function openTour(){$("tourOv").classList.add("open");tourShow(0);try{localStorage.setItem("rc.tour","1")}catch{}setTimeout(()=>$("tNext").focus(),60)}
+function endTour(){closeOv("tourOv");try{localStorage.removeItem("rc.onbX")}catch{}onbRender();if(!$("onbBand").hidden){if(location.hash&&location.hash!=="#home")location.hash="#home";setTimeout(()=>$("onbBand").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"}),120)}}
+$("tNext").onclick=()=>{if(tI<TOUR.length-1)return tourShow(tI+1);if(!signedIn&&authOK){location.href="/api/auth/login";return}endTour()};
+$("tBack").onclick=()=>tourShow(tI-1);$("tSkip").onclick=endTour;$("tHelp").onclick=openTour;
+addEventListener("keydown",e=>{if(!$("tourOv").classList.contains("open"))return;if(e.key==="ArrowRight")$("tNext").click();if(e.key==="ArrowLeft"&&tI)tourShow(tI-1)});
+{let x0=null;$("tPap").addEventListener("pointerdown",e=>{x0=e.clientX});$("tPap").addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(dx<-50&&tI<TOUR.length-1)tourShow(tI+1);if(dx>50&&tI)tourShow(tI-1)})}
+function maybeTour(){meKnown=true;onbRender();const q=new URLSearchParams(location.search);if(q.get("tour")){history.replaceState(null,"","/");setTimeout(openTour,400);return}if(q.toString()||localStorage.getItem("rc.tour")||items.some(a=>!a.sample))return;setTimeout(openTour,900)}
 /* boot */
 items=loadLocal();setWhere();render();
 (async()=>{
@@ -1887,9 +2043,10 @@ items=loadLocal();setWhere();render();
     try{const r=await fetch("/api/extract");if(r.ok){const d=await r.json();remoteAI=!!d.ok}}catch{}
     try{
       const m=await (await fetch("/api/me")).json();
-      if(!m.configured){$("tYou").hidden=true;return}
+      if(!m.configured){$("tYou").hidden=true;maybeTour();return}
+      authOK=true;
       const box=$("authBox");
-      if(!m.user){box.innerHTML='<button id="signIn">sign in with Google to sync</button>';$("signIn").onclick=()=>{location.href="/api/auth/login"};return}
+      if(!m.user){box.innerHTML='<button id="signIn">sign in with Google to sync</button>';$("signIn").onclick=()=>{location.href="/api/auth/login"};maybeTour();return}
       const local=loadLocal();
       let server=await (await fetch("/api/receipts")).json();server=server.items||[];
       const have=new Set(server.map(x=>x.id));
@@ -1920,8 +2077,9 @@ items=loadLocal();setWhere();render();
         setInterval(()=>{if(gConn&&!gBad&&!gBusy&&Date.now()-lastSync()>(document.hidden?15e5:6e5))gmailSync(false,true);else gLabel()},60000);
         document.addEventListener("visibilitychange",()=>{if(!document.hidden&&gConn&&!gBad&&!gBusy&&Date.now()-lastSync()>3e5)gmailSync(false,true)});
       }
+      maybeTour();
       $("signOut").onclick=async()=>{await fetch("/api/auth/logout",{method:"POST"});try{localStorage.removeItem(LK)}catch{}location.reload()};
-    }catch{}
+    }catch{if(!meKnown)maybeTour()}
     return}
   try{sampleFn=await C.use("sample")}catch{}
   let db=null,me=null;try{[db,me]=await Promise.all([C.use("db"),C.use("user")])}catch{}

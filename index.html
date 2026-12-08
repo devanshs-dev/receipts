@@ -502,16 +502,118 @@ textarea{min-height:90px;resize:vertical}
 #onb{background:#fff;color:var(--ink);border-radius:20px;padding:16px;box-shadow:var(--shadow)}.onbh{display:flex;justify-content:space-between;align-items:center}.onbh b{font:800 16px Unbounded,sans-serif}.onbh .x2{position:static}.onbp{height:8px;background:#e3e5f3;border-radius:99px;overflow:hidden;margin:10px 0 14px}.onbp i{display:block;height:100%;background:var(--offer);border-radius:99px;transition:width .6s}
 .onbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.onbi{text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;display:grid;gap:2px;cursor:pointer;transition:transform .15s,border-color .15s}.onbi:hover{transform:translateY(-2px);border-color:var(--applied)}.onbi span{font-size:22px}.onbi b{font-size:14px}.onbi small{color:var(--soft);font-size:12.5px;line-height:1.3}.onbi.done{background:#e6fbef;border-color:#9de6bf}.onbi.done span{color:var(--offer);font-weight:900}
 .legal{opacity:.85}.legal a{color:inherit}
+
+/* ===== v4: sticker-zine pass ===== */
+:root{--k:#0e1040}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vx{display:none!important}
+/* ink outlines + hard shadows instead of soft blur */
+.btn{border:2.5px solid var(--k)!important}
+.btn.y,.btn.w,.btn.pl{box-shadow:4px 4px 0 var(--k)!important}
+.btn.y:hover,.btn.w:hover,.btn.pl:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--k)!important}
+.btn.y:active,.btn.w:active,.btn.pl:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--k)!important;transition-duration:.05s}
+.stub,.tk,.fr,.note,.qbox,.onbs,.plt,.sx>div{border:2.5px solid var(--k);box-shadow:5px 5px 0 var(--k)!important}
+.note{border-radius:3px}
+.fr{transition:transform .12s,box-shadow .12s}
+.fr:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--k)!important}
+.fr:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--k)!important}
+.rc{box-shadow:none!important;filter:drop-shadow(5px 6px 0 var(--k))}
+.rc:hover{filter:drop-shadow(9px 11px 0 var(--k))}
+.qbox:focus-within{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--k)!important}
+.hb{border:2px solid #fff;background:transparent;box-shadow:2px 2px 0 var(--k)}
+.ticker{border-block:3px solid var(--k);box-shadow:0 6px 0 var(--k)}
+.sheet{border:3px solid var(--k);box-shadow:8px 8px 0 var(--k)}
+/* section heads: big, left, with a sticker link */
+.sh{align-items:center;margin-bottom:20px}
+.sh h2{font-size:clamp(28px,4.4vw,46px);letter-spacing:-.03em}
+.sh .all{margin-left:auto;background:var(--y);color:var(--yink);font-weight:800;font-size:14px;text-decoration:none;padding:7px 14px;border:2.5px solid var(--k);border-radius:999px;box-shadow:3px 3px 0 var(--k);transform:rotate(-3deg);transition:transform .15s}
+.sh .all:hover{transform:rotate(0) scale(1.06)}
+.sh .all::after{content:" ›"}
+body[data-view=home] .sh p,body:not([data-view=home]) .sh .all{display:none}
+body[data-view=home] .sh .mini{display:none}
+/* home = overview only */
+body[data-view=home] #ups>.tk:nth-child(n+3),body[data-view=home] #feed2>.fr:nth-child(n+4),body[data-view=home] #feed2 .more,
+body[data-view=home] #notes>.note:nth-child(n+3),body[data-view=home] #notes .more,body[data-view=home] #grid>.rc:nth-child(n+4),
+body[data-view=home] .bar,body[data-view=home] .pipe{display:none!important}
+body[data-view=home] .band{padding-block:clamp(26px,4vw,44px)}
+body[data-view=wall] [data-in="home wall"] .sh{display:none}
+.search{border:2.5px solid var(--k)!important;box-shadow:4px 4px 0 var(--k)!important}
+/* tabs */
+.tabs{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px max(4vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:2.5px solid var(--k)}
+.tlogo,.vlogo{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:900 16px Unbounded,sans-serif}
+.tlogo i,.vlogo i{width:26px;height:26px;border-radius:7px;background:var(--y);color:var(--yink);display:grid;place-items:center;font-style:normal;transform:rotate(-8deg);border:2px solid var(--k)}
+.tl2{display:flex;gap:4px;margin:0 auto;background:var(--k);padding:4px;border-radius:999px}
+.tl2 a,.tyou{position:relative;display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;border:0;background:none;transition:color .15s}
+.tl2 a b,.tyou b{font-size:13px;opacity:.75}
+.tl2 a:hover{color:var(--y)}
+.tl2 a[aria-current]{background:var(--y);color:var(--yink);view-transition-name:tabpill}
+.tl2 a[aria-current] b{opacity:1}
+.tl2 em{font-style:normal;font-size:11px;font-weight:800;background:var(--pink);color:#3a0030;border-radius:999px;padding:0 6px;line-height:17px;min-width:17px;text-align:center}
+.tyou{border:2px solid #fff;box-shadow:2px 2px 0 var(--k)}
+.hero .logo,.hero #youBtn{display:none}
+.hero .brand{min-height:30px}
+@media (min-width:761px){.hero .sp2{display:none}.hero .brand{gap:8px}}
+.plr{grid-template-columns:120px 1fr minmax(0,210px)}.plr span{text-align:right}
+/* detail header */
+.vhead{padding:clamp(28px,5vw,60px) 0 6px}
+.vhead h1{font-size:clamp(46px,9vw,110px);display:inline-block;background:var(--y);color:var(--yink);padding:0 .14em .04em;border:3px solid var(--k);box-shadow:7px 7px 0 var(--k);transform:rotate(-1.5deg);border-radius:.1em}
+.vhead p{font-size:clamp(17px,2vw,20px);color:#dfe3ff;max-width:36em;margin:18px 0 0}
+.vlogo{display:none;margin-bottom:22px}
+/* stats extras */
+.plt{background:#fff;color:var(--ink);border-radius:18px;padding:18px 20px;display:grid;gap:14px}
+.plr{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center}
+.plr b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plr span{font-size:14px;color:var(--soft);font-weight:600}
+.plb{position:relative;height:16px;background:#eef0ff;border-radius:999px;border:2px solid var(--k);overflow:hidden}
+.plb i{position:absolute;inset:0 auto 0 0;background:#c9ceff;border-radius:999px;transform-origin:left;animation:grow .8s cubic-bezier(.2,1.2,.4,1) both}
+.plb i.h{background:var(--offer)}
+.plk{display:flex;gap:16px;align-items:center;font-size:14px;color:#dfe3ff;margin:12px 4px 0}
+.plk i{display:inline-block;width:14px;height:14px;border-radius:4px;background:#c9ceff;border:2px solid var(--k);margin-right:-10px}.plk i.h{background:var(--offer)}
+@keyframes grow{from{transform:scaleX(0)}}
+.sx{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch;margin-top:26px}
+.sx>div{background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;min-width:130px}
+.sx b{display:block;font:900 34px/1 Unbounded,sans-serif}.sx span{font-size:14px;font-weight:600;color:var(--soft)}
+.sx .btn{align-self:center}
+/* the one orchestrated moment: headline slaps on like stickers */
+@media (prefers-reduced-motion:no-preference){
+ .hero h1 .w1,.hero h1 .hl{display:inline-block;animation:slap .7s cubic-bezier(.2,1.7,.35,1) both}
+ .hero h1 .w1{animation-delay:.05s;--r:0deg}.hero h1 .hl{animation-delay:.32s;--r:-2deg}
+ .hero .lead,.hero .cta,.hero .qbox,.hero .qhint,.hero .goalrow{animation:rise .5s .7s cubic-bezier(.2,1,.3,1) both}
+ .vhead h1{animation:slap .6s cubic-bezier(.2,1.7,.35,1) both;--r:-1.5deg}
+ ::view-transition-old(root){animation:vtOut .18s ease-in both}
+ ::view-transition-new(root){animation:vtIn .32s cubic-bezier(.2,1.2,.4,1) both}
+ ::view-transition-group(tabpill){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,1.4,.4,1)}
+}
+@keyframes slap{0%{opacity:0;transform:scale(1.9) rotate(-10deg)}60%{opacity:1}100%{opacity:1;transform:scale(1) rotate(var(--r))}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes vtOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(18px)}}
+/* mobile: tabs become a thumb bar */
+@media (max-width:760px){
+ .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-bottom:0;border-top:2.5px solid var(--k);background:var(--k)}
+ .tlogo{display:none}.tl2{margin:0;padding:0;flex:1;justify-content:space-around;background:none}
+ .tl2 a,.tyou{flex-direction:column;gap:1px;font-size:11px;padding:6px 8px;border-radius:12px}
+ .tl2 a b,.tyou b{font-size:17px}
+ .tl2 em{position:absolute;top:0;right:2px;font-size:10px;line-height:15px;min-width:15px;padding:0 4px}
+ .tyou{border:0;box-shadow:none}
+ body{padding-bottom:84px}
+ .fab{bottom:88px!important;right:14px!important}
+ .vlogo{display:flex;width:max-content}
+ .tl2 a,.tyou{padding:6px 4px}
+ .hero .logo{display:inline-flex}
+ .plr{grid-template-columns:1fr;gap:6px}
+}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
+<nav class="tabs" id="tabs" aria-label="Sections"><a class="tlogo" href="#home"><i>r</i>receipts.</a><div class="tl2"><a href="#home" data-go="home"><b>⌂</b>home</a><a href="#wall" data-go="wall"><b>▤</b>receipts<em id="tbWall"></em></a><a href="#chase" data-go="chase"><b>✓</b>to-do<em id="tbChase"></em></a><a href="#inbox" data-go="inbox"><b>✉</b>replies<em id="tbInbox"></em></a><a href="#stats" data-go="stats"><b>↗</b>stats</a></div><button class="tyou" id="tYou" type="button"><b>☺</b>you</button></nav>
 <div class="wrap">
-  <section class="hero">
+  <section class="hero" data-in="home">
     <div>
-      <div class="brand"><i>r</i>receipts.<button class="live" id="live" hidden><span class="lv"></span><em id="liveT">gmail live</em></button><button class="bell" id="bell" hidden><b id="bellN">0</b> new</button><span class="sp2"></span><button class="hb" id="recapBtn">📊 my week</button><button class="hb" id="resBtn">📄 resumes</button><button class="hb" id="youBtn">👤 you</button></div>
-      <h1>keep the <span class="hl">receipts.</span></h1>
-      <p class="lead">every job you apply to, printed and saved: the JD, what you wrote, and where it's at. when a recruiter calls, type their name and you're instantly in the loop. no more "uhh which role was this?"</p>
+      <div class="brand"><span class="logo"><i>r</i>receipts.</span><button class="live" id="live" hidden><span class="lv"></span><em id="liveT">gmail live</em></button><button class="bell" id="bell" hidden><b id="bellN">0</b> new</button><span class="sp2"></span><button class="hb" id="recapBtn">📊 my week</button><button class="hb" id="resBtn">📄 resumes</button><button class="hb" id="youBtn">👤 you</button></div>
+      <h1><span class="w1">keep the</span> <span class="hl">receipts.</span></h1>
+      <p class="lead">every job you apply to, saved with the JD and what you sent. recruiter calls? you already know which role it is.</p>
       <div class="cta">
         <button class="btn y big" id="addBtn">+ print a new receipt</button>
         <button class="btn w big" id="callBtn"><span class="dot"></span> I'm on a call <span class="kbd">⌘K</span></button>
@@ -532,29 +634,32 @@ textarea{min-height:90px;resize:vertical}
     </div>
   </section>
 </div>
-<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+<div class="ticker" data-in="home" aria-hidden="true"><div class="track" id="track"></div></div>
 
 <div class="wrap">
-  <section class="band" id="onbBand" hidden><div id="onb"></div></section>
-  <section class="band" id="upBand" hidden>
-    <div class="sh"><h2>coming up</h2><p>assessments, calls + interviews with a date on them</p></div>
+  <header class="vhead" id="vhead" data-in="wall chase inbox stats"><a class="vlogo" href="#home"><i>r</i>receipts.</a><h1 id="vT"></h1><p id="vP"></p></header>
+  <section class="band" id="onbBand" data-in="home" hidden><div id="onb"></div></section>
+  <section class="band" id="upBand" data-in="home chase" hidden>
+    <div class="sh"><h2>coming up</h2><p>assessments, calls and interviews with a date. add them to your calendar.</p><a class="all" href="#chase">see all</a></div>
     <div class="ups" id="ups"></div>
   </section>
-  <section class="band" id="feedBand" hidden>
-    <div class="sh"><h2>fresh replies</h2><p>new since you last looked</p><button class="mini" id="feedClear">mark all seen</button></div>
+  <section class="band" id="feedBand" data-in="home inbox" hidden>
+    <div class="sh"><h2>fresh replies</h2><p>new since you last looked. tap one to open the application.</p><a class="all" href="#inbox">see all</a><button class="mini" id="feedClear">mark all seen</button></div>
     <div class="feed2" id="feed2"></div>
   </section>
-  <section class="band">
-    <div class="sh"><h2>the tally</h2><p id="tallySub">your hunt so far</p></div>
+  <section class="band" data-in="home stats">
+    <div class="sh"><h2>the tally</h2><p id="tallySub">your hunt so far</p><a class="all" href="#stats">see all</a></div>
     <div class="stubs" id="stubs"></div>
     <div class="pipe"><div class="pbar" id="pbar"></div><div class="plg" id="plg"></div></div>
   </section>
-  <section class="band">
-    <div class="sh"><h2>chase list</h2><p>follow-ups that are due. ana writes the mail, you hit send</p></div>
+  <section class="band" data-in="stats"><div class="sh"><h2>where replies come from</h2><p>applications and replies per platform. put more time where people answer.</p></div><div id="statsX"></div></section>
+  <section class="band" data-in="inbox"><div class="sh"><h2>everything that happened</h2><p>every email, status change and note across your applications, newest first.</p></div><div class="feed2" id="actLog"></div></section>
+  <section class="band" data-in="home chase">
+    <div class="sh"><h2>chase list</h2><p>follow-ups that are due. ana writes the message, you hit send.</p><a class="all" href="#chase">see all</a></div>
     <div class="notes" id="notes"></div>
   </section>
-  <section class="band">
-    <div class="sh"><h2>the receipt wall</h2><p>tap one to open or edit</p></div>
+  <section class="band" data-in="home wall">
+    <div class="sh"><h2 id="wallH">the receipt wall</h2><p>tap one to open or edit it.</p><a class="all" href="#wall">see all</a></div>
     <div class="bar">
       <input class="search" id="q" type="search" placeholder="search company, role, platform…" aria-label="Search applications">
       <div class="chips" id="chips"></div>
@@ -755,8 +860,8 @@ function nudges(){
   const due=dueList();
   const why=a=>{const n=a.applied?days(a.applied):0;return a.status==="assessment"?"assessment due "+nice(a.follow):a.status==="interview"?"after the interview":a.status==="call"?"after the call":"quiet for "+n+"d"};
   const msg=a=>a.status==="interview"?"send a thank-you + ask for next steps.":a.status==="call"?"thank them for the call, confirm next steps.":a.status==="assessment"?"submit it, then confirm by mail.":`${esc(a.role)}. slide a polite follow-up.`;
-  const show=due.slice(0,8);
-  $("notes").innerHTML=due.length?show.map((a,i)=>`<div class="note" style="--i:${i};--rot:${(hash(a.id)%7-3)*.8}deg"><h4>${esc(a.company)}</h4><span class="why">${esc(why(a))}</span><p>${msg(a)}</p><div class="nb"><button class="dr" data-draft="${esc(a.id)}">✍️ write it</button><button data-done="${esc(a.id)}">done ✓</button><button data-snooze="${esc(a.id)}">+3d</button></div></div>`).join("")+(due.length>8?`<p class="more">+${due.length-8} more waiting…</p>`:""):`<p class="allgood">all caught up. nothing to chase today ✌</p>`;
+  const show=due.slice(0,40);
+  $("notes").innerHTML=due.length?show.map((a,i)=>`<div class="note" style="--i:${i};--rot:${(hash(a.id)%7-3)*.8}deg"><h4>${esc(a.company)}</h4><span class="why">${esc(why(a))}</span><p>${msg(a)}</p><div class="nb"><button class="dr" data-draft="${esc(a.id)}">✍️ write it</button><button data-done="${esc(a.id)}">done ✓</button><button data-snooze="${esc(a.id)}">+3d</button></div></div>`).join("")+(due.length>40?`<p class="more">+${due.length-40} more waiting…</p>`:""):`<p class="allgood">all caught up. nothing to chase today ✌</p>`;
 }
 function chips(){
   const c=s=>s==="all"?items.length:items.filter(a=>a.status===s).length;
@@ -777,7 +882,33 @@ function card(a,i){
   ${ghosting(a)?'<span class="tagx g">getting ghosted? 3+ wks</span>':""}${a.fit?`<span class="tagx fit">🎯 fit ${esc(a.fit.score)}</span>`:""}${a.sample?'<span class="tagx">sample</span>':""}
   <div class="bc">${barcode(a.id)}</div><div class="bcn">${esc(String(hash(a.id)).padStart(10,"0"))}</div></button>`;
 }
+const VIEWS={home:["",""],wall:["receipts","every application you've logged. search, filter, tap one to open it."],chase:["to-do","dates coming up and follow-ups that are due."],inbox:["replies","new replies first, then everything that happened."],stats:["stats","how your hunt is going, and which platforms actually reply."]};
+function setView(v){
+  v=VIEWS[v]?v:"home";document.body.dataset.view=v;$("vT").textContent=VIEWS[v][0];$("vP").textContent=VIEWS[v][1];
+  document.querySelectorAll("[data-in]").forEach(el=>el.classList.toggle("vx",!el.dataset.in.split(" ").includes(v)));
+  document.querySelectorAll("#tabs [data-go]").forEach(a=>a.dataset.go===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  $("wallH").textContent=v==="home"?"latest receipts":"the receipt wall";
+  if(v==="home"){filter="all";$("q").value=""}if(v==="wall")animateGrid=true;
+}
+function go(){const v=location.hash.slice(1)||"home";const f=()=>{setView(v);render();scrollTo(0,0)};if(document.startViewTransition&&!RM)document.startViewTransition(f);else f()}
+addEventListener("hashchange",go);setView(location.hash.slice(1));
+$("tYou").onclick=()=>$("youBtn").click();
+function tabCounts(){const set=(id,n)=>{$(id).textContent=n||"";$(id).hidden=!n};set("tbWall",items.length);set("tbChase",dueList().length);let u=0;items.forEach(a=>u+=unseen(a).length);set("tbInbox",u)}
+function statsX(){
+  const real=items.filter(a=>!a.sample),pl={};real.forEach(a=>{const k=a.platform||"other";(pl[k]=pl[k]||{n:0,h:0,o:0}).n++;if(HEARD.includes(a.status))pl[k].h++;if(a.status==="offer")pl[k].o++});
+  const R=Object.entries(pl).sort((a,b)=>b[1].n-a[1].n);const mx=Math.max(1,...R.map(r=>r[1].n));
+  const MS=myStats();
+  $("statsX").innerHTML=(R.length?`<div class="plt">${R.map(([k,v])=>`<div class="plr"><b>${esc(k)}</b><div class="plb"><i style="width:${v.n/mx*100}%"></i><i class="h" style="width:${v.h/mx*100}%"></i></div><span>${v.n} sent · ${v.h} replied${v.n?" · "+Math.round(v.h/v.n*100)+"%":""}</span></div>`).join("")}</div><p class="plk"><i></i>sent <i class="h"></i>got a reply</p>`:`<p class="allgood">log a few applications and this fills in.</p>`)
+  +`<div class="sx"><div><b>${MS.streak||0}</b><span>day streak</span></div><div><b>${real.filter(a=>a.applied&&days(a.applied)<=6).length}</b><span>sent this week</span></div><div><b>${real.filter(ghosting).length}</b><span>going quiet</span></div><button class="btn y" type="button" id="sxRecap">see my week</button></div>`;
+  $("sxRecap").onclick=()=>$("recapBtn").click();
+}
+function actLog(){
+  const L=[];items.forEach(a=>(a.events||[]).forEach(e=>L.push([a,e])));L.sort((x,y)=>(y[1].t||0)-(x[1].t||0));
+  const IC={applied:"📨",assessment:"📝",call:"📞",interview:"🎤",offer:"🎉",rejected:"✖",ghosted:"👻"};
+  $("actLog").innerHTML=L.length?L.slice(0,40).map(([a,e],i)=>`<button class="fr" data-open="${esc(a.id)}" style="--c:var(--${esc(e.kind||"applied")});--i:${Math.min(i,10)}"><span class="ic">${e.type==="wrote"?"✍️":IC[e.kind]||"✉️"}</span><span><b>${esc(a.company)}</b><span>${esc(e.title||"")}</span></span><time>${esc(e.t?ago(ymd(e.t)):"")}</time></button>`).join(""):`<p class="allgood">nothing yet. log an application or connect Gmail and it shows up here.</p>`;
+}
 function render(){
+  tabCounts();statsX();actLog();
   tally();goalRender();nudges();chips();upcoming();feed();onbRender();
   const q=$("q").value.trim().toLowerCase();
   const list=items.filter(a=>(filter==="all"||a.status===filter)&&(!q||[a.company,a.role,a.platform,a.location].join(" ").toLowerCase().includes(q))).sort((a,b)=>(b.applied||"").localeCompare(a.applied||"")||(b.created||0)-(a.created||0));
@@ -844,9 +975,9 @@ function feed(){
   const F=[];items.forEach(a=>unseen(a).forEach(e=>F.push([a,e])));F.sort((x,y)=>y[1].t-x[1].t);
   $("feedBand").hidden=!F.length;$("bell").hidden=!F.length;$("bellN").textContent=F.length;
   const IC={applied:"📨",assessment:"📝",call:"📞",interview:"🎤",offer:"🎉",rejected:"✖",ghosted:"👻"};
-  $("feed2").innerHTML=F.slice(0,6).map(([a,e],i)=>`<button class="fr" data-open="${esc(a.id)}" style="--c:var(--${e.kind||"applied"});--i:${i}"><span class="ic">${IC[e.kind]||"✉️"}</span><span><b>${esc(a.company)}</b><span>${esc(e.title)}</span></span><time>${esc(ago(ymd(e.t)))}</time></button>`).join("")+(F.length>6?`<p class="more">+${F.length-6} more</p>`:"");
+  $("feed2").innerHTML=F.slice(0,40).map(([a,e],i)=>`<button class="fr" data-open="${esc(a.id)}" style="--c:var(--${e.kind||"applied"});--i:${i}"><span class="ic">${IC[e.kind]||"✉️"}</span><span><b>${esc(a.company)}</b><span>${esc(e.title)}</span></span><time>${esc(ago(ymd(e.t)))}</time></button>`).join("")+(F.length>40?`<p class="more">+${F.length-40} more</p>`:"");
 }
-$("bell").onclick=()=>$("feedBand").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
+$("bell").onclick=()=>{location.hash="inbox"};
 $("feedClear").onclick=()=>{items.forEach(markSeen);render()};
 function printFresh(fresh){if(!fresh||!fresh.length)return;const f=fresh[0],p=$("paper");p.innerHTML=`<div style="text-align:center">*** NEW REPLY ***</div><div class="pc">${esc(f.company)}</div><div style="margin:6px 0">${esc(f.title)}</div>${fresh.length>1?`<div style="text-align:center">+${fresh.length-1} more</div>`:""}<div style="text-align:center;margin-top:8px">✉ via gmail</div>`;if(!RM){p.classList.remove("printing");void p.offsetWidth;p.classList.add("printing");const l=$("led3");l.className="r";setTimeout(()=>l.className="",1700)}lcdMsgs=["NEW MAIL!",...lcdMsgs];paperKey="fresh"+Date.now()}
 function notify(fresh){if(!fresh||!fresh.length||!("Notification" in window)||Notification.permission!=="granted"||!document.hidden)return;try{const n=new Notification(fresh.length>1?fresh.length+" new job replies":"reply from "+fresh[0].company,{body:fresh[0].title,tag:"receipts"});n.onclick=()=>{focus();n.close()}}catch{}}

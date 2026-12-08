@@ -1,0 +1,6 @@
+name = "receipts-cron"
+main = "index.js"
+compatibility_date = "2026-11-30"
+
+[triggers]
+crons = ["*/15 * * * *"]

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>receipts. job tracker</title>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2338ff"><link rel="apple-touch-icon" href="/icons/192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="receipts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -20,6 +21,7 @@
 --shadow:0 22px 40px -20px rgba(0,0,30,.7)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg) radial-gradient(var(--dotc) 1.2px,transparent 1.3px) 0 0/24px 24px;color:#fff;font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -429,6 +431,39 @@ textarea{min-height:90px;resize:vertical}
 .rchip{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:3px 12px;font-weight:600;font-size:13px}
 @media (max-width:640px){.steps{grid-template-columns:1fr}.fab em{display:none}.fab{padding:0 18px}.chat{top:auto;height:86vh;right:8px;left:8px;width:auto;bottom:8px}}
 @media (prefers-reduced-motion:reduce){.fab,.qi,.fab span,.bub,.rcard{animation:none!important}.chat{transition:none}}
+
+.ana{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 8px;background:linear-gradient(135deg,var(--pink),#a62bff);color:#fff;font:900 16px Unbounded;font-style:normal;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);animation:anaB 3.5s ease-in-out infinite}
+.ana.big{width:40px;height:40px;font-size:20px}
+@keyframes anaB{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-2px)}}
+.fab span.ana{color:#fff;font-size:16px}
+.chat header .who{display:flex;flex-direction:column;line-height:1.2}
+.chat header .who b{font:900 18px Unbounded}
+.chat header .who small{display:flex;align-items:center;gap:6px}
+.chat header .cdot{display:inline-block;width:8px;height:8px}
+.bub.a{position:relative;margin-left:30px}
+.bub.a::before{content:"a";position:absolute;left:-34px;bottom:0;width:26px;height:26px;border-radius:50% 50% 50% 6px;background:linear-gradient(135deg,var(--pink),#a62bff);color:#fff;font:900 13px Unbounded;display:grid;place-items:center}
+.typing{margin-left:30px}
+
+.alhero{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center;margin-bottom:16px}
+.phone{position:relative;height:190px;border-radius:28px;background:linear-gradient(160deg,#2338ff,#a62bff);padding:28px 10px 10px;border:6px solid #121433;overflow:hidden}
+.phone::before{content:"";position:absolute;top:6px;left:50%;width:60px;height:14px;border-radius:9px;background:#121433;translate:-50% 0}
+.ntf{display:flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,.93);border-radius:14px;padding:8px;margin-bottom:8px;animation:ntfIn 3.6s cubic-bezier(.2,1.3,.4,1) infinite}
+.ntf.n2{animation-delay:.25s}
+.ntf .ana{flex:0 0 24px;width:24px;height:24px;font-size:12px;animation:none}
+.ntf b{display:block;font-size:12px}.ntf small{display:block;font-size:11px;color:var(--soft);line-height:1.25}
+@keyframes ntfIn{0%{transform:translateY(-120%);opacity:0}12%,80%{transform:none;opacity:1}100%{transform:translateY(-10px);opacity:0}}
+.alst{font-weight:700;font-size:14px;margin:10px 0 0;color:var(--offer)}.alst.bad{color:#b25e00}
+.tgl{display:grid;gap:10px;margin:6px 0 4px}
+.tgl label{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;margin:0;cursor:pointer}
+.tgl input{position:absolute;opacity:0;width:1px;height:1px}
+.tgl span{flex:0 0 46px;height:26px;border-radius:99px;background:#d9dcf0;position:relative;transition:.25s}
+.tgl span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:.25s cubic-bezier(.2,1.5,.4,1)}
+.tgl input:checked+span{background:var(--offer)}.tgl input:checked+span::after{left:23px}
+.tgl input:focus-visible+span{outline:3px solid var(--y);outline-offset:2px}
+.install{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#f0f2ff;border-radius:14px;padding:14px 16px}
+.install b{font:800 15px Unbounded}.install span{flex:1 1 260px;color:var(--soft);font-size:14px}
+.dupw{display:block;margin-top:6px;color:#b25e00;font-weight:700;font-size:13px;background:#fff3e0;border-radius:8px;padding:6px 10px;animation:up .3s}
+@media (max-width:640px){.alhero{grid-template-columns:1fr}.phone{max-width:240px}}
 </style>
 </head>
 <body>
@@ -444,7 +479,7 @@ textarea{min-height:90px;resize:vertical}
         <button class="btn w big" id="callBtn"><span class="dot"></span> I'm on a call <span class="kbd">⌘K</span></button>
       </div>
       <form class="qbox" id="qbox" autocomplete="off"><span class="qi">✦</span><input id="qIn" aria-label="Tell receipts what happened" placeholder=""><button class="qgo" aria-label="Log it">→</button></form>
-      <div class="qhint" id="qHint">just type what happened. AI files it for you.</div>
+      <div class="qhint" id="qHint">just type what happened. ana files it for you.</div>
     </div>
     <div class="pr" aria-hidden="true">
       <span class="sticker s1">no more blanking</span>
@@ -475,7 +510,7 @@ textarea{min-height:90px;resize:vertical}
     <div class="pipe"><div class="pbar" id="pbar"></div><div class="plg" id="plg"></div></div>
   </section>
   <section class="band">
-    <div class="sh"><h2>chase list</h2><p>follow-ups that are due. AI writes the mail, you hit send</p></div>
+    <div class="sh"><h2>chase list</h2><p>follow-ups that are due. ana writes the mail, you hit send</p></div>
     <div class="notes" id="notes"></div>
   </section>
   <section class="band">
@@ -497,11 +532,11 @@ textarea{min-height:90px;resize:vertical}
     <div class="f">
       <div class="full"><label for="url">job link</label><input id="url" type="url" placeholder="https://www.linkedin.com/jobs/view/…"></div>
       <div class="full"><label for="jd">job description (paste the full text)</label><textarea id="jd" rows="5" placeholder="copy the JD from the job page and paste here. it stays saved even if they take the post down"></textarea></div>
-      <div class="full ai" id="aiBox"><button type="button" class="btn y" id="aiBtn"><span class="spin"></span>auto-fill with AI</button><span class="aimsg" id="aiMsg">pulls the company, role, a 10-sec summary and talking points</span></div>
+      <div class="full ai" id="aiBox"><button type="button" class="btn y" id="aiBtn"><span class="spin"></span>auto-fill with ana</button><span class="aimsg" id="aiMsg">pulls the company, role, a 10-sec summary and talking points</span></div>
     </div>
     <div class="step"><i>2</i> the details</div>
     <div class="f">
-      <div><label for="company">company *</label><input id="company" required></div>
+      <div><label for="company">company *</label><input id="company" required><small class="dupw" id="dupW" hidden></small></div>
       <div><label for="role">role *</label><input id="role" required></div>
       <div><label for="platform">applied via</label><select id="platform"></select></div>
       <div><label for="location">location / mode</label><input id="location" placeholder="Gurugram · hybrid"></div>
@@ -524,23 +559,23 @@ textarea{min-height:90px;resize:vertical}
 
 <div class="pop" id="resPop" hidden></div>
 
-<button class="fab" id="fab" aria-label="Open AI chat"><span>✦</span><em>ask AI</em></button>
-<aside class="chat" id="chat" aria-label="AI chat" aria-hidden="true">
-  <header><span class="cdot"></span><b>receipts AI</b><small>knows all your applications</small><button id="chatX" aria-label="Close chat">✕</button></header>
+<button class="fab" id="fab" aria-label="Ask ana"><span class="ana">a</span><em>ask ana</em></button>
+<aside class="chat" id="chat" aria-label="Chat with ana" aria-hidden="true">
+  <header><span class="ana big">a</span><span class="who"><b>ana</b><small><i class="cdot"></i> your job-hunt bestie · knows every application</small></span><button id="chatX" aria-label="Close chat">✕</button></header>
   <div class="cmsgs" id="cmsgs"></div>
   <div class="csug" id="csug"></div>
-  <form class="cin2" id="cform" autocomplete="off"><textarea id="cIn" rows="1" placeholder="ask anything or tell me what happened…"></textarea><button aria-label="Send">↑</button></form>
+  <form class="cin2" id="cform" autocomplete="off"><textarea id="cIn" rows="1" placeholder="ask ana anything, or tell her what happened…"></textarea><button aria-label="Send">↑</button></form>
 </aside>
 
 <div class="ov" id="youOv" role="dialog" aria-modal="true" aria-labelledby="yTitle"><div class="sheet you">
   <button class="x2" id="youX" aria-label="Close">✕</button>
-  <h2 id="yTitle">your corner</h2><p class="sub">set this up once. the AI uses it to write like you.</p>
-  <div class="ytabs" id="ytabs"><button data-yt="resumes" aria-pressed="true">📄 resumes</button><button data-yt="profile">👤 profile</button><button data-yt="ai">🔌 connect AI</button><button data-yt="data">💾 data</button></div>
+  <h2 id="yTitle">your corner</h2><p class="sub">set this up once. ana uses it to write like you.</p>
+  <div class="ytabs" id="ytabs"><button data-yt="resumes" aria-pressed="true">📄 resumes</button><button data-yt="profile">👤 profile</button><button data-yt="alerts">🔔 alerts</button><button data-yt="ai">🔌 connect AI</button><button data-yt="data">💾 data</button></div>
   <div class="ypane" data-yp="resumes"><div id="rList" class="rlist"></div>
     <form class="radd" id="rAdd"><h3>add a resume</h3><div class="f"><div><label for="rName">name</label><input id="rName" placeholder="Design resume" required></div><div><label for="rTag">for</label><input id="rTag" placeholder="design, marketing, dev…" list="rTags"><datalist id="rTags"><option>design</option><option>marketing</option><option>content</option><option>dev</option><option>general</option></datalist></div>
     <div class="full"><label class="drop" id="rDrop"><input type="file" id="rFile" accept=".pdf,.doc,.docx,image/png,image/jpeg" hidden><b>drop your PDF here</b><span id="rFileN">or tap to pick · max 1.2 MB</span></label></div>
     <div class="full"><label for="rLink">…or a link (Drive, Canva, Notion)</label><input id="rLink" type="url" placeholder="https://"></div>
-    <div class="full"><label for="rText">resume text for AI (optional, paste it)</label><textarea id="rText" rows="3" placeholder="paste the text of this resume so AI can tailor cold emails"></textarea></div></div>
+    <div class="full"><label for="rText">resume text for ana (optional, paste it)</label><textarea id="rText" rows="3" placeholder="paste the text of this resume so ana can tailor cold emails"></textarea></div></div>
     <div class="row"><span class="sp"></span><button class="btn y">save resume</button></div></form></div>
   <div class="ypane" data-yp="profile" hidden><form id="pForm"><div class="f">
     <div><label for="pName">name</label><input id="pName"></div><div><label for="pHead">one-liner</label><input id="pHead" placeholder="designer who ships brand + motion"></div>
@@ -549,6 +584,13 @@ textarea{min-height:90px;resize:vertical}
     <div class="full"><label for="pLinks">links (portfolio, LinkedIn, GitHub)</label><textarea id="pLinks" rows="2"></textarea></div>
     <div><label for="pTone">tone for emails</label><select id="pTone"><option>friendly + confident</option><option>formal</option><option>short + punchy</option><option>warm + humble</option></select></div></div>
     <div class="row"><span class="sp"></span><button class="btn y">save profile</button></div></form></div>
+  <div class="ypane" data-yp="alerts" hidden>
+    <div class="alhero"><div class="phone"><div class="ntf"><i class="ana">a</i><span><b>🎤 Phoneme Solutions</b><small>they invited you to an interview on thursday 11am</small></span></div><div class="ntf n2"><i class="ana">a</i><span><b>☀️ gm! today on your hunt</b><small>1 deadline today · 3 follow-ups to send</small></span></div></div>
+    <div><h3 style="margin-top:0">get pinged, even with the site closed</h3><p class="sub">ana checks your Gmail every ~15 min and taps you when a company replies, a deadline's close, or a follow-up is due.</p><button class="btn y" id="alOn">🔔 turn on alerts on this device</button><p class="alst" id="alSt"></p></div></div>
+    <div class="tgl"><label><input type="checkbox" id="pfReplies" checked><span></span>company replies (interview, assessment, rejection)</label><label><input type="checkbox" id="pfDeadlines" checked><span></span>deadline + interview reminders (24h and ~3h before)</label><label><input type="checkbox" id="pfDigest" checked><span></span>morning digest at 9am (follow-ups + today's deadlines)</label></div>
+    <div class="row"><button class="btn pl" id="alTest">send me a test</button><button class="btn pl" id="alOff">turn off on this device</button></div>
+    <div class="install" id="install"><b>📲 put receipts on your home screen</b><span id="instTxt">works like an app. on iPhone this is needed for alerts: Share → Add to Home Screen.</span><button class="btn w" id="instBtn" hidden>install app</button></div>
+  </div>
   <div class="ypane" data-yp="ai" hidden>
     <div class="aiexp"><b>use receipts inside your own Claude or ChatGPT.</b> write cold emails there, and it logs every send, reply and follow-up here by itself. it can also read your applications, resumes + profile.</div>
     <button class="btn y" id="mkLink">🔗 make my connector link</button>
@@ -560,7 +602,7 @@ textarea{min-height:90px;resize:vertical}
 
 <div class="ov" id="draftOv" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="sheet draft"><h2 id="dTitle">follow-up</h2><p class="sub" id="dSub"></p>
   <div class="dtabs" id="dTabs"><button data-dk="followup" aria-pressed="true">follow-up</button><button data-dk="thanks">thank-you</button><button data-dk="assessment">assessment note</button></div>
-  <div class="dpaper" id="dPaper"><label for="dTo">to</label><input id="dTo" placeholder="their email (optional)"><label for="dSubj">subject</label><input id="dSubj"><label for="dBody">message</label><textarea id="dBody" rows="9"></textarea><div class="dload" id="dLoad"><span></span><span></span><span></span><em>writing it for you…</em></div></div>
+  <div class="dpaper" id="dPaper"><label for="dTo">to</label><input id="dTo" placeholder="their email (optional)"><label for="dSubj">subject</label><input id="dSubj"><label for="dBody">message</label><textarea id="dBody" rows="9"></textarea><div class="dload" id="dLoad"><span></span><span></span><span></span><em>ana is writing it…</em></div></div>
   <div class="row"><button type="button" class="btn pl" id="dRe">↻ rewrite</button><button type="button" class="btn pl" id="dCopy">copy</button><span class="sp"></span><button type="button" class="btn w" id="dGmail">open in Gmail ↗</button><button type="button" class="btn y" id="dSent">I sent it ✓</button></div>
   <button class="x2" id="dClose" aria-label="Close">✕</button></div></div>
 
@@ -770,7 +812,7 @@ async function writeDraft(){
   const last=lastEv(a);
   try{const r=await fetch("/api/draft",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({kind:dKind,company:a.company,role:a.role,status:a.status,applied:a.applied,days:a.applied?days(a.applied):0,platform:a.platform,last:last?last.title:"",wrote:a.wrote||""})});
     const d=await r.json();if(!r.ok)throw 0;$("dSubj").value=d.subject||"";$("dBody").value=d.body||"";$("dPaper").classList.add("typed")}
-  catch{$("dSubj").value="Following up: "+a.role;$("dBody").value="Hi team,\n\nI applied for the "+a.role+" role at "+a.company+(a.applied?" on "+nice(a.applied):"")+" and wanted to check in on the status. I'm still very interested and happy to share anything else you need.\n\nThanks,";toast("AI was busy, here's a starter you can edit")}
+  catch{$("dSubj").value="Following up: "+a.role;$("dBody").value="Hi team,\n\nI applied for the "+a.role+" role at "+a.company+(a.applied?" on "+nice(a.applied):"")+" and wanted to check in on the status. I'm still very interested and happy to share anything else you need.\n\nThanks,";toast("ana was busy, here's a starter you can edit")}
   $("dPaper").classList.remove("busy");
 }
 $("dTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;dKind=b.dataset.dk;[...$("dTabs").children].forEach(x=>x.setAttribute("aria-pressed",x===b));writeDraft()});
@@ -835,7 +877,7 @@ ${rightNow(a)}${journey(a)}
 <div class="tlh"><h3>the story so far</h3><span>${ev.filter(e=>!e.next).length} moments</span></div>
 <ol class="tl">${evh}</ol>
 <div class="sq">${a.summary?`<details open><summary>the job in 10 seconds</summary><p>${esc(a.summary)}</p>${pts}</details>`:""}${a.jd?`<details><summary>full JD you saved</summary><pre>${esc(a.jd)}</pre></details>`:""}${a.notes?`<details><summary>your notes</summary><pre>${esc(a.notes)}</pre></details>`:""}</div>
-<div class="sact"><div class="sbtns2">${ST.map(([k,l])=>`<button data-sst="${k}" style="--c:var(--${k})" aria-pressed="${a.status===k}">${l}</button>`).join("")}</div>${active(a)?`<button class="btn w" data-sdraft>✍️ write to them</button>`:""}<button class="btn y" data-sedit>edit receipt</button>${a.url?`<a class="btn pl" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">job post ↗</a>`:""}</div>`;
+<div class="sact"><div class="sbtns2">${ST.map(([k,l])=>`<button data-sst="${k}" style="--c:var(--${k})" aria-pressed="${a.status===k}">${l}</button>`).join("")}</div>${active(a)?`<button class="btn w" data-sdraft>✍️ write to them</button>`:""}${["call","interview","assessment"].includes(a.status)?`<button class="btn pl" data-sana="prep">🎤 prep with ana</button>`:`<button class="btn pl" data-sana="ask">✦ ask ana</button>`}<button class="btn y" data-sedit>edit receipt</button>${a.url?`<a class="btn pl" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">job post ↗</a>`:""}</div>`;
 }
 let storyId=null;
 function openStory(id){const a=items.find(x=>x.id===id);if(!a)return;storyId=id;storyRender(a);if(unseen(a).length){markSeen(a);setTimeout(render,400)}$("storyOv").classList.add("open");$("storyOv").scrollTop=0}
@@ -845,6 +887,7 @@ $("story").addEventListener("click",async e=>{
   if(b.hasAttribute("data-sclose"))closeOv("storyOv");
   else if(b.hasAttribute("data-sedit")&&a){closeOv("storyOv");openForm(a)}
   else if(b.hasAttribute("data-sdraft")&&a){closeOv("storyOv");openDraft(a)}
+  else if(b.dataset.sana&&a)askAna(b.dataset.sana==="prep"?`prep me for ${a.company} (${a.role}). it's at the ${a.status} stage. give me: what they likely care about from the JD, 5 likely questions with how I should answer using my profile, 2 smart questions to ask them, and a 30-sec "tell me about yourself" for this role.`:`give me the quick lowdown on my ${a.company} (${a.role}) application and the single best next move.`)
   else if(b.dataset.sst&&a){await setStatus(a,b.dataset.sst);const n=items.find(x=>x.id===storyId);if(n)storyRender(n)}
 });
 
@@ -1042,12 +1085,12 @@ document.addEventListener("click",e=>{const p=$("resPop");if(!p.hidden&&!p.conta
   const c=e.target.closest("[data-rcopy]");if(c){copyText(c.dataset.rcopy,"resume link copied. paste it anywhere");return}
   const y=e.target.closest("[data-yopen]");if(y){p.hidden=true;openYou(y.dataset.yopen)}});
 /* you sheet */
-function yTab(t){[...$("ytabs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.yt===t));document.querySelectorAll(".ypane").forEach(x=>x.hidden=x.dataset.yp!==t);if(t==="ai")loadLinks();if(t==="profile")loadProfile();if(t==="resumes")rRender()}
+function yTab(t){[...$("ytabs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.yt===t));document.querySelectorAll(".ypane").forEach(x=>x.hidden=x.dataset.yp!==t);if(t==="ai")loadLinks();if(t==="alerts")alertsRender();if(t==="profile")loadProfile();if(t==="resumes")rRender()}
 $("ytabs").onclick=e=>{const b=e.target.closest("button");if(b)yTab(b.dataset.yt)};
 function openYou(t){if(needSignin())return;$("youOv").classList.add("open");yTab(t||"resumes")}
 $("youBtn").onclick=()=>openYou("resumes");$("youX").onclick=()=>closeOv("youOv");
 function rRender(){
-  $("rList").innerHTML=resumes.length?resumes.map((r,i)=>`<div class="rcard" style="--c:${tagCol(r.tag)};--i:${i}"><button class="star${r.isDefault?" on":""}" data-rdef="${esc(r.id)}" title="default for new receipts">★</button><div class="pg" data-t="${esc(r.tag||"general")}"></div><b>${esc(r.name)}</b><small>${r.hasFile?esc(r.filename)+" · "+fmtKB(r.size):"link"}${r.hasText?" · AI-ready":""}</small><div class="rb">${r.shareUrl?`<button data-rcopy="${esc(r.shareUrl)}">copy link</button>`:""}${r.hasFile?`<a href="/api/resumes/${esc(r.id)}" target="_blank">view</a><a href="/api/resumes/${esc(r.id)}?dl" download>⬇</a>`:`<a href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">open</a>`}<button class="del" data-rdel="${esc(r.id)}">delete</button></div></div>`).join(""):`<p class="sub">no resumes yet. add each version once (design, marketing…). then copy a share link or download it in one tap, anywhere on the site.</p>`;
+  $("rList").innerHTML=resumes.length?resumes.map((r,i)=>`<div class="rcard" style="--c:${tagCol(r.tag)};--i:${i}"><button class="star${r.isDefault?" on":""}" data-rdef="${esc(r.id)}" title="default for new receipts">★</button><div class="pg" data-t="${esc(r.tag||"general")}"></div><b>${esc(r.name)}</b><small>${r.hasFile?esc(r.filename)+" · "+fmtKB(r.size):"link"}${r.hasText?" · ana-ready":""}</small><div class="rb">${r.shareUrl?`<button data-rcopy="${esc(r.shareUrl)}">copy link</button>`:""}${r.hasFile?`<a href="/api/resumes/${esc(r.id)}" target="_blank">view</a><a href="/api/resumes/${esc(r.id)}?dl" download>⬇</a>`:`<a href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">open</a>`}<button class="del" data-rdel="${esc(r.id)}">delete</button></div></div>`).join(""):`<p class="sub">no resumes yet. add each version once (design, marketing…). then copy a share link or download it in one tap, anywhere on the site.</p>`;
 }
 async function rAct(id,action){const r=await fetch("/api/resumes",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id,action})});if(r.ok){resumes=(await r.json()).resumes;rRender()}}
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rdel]");if(d&&confirmDel(d))rAct(d.dataset.rdel,"delete");const s=e.target.closest("[data-rdef]");if(s){rAct(s.dataset.rdef,"default");toast("default resume set")}});
@@ -1070,7 +1113,7 @@ $("rAdd").onsubmit=async e=>{e.preventDefault();
 /* profile */
 const PF2={name:"pName",headline:"pHead",targets:"pTargets",about:"pAbout",links:"pLinks",tone:"pTone"};
 async function loadProfile(){try{const p=await (await fetch("/api/profile")).json();for(const[k,id]of Object.entries(PF2))if(p[k])$(id).value=p[k]}catch{}}
-$("pForm").onsubmit=async e=>{e.preventDefault();const b={};for(const[k,id]of Object.entries(PF2))b[k]=$(id).value.trim();const r=await fetch("/api/profile",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});toast(r.ok?"saved. AI will write like you now":"couldn't save")};
+$("pForm").onsubmit=async e=>{e.preventDefault();const b={};for(const[k,id]of Object.entries(PF2))b[k]=$(id).value.trim();const r=await fetch("/api/profile",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});toast(r.ok?"saved. ana will write like you now":"couldn't save")};
 /* connect AI */
 async function loadLinks(){try{const d=await (await fetch("/api/ai-connect")).json();linksRender(d.links||[])}catch{}}
 function linksRender(L){$("links").innerHTML=L.length?L.map(l=>`<div>🔌 <b>${esc(l.label)}</b><small>made ${esc(nice(new Date(l.created).toLocaleDateString("en-CA")))} · ${l.lastUsed?"used "+esc(ago(new Date(l.lastUsed).toLocaleDateString("en-CA"))):"never used"}</small><button data-revoke="${esc(l.id)}">revoke</button></div>`).join(""):`<p class="sub">no links yet.</p>`}
@@ -1088,7 +1131,7 @@ const SUG=["what should I do today?","who's ghosting me?","write a cold email fo
 function md(t){const e=esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");const L=e.split(/\n/);let h="",inl=false,ol=false;for(const l of L){const m=l.match(/^\s*(?:[-*•]|(\d+)\.)\s+(.*)/);if(m){const tag=m[1]?"ol":"ul";if(!inl){h+=`<${tag}>`;inl=true;ol=!!m[1]}h+=`<li>${m[2]}</li>`}else{if(inl){h+=ol?"</ol>":"</ul>";inl=false}if(l.trim())h+=`<p>${l}</p>`}}if(inl)h+=ol?"</ol>":"</ul>";return h}
 function chatRender(){
   const box=$("cmsgs");
-  box.innerHTML=(chatLog.length?"":`<div class="bub a"><p>heyy 👋 i can see all ${items.length} of your applications.</p><p>ask me what to do next, get a cold email written, prep for an interview, or just tell me what happened and i'll log it.</p></div>`)+chatLog.map(m=>m.role==="user"?`<div class="bub u">${esc(m.text)}</div>`:`<div class="bub a">${md(m.text)}${m.actions&&m.actions.length?`<div class="acts2">${m.actions.map(a=>`<span class="${a.ok?"":"no"}">${a.ok?"✓":"✕"} ${esc(a.summary)}</span>`).join("")}</div>`:""}${m.text.length>220?`<button class="cpy" data-ccopy>copy</button>`:""}</div>`).join("");
+  box.innerHTML=(chatLog.length?"":`<div class="bub a"><p>heyy, i'm ana 👋 i can see all ${items.length} of your applications.</p><p>ask me what to do next, get a cold email written, prep for an interview, or just tell me what happened and i'll log it.</p></div>`)+chatLog.map(m=>m.role==="user"?`<div class="bub u">${esc(m.text)}</div>`:`<div class="bub a">${md(m.text)}${m.actions&&m.actions.length?`<div class="acts2">${m.actions.map(a=>`<span class="${a.ok?"":"no"}">${a.ok?"✓":"✕"} ${esc(a.summary)}</span>`).join("")}</div>`:""}${m.text.length>220?`<button class="cpy" data-ccopy>copy</button>`:""}</div>`).join("");
   $("csug").innerHTML=chatLog.length>2?"":SUG.map(x=>`<button>${esc(x)}</button>`).join("");
   box.scrollTop=box.scrollHeight;
 }
@@ -1103,7 +1146,7 @@ $("cform").onsubmit=e=>{e.preventDefault();const t=$("cIn").value.trim();if(t){$
 async function askAI(text,mode){
   const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({mode,messages:[...chatLog.slice(-10).map(m=>({role:m.role,text:m.text})),{role:"user",text}]})});
   const d=await r.json().catch(()=>({}));
-  if(!r.ok)return{reply:d.error==="rate_limited"?"slow down bestie, try again in a bit":d.reply||"AI is busy rn, try again in a sec.",actions:[]};
+  if(!r.ok)return{reply:d.error==="rate_limited"?"slow down bestie, try again in a bit":d.reply||"ana is busy rn, try again in a sec.",actions:[]};
   return d;
 }
 let chatBusy=false;
@@ -1121,13 +1164,52 @@ let qi=0,qc=0,qdel=false;
 function qType(){const inp=$("qIn");if(document.activeElement===inp||inp.value){inp.placeholder="";setTimeout(qType,1200);return}const w=QX[qi];if(!qdel){qc++;if(qc>w.length){qdel=true;setTimeout(qType,1600);return}}else{qc--;if(qc<0){qdel=false;qc=0;qi=(qi+1)%QX.length}}inp.placeholder=w.slice(0,qc)+(qdel?"":"|");setTimeout(qType,qdel?22:55)}
 if(!RM)qType();else $("qIn").placeholder=QX[0];
 $("qbox").onsubmit=async e=>{e.preventDefault();const t=$("qIn").value.trim();if(!t||needSignin())return;
-  $("qbox").classList.add("busy");$("qHint").textContent="filing it…";
+  $("qbox").classList.add("busy");$("qHint").textContent="ana is filing it…";
   const d=await askAI(t,"capture");$("qbox").classList.remove("busy");$("qIn").value="";
   chatLog.push({role:"user",text:t},{role:"assistant",text:d.reply||"done",actions:d.actions||[]});try{sessionStorage.setItem("rc.chat",JSON.stringify(chatLog.slice(-30)))}catch{}
   $("qHint").textContent=(d.actions&&d.actions.length?"✓ ":"")+(d.reply||"done").replace(/\*\*/g,"").slice(0,140);
   if(d.changed)refreshItems();
-  setTimeout(()=>{$("qHint").textContent="just type what happened. AI files it for you."},9000);
+  setTimeout(()=>{$("qHint").textContent="just type what happened. ana files it for you."},9000);
 };
+
+
+/* ===== alerts (web push) ===== */
+const pushOK="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+let swReg=null;
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").then(r=>swReg=r).catch(()=>{});
+const u8=b=>{const p="=".repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+async function pushApi(b){const r=await fetch("/api/push",{method:b?"POST":"GET",headers:{"content-type":"application/json"},body:b?JSON.stringify(b):undefined});return r.json()}
+async function alertsRender(){
+  const d=await pushApi().catch(()=>({}));const p0=d.prefs||{};$("pfReplies").checked=p0.replies!==false;$("pfDeadlines").checked=p0.deadlines!==false;$("pfDigest").checked=p0.digest!==false;
+  $("alSt").classList.remove("bad");
+  if(!pushOK){$("alSt").textContent="this browser can't do alerts. on iPhone, add receipts to your home screen first (below), then open it from there.";$("alSt").classList.add("bad");$("alOn").disabled=true;$("alOff").hidden=$("alTest").hidden=true;return}const reg=swReg||await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();
+  const on=!!sub&&Notification.permission==="granted";
+  $("alOn").textContent=on?"✓ alerts are on here":"🔔 turn on alerts on this device";$("alOn").disabled=on;$("alOff").hidden=!on;$("alTest").hidden=!on;
+  if(Notification.permission==="denied")$("alSt").classList.add("bad");$("alSt").textContent=Notification.permission==="denied"?"alerts are blocked for this site. allow them in your browser's site settings.":(d.devices?"on for "+d.devices+" device"+(d.devices>1?"s":"")+". ana checks every ~15 min.":"");
+  const p=d.prefs||{};$("pfReplies").checked=p.replies!==false;$("pfDeadlines").checked=p.deadlines!==false;$("pfDigest").checked=p.digest!==false;
+}
+async function alertsOn(){
+  if(!pushOK)return;const perm=await Notification.requestPermission();if(perm!=="granted"){toast("no worries, alerts stay off");alertsRender();return}
+  try{const d=await pushApi();const reg=swReg||await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(d.key)});
+    await pushApi({action:"subscribe",sub:sub.toJSON()});toast("alerts on 🔔 ana will ping you");await pushApi({action:"test"});}
+  catch(e){toast("couldn't turn on alerts here")}
+  alertsRender();if($("nOn"))$("nOn").remove();
+}
+$("alOn").onclick=alertsOn;
+$("alTest").onclick=async()=>{await pushApi({action:"test"});toast("test sent. check your notifications")};
+$("alOff").onclick=async()=>{const reg=swReg||await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(sub){await pushApi({action:"unsubscribe",endpoint:sub.endpoint});await sub.unsubscribe()}toast("alerts off on this device");alertsRender()};
+["pfReplies","pfDeadlines","pfDigest"].forEach(id=>$(id).onchange=()=>pushApi({action:"prefs",prefs:{replies:$("pfReplies").checked,deadlines:$("pfDeadlines").checked,digest:$("pfDigest").checked}}).then(()=>toast("saved")));
+let instEv=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;$("instBtn").hidden=false;$("instTxt").textContent="works like an app, opens in one tap, alerts feel native."});
+$("instBtn").onclick=async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice;instEv=null;$("instBtn").hidden=true};
+if(matchMedia("(display-mode: standalone)").matches)$("install").hidden=true;
+
+/* ===== already-applied warning ===== */
+$("company").addEventListener("input",()=>{const v=$("company").value.trim().toLowerCase();const hit=v.length>=3&&items.find(i=>i.id!==(editing&&editing.id)&&(i.company.toLowerCase().includes(v)||v.includes(i.company.toLowerCase())));
+  $("dupW").hidden=!hit;if(hit)$("dupW").textContent="heads up: you already applied to "+hit.company+" ("+hit.role+") on "+nice(hit.applied)+" · "+SL[hit.status]});
+
+/* ===== ana shortcuts ===== */
+function askAna(t){closeOv("storyOv");openChat();setTimeout(()=>sendChat(t),350)}
 
 /* boot */
 items=loadLocal();setWhere();render();
@@ -1150,12 +1232,13 @@ items=loadLocal();setWhere();render();
       mode="server";items=server;animateGrid=true;loadSeen();seedSeen();setWhere();render();
       gConn=!!m.gmail;loadSeen();
       box.innerHTML='·<span>'+esc(m.user.email)+'</span> <button id="signOut">sign out</button>·<button id="gBtn"></button>'+(gConn?'<button id="gOff">disconnect</button>':'');
-      if(gConn&&"Notification" in window&&Notification.permission==="default")box.innerHTML+='<button id="nOn">🔔 alerts</button>';
-      if($("nOn"))$("nOn").onclick=async()=>{const r=await Notification.requestPermission();$("nOn").remove();toast(r==="granted"?"alerts on. you'll get pinged on new replies":"alerts stay off")};
+      if("Notification" in window&&Notification.permission!=="granted")box.innerHTML+='<button id="nOn">🔔 turn on alerts</button>';
+      if($("nOn"))$("nOn").onclick=()=>openYou("alerts");
       $("live").onclick=()=>{if(gBad)location.href="/api/gmail/connect";else gmailSync(false,false)};
       gLabel();
       $("gBtn").onclick=()=>{if(!gConn||gBad)location.href="/api/gmail/connect";else gmailSync(true,false)};
       if($("gOff"))$("gOff").onclick=async()=>{await fetch("/api/gmail/disconnect",{method:"POST"});try{localStorage.removeItem(GK)}catch{}toast("Gmail disconnected");setTimeout(()=>location.reload(),900)};
+      const op=new URLSearchParams(location.search).get("open");if(op){history.replaceState(null,"","/");setTimeout(()=>openStory(op),500)}
       const gp=new URLSearchParams(location.search).get("gmail");
       if(gp)history.replaceState(null,"","/");
       if(gp==="failed")toast("couldn't connect Gmail. tap connect to try again");

@@ -1,4 +1,5 @@
 import { json, getUser, sameOrigin } from "../../lib/auth.js";
+import { consolidate, needsGhost } from "../../lib/consolidate.js";
 
 async function list(env, uid) {
   const { results } = await env.DB.prepare("SELECT data FROM receipts WHERE user_id = ? AND deleted = 0").bind(uid).all();
@@ -8,7 +9,9 @@ async function list(env, uid) {
 export async function onRequestGet({ request, env }) {
   const u = await getUser(request, env);
   if (!u) return json({ error: "signin" }, 401);
-  return json({ items: await list(env, u.id) });
+  let items = await list(env, u.id);
+  if (items.some(needsGhost)) { try { await consolidate(env, u.id); items = await list(env, u.id); } catch {} }
+  return json({ items });
 }
 
 // body: { items: [ {id, updated, ...receipt} or {id, updated, deleted:true} ] }

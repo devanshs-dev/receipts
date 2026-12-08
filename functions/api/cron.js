@@ -5,6 +5,8 @@ import { json } from "../../lib/auth.js";
 import { ensurePush, notify, getPrefs } from "../../lib/push.js";
 import { syncBox } from "../../lib/gmailsync.js";
 import { listItems } from "../../lib/store.js";
+import { consolidate } from "../../lib/consolidate.js";
+import { stats } from "../../lib/stats.js";
 
 const IST = () => new Date(Date.now() + 198e5);
 const icon = { applied: "📨", assessment: "📝", call: "📞", interview: "🎤", offer: "🎉", rejected: "💔" };
@@ -35,7 +37,8 @@ async function run(env) {
       }
     }
   }
-  // 2) deadline reminders + 3) morning digest
+  // 2) auto-ghost sweep, then deadline reminders + 3) morning digest
+  try { await consolidate(env, u.id); } catch {}
   const items = await listItems(env, u.id);
   const act = items.filter(i => ["applied", "assessment", "call", "interview"].includes(i.status));
   if (prefs.deadlines) {
@@ -53,6 +56,10 @@ async function run(env) {
     const dl = act.filter(i => (i.events || []).some(e => e.due && e.due.slice(0, 10) === today));
     const week = items.filter(i => i.applied && i.applied >= new Date(Date.now() + 198e5 - 7 * 864e5).toISOString().slice(0, 10)).length;
     if (fu.length || dl.length) out.push({ id: "digest_" + today, title: "☀️ gm! today on your hunt", body: [dl.length ? dl.length + " deadline" + (dl.length > 1 ? "s" : "") + " today (" + dl.slice(0, 2).map(i => i.company).join(", ") + ")" : "", fu.length ? fu.length + " follow-up" + (fu.length > 1 ? "s" : "") + " to send" : "", week ? week + " applied this week 🔥" : ""].filter(Boolean).join(" · "), url: "/#notes" });
+  }
+  if (prefs.digest && now.getUTCDay() === 1 && now.getUTCHours() >= 9) {
+    const st = stats(items);
+    if (st.total) out.push({ id: "weekly_" + today, title: "📊 your week on receipts.", body: [st.week + " applied", st.repliesWeek + " repl" + (st.repliesWeek === 1 ? "y" : "ies"), st.streak ? st.streak + "-day streak 🔥" : ""].filter(Boolean).join(" · ") + ". tap for your recap card.", url: "/?recap=1" });
   }
   const sent = await notify(env, u.id, out);
   return { user: true, notifs: sent };

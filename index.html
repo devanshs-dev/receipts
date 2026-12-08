@@ -623,6 +623,8 @@ body[data-view=wall] [data-in="home wall"] .sh{display:none}
 .tmeta{display:flex;align-items:center;gap:14px}
 .tclk{font:600 13px "JetBrains Mono",monospace;color:var(--soft);white-space:nowrap}
 .tabs .tyou{color:var(--ink);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font:800 14px "JetBrains Mono",monospace;border-radius:8px;padding:5px 12px;transform:rotate(2deg);transition:transform .15s}
+@keyframes nudge{0%,100%{transform:rotate(2deg)}25%{transform:rotate(-5deg) scale(1.12)}60%{transform:rotate(5deg) scale(1.12)}}
+.tabs .tyou.nudge{animation:nudge .6s 2}
 .tabs .tyou:hover{transform:rotate(0) translate(-1px,-1px)}
 .tabs .tyou b{display:none}
 /* footer: the final receipt, prints when you reach it */
@@ -763,7 +765,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 </head>
 <body>
 <canvas id="fx"></canvas>
-<nav class="tabs" id="tabs" aria-label="Sections"><div class="tpaper"><a class="tlogo" href="#home"><i>r</i>receipts.</a><div class="tl2"><a href="#home" data-go="home"><b>⌂</b>home</a><a href="#wall" data-go="wall"><b>▤</b>receipts<em id="tbWall"></em></a><a href="#chase" data-go="chase"><b>✓</b>to-do<em id="tbChase"></em></a><a href="#inbox" data-go="inbox"><b>✉</b>replies<em id="tbInbox"></em></a><a href="#stats" data-go="stats"><b>↗</b>stats</a></div><div class="tmeta"><button class="tweek" id="recapBtn" type="button">my week</button><span class="tclk" id="tClock"></span><button class="tyou" id="tYou" type="button"><b>☺</b>you</button></div></div></nav>
+<nav class="tabs" id="tabs" aria-label="Sections"><div class="tpaper"><a class="tlogo" href="#home"><i>r</i>receipts.</a><div class="tl2"><a href="#home" data-go="home"><b>⌂</b>home</a><a href="#wall" data-go="wall"><b>▤</b>receipts<em id="tbWall"></em></a><a href="#chase" data-go="chase"><b>✓</b>to-do<em id="tbChase"></em></a><a href="#inbox" data-go="inbox"><b>✉</b>replies<em id="tbInbox"></em></a><a href="#stats" data-go="stats"><b>↗</b>stats</a></div><div class="tmeta"><button class="tweek" id="recapBtn" type="button">my week</button><span class="tclk" id="tClock"></span><button class="tyou" id="tYou" type="button"><b>G</b>sign in</button></div></div></nav>
 <div class="wrap">
   <section class="hero" data-in="home">
     <div>
@@ -1066,7 +1068,8 @@ function setView(v){
 }
 function go(){const v=location.hash.slice(1)||"home";const f=()=>{setView(v);render();scrollTo(0,0)};if(document.startViewTransition&&!RM)document.startViewTransition(f);else f()}
 addEventListener("hashchange",go);setView(location.hash.slice(1));
-$("tYou").onclick=()=>$("youBtn").click();
+$("tYou").onclick=()=>{if(signedIn)$("youBtn").click();else location.href="/api/auth/login"};
+function youTab(){const t=$("tYou");t.innerHTML=signedIn?"<b>☺</b>you":"<b>G</b>sign in";t.title=signedIn?"your account":"sign in with Google"}
 if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!RM){let raf=0;addEventListener("pointermove",e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;document.body.style.setProperty("--mx",e.clientX+"px");document.body.style.setProperty("--my",e.clientY+"px")})},{passive:true})}
 function clk(){const d=new Date(),ds=d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).toLowerCase(),ts=d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});$("tClock").textContent=ds.slice(0,6)+" · "+ts;$("fDate").textContent=ds+" · "+ts;const v=document.body.dataset.view||"home";$("vM").textContent="receipt #00"+(Object.keys(VIEWS).indexOf(v)+1)+" · "+ds+" · "+ts}
 clk();setInterval(clk,3e4);
@@ -1455,7 +1458,7 @@ async function gmailSync(full,quiet){
 
 /* ===== signed-in extras: resumes, you, chat, quick box ===== */
 let resumes=[],signedIn=false;
-const needSignin=()=>{if(signedIn)return false;toast("sign in with Google first (bottom of the page)");return true};
+const needSignin=()=>{if(signedIn)return false;toast("sign in with Google first (top right)");const t=$("tYou");t.classList.remove("nudge");void t.offsetWidth;t.classList.add("nudge");return true};
 async function loadResumes(){try{const r=await fetch("/api/resumes");if(r.ok)resumes=(await r.json()).resumes||[]}catch{}}
 const fmtKB=n=>n?(n>1e6?(n/1e6).toFixed(1)+" MB":Math.round(n/1e3)+" KB"):"link";
 const tagCol=t=>({design:"var(--interview)",marketing:"var(--call)",content:"var(--pink)",dev:"var(--applied)"}[(t||"").toLowerCase()]||"var(--offer)");
@@ -1884,7 +1887,7 @@ items=loadLocal();setWhere();render();
     try{const r=await fetch("/api/extract");if(r.ok){const d=await r.json();remoteAI=!!d.ok}}catch{}
     try{
       const m=await (await fetch("/api/me")).json();
-      if(!m.configured)return;
+      if(!m.configured){$("tYou").hidden=true;return}
       const box=$("authBox");
       if(!m.user){box.innerHTML='<button id="signIn">sign in with Google to sync</button>';$("signIn").onclick=()=>{location.href="/api/auth/login"};return}
       const local=loadLocal();
@@ -1893,7 +1896,7 @@ items=loadLocal();setWhere();render();
       const extra=local.filter(l=>!have.has(l.id));
       if(extra.length){server=await srv(extra)}
       try{localStorage.removeItem(LK)}catch{}
-      signedIn=true;loadResumes();
+      signedIn=true;youTab();loadResumes();
       mode="server";items=server;animateGrid=true;loadSeen();seedSeen();setWhere();render();
       gConn=!!m.gmail;loadSeen();
       box.innerHTML='<span>cashier: '+esc(m.user.email)+'</span> <button id="signOut">sign out</button><button id="gBtn"></button>'+(gConn?'<button id="gOff">disconnect</button>':'');

@@ -16,7 +16,7 @@
 --bg:light-dark(#2338ff,#080c33);--bg2:light-dark(#1b2de6,#10175a);--dotc:light-dark(rgba(255,255,255,.13),rgba(255,255,255,.07));
 --paper:light-dark(#ffffff,#f3f3ee);--pink:#ff8ad8;
 --ink:#121433;--soft:#5d6290;--line:#e3e5f3;--y:#ffe23d;--yink:#1a1600;
---applied:#2338ff;--call:#ff6a00;--interview:#a62bff;--offer:#0a9e5f;--rejected:#ff2d55;
+--applied:#2338ff;--assessment:#00a8b5;--call:#ff6a00;--interview:#a62bff;--offer:#0a9e5f;--rejected:#ff2d55;
 --shadow:0 22px 40px -20px rgba(0,0,30,.7)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -272,6 +272,74 @@ textarea{min-height:90px;resize:vertical}
 @media (prefers-reduced-motion:reduce){.ev,.now,.bigstamp,.jn.on i,.jn.on::before,.tl::before{animation:none!important;opacity:1!important}.ev.next .nd{animation:none}}
 /* gmail button */
 #gBtn{background:var(--y);color:var(--yink);border:0;border-radius:999px;padding:3px 12px;font-weight:700}
+
+/* live pill + bell */
+.brand{flex-wrap:wrap}
+.live{margin-left:6px;display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:4px 12px 4px 10px;font:700 12px "JetBrains Mono",monospace;letter-spacing:.02em}
+.live em{font-style:normal}
+.lv{width:9px;height:9px;border-radius:50%;background:#24e07a;box-shadow:0 0 0 0 rgba(36,224,122,.7);animation:lvp 2s infinite}
+@keyframes lvp{70%{box-shadow:0 0 0 9px rgba(36,224,122,0)}100%{box-shadow:0 0 0 0 rgba(36,224,122,0)}}
+.live.busy .lv{background:var(--y);animation:spinlv .8s linear infinite;border-radius:2px}
+@keyframes spinlv{to{transform:rotate(360deg)}}
+.live.bad .lv{background:var(--rejected);animation:none}
+.bell{border:0;background:var(--pink);color:#2a0020;border-radius:999px;padding:5px 12px;font:800 12px Unbounded,sans-serif;animation:wob 1.6s ease-in-out infinite;box-shadow:0 4px 0 #b2468f}
+.bell b{font-weight:900}
+@keyframes wob{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-8deg)}90%{transform:rotate(7deg)}95%{transform:rotate(-4deg)}}
+/* coming up tickets */
+.ups{display:flex;gap:16px;overflow-x:auto;padding:6px 4px 18px;scroll-snap-type:x mandatory}
+.tk{scroll-snap-align:start;flex:0 0 min(300px,82vw);position:relative;display:grid;grid-template-columns:1fr 92px;background:#fff;color:var(--ink);border-radius:14px;box-shadow:var(--shadow);animation:tkIn .6s calc(var(--i)*90ms) cubic-bezier(.2,1.3,.4,1) both;
+  -webkit-mask:radial-gradient(circle 11px at calc(100% - 92px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - 92px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 11px at calc(100% - 92px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - 92px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+@keyframes tkIn{from{opacity:0;transform:translateX(40px) rotate(3deg)}}
+.tk .l{padding:14px 14px 12px 16px;border-left:7px solid var(--c);border-radius:14px 0 0 14px;cursor:pointer}
+.tk small{font:700 11px "JetBrains Mono";text-transform:uppercase;letter-spacing:.08em;color:var(--c)}
+.tk h4{font:800 17px/1.15 Unbounded,sans-serif;margin:6px 0 4px;overflow-wrap:anywhere}
+.tk p{margin:0;font-size:13.5px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tk .acts{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}.tk .acts a{font-weight:700;font-size:13px;color:var(--applied)}
+.tk .r{border-left:2.5px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 6px;background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:0 14px 14px 0}
+.tk .r b{font:900 28px/1 Unbounded,sans-serif;color:var(--c)}
+.tk .r span{font:700 11px "JetBrains Mono";color:var(--soft);margin-top:4px;text-transform:uppercase}
+.tk.hot .r b{animation:beat 1s ease-in-out infinite}
+.tk.late{--c:var(--rejected)}
+@keyframes beat{50%{transform:scale(1.14)}}
+/* fresh replies */
+.feed2{display:grid;gap:10px}
+.fr{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;border:0;text-align:left;box-shadow:var(--shadow);animation:frIn .5s calc(var(--i)*80ms) cubic-bezier(.2,1.2,.4,1) both;width:100%}
+@keyframes frIn{from{opacity:0;transform:translateY(-14px) scale(.98)}}
+.fr .ic{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;font-size:18px}
+.fr b{display:block;font:800 15px Unbounded,sans-serif}.fr span{display:block;color:var(--soft);font-size:14px}
+.fr time{margin-left:auto;font:600 12px "JetBrains Mono";color:var(--soft);white-space:nowrap}
+.mini{margin-left:auto;background:transparent;border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px}
+/* card extras */
+.rc .lst{margin:10px 0 0;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--lc) 10%,#fff);border-left:4px solid var(--lc);font-size:13px;font-weight:600;color:#2b2f55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.newtag{position:relative;display:inline-block;margin:0 0 10px;background:var(--pink);color:#2a0020;font:900 11px Unbounded,sans-serif;padding:4px 9px;border-radius:999px;transform:rotate(-6deg);box-shadow:0 3px 0 #b2468f;animation:wob 1.6s ease-in-out infinite;z-index:2}
+.duetag{display:inline-block;margin-top:8px;background:var(--dc,var(--assessment));color:#fff;font:700 11px "JetBrains Mono";padding:3px 8px;border-radius:6px}
+/* chase notes */
+.note .why{font:600 12px "JetBrains Mono";opacity:.7;margin:-2px 0 8px;display:block}
+.note .nb{flex-wrap:wrap}
+.note .dr{background:#121433;color:#fff;border-color:#121433}
+.more{font:700 24px Caveat,cursive;color:#dfe3ff;align-self:center}
+/* draft modal */
+.draft{max-width:620px}
+.x2{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.dtabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.dtabs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}
+.dtabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dpaper{position:relative;background:#fffdf4;border:2px solid var(--line);border-radius:14px;padding:14px;background-image:repeating-linear-gradient(transparent 0 31px,#eef0fb 31px 32px)}
+.dpaper label{margin-top:8px}.dpaper label:first-child{margin-top:0}
+.dload{position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:8px;background:rgba(255,253,244,.9);border-radius:14px;font:700 22px Caveat,cursive;color:var(--ink)}
+.dload em{font-style:normal;margin-left:6px}
+.dload span{width:10px;height:10px;border-radius:50%;background:var(--applied);animation:bob .9s infinite}
+.dload span:nth-child(2){animation-delay:.15s;background:var(--pink)}.dload span:nth-child(3){animation-delay:.3s;background:var(--y)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.dpaper.busy .dload{display:flex}
+.dpaper.typed textarea{animation:glow 1s}
+/* story extras */
+.ec > a,.ec .cal{font-weight:700;font-size:13px;color:var(--applied);margin-left:8px}
+.ec .due{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--c);color:#fff;font:700 12px "JetBrains Mono";padding:4px 10px;border-radius:8px}
+.sact .btn{min-height:42px}
+@media (max-width:640px){.tk{flex-basis:84vw}.brand{gap:8px}}
+@media (prefers-reduced-motion:reduce){.tk,.fr,.bell,.newtag,.tk.hot .r b,.lv{animation:none!important}}
 </style>
 </head>
 <body>
@@ -279,7 +347,7 @@ textarea{min-height:90px;resize:vertical}
 <div class="wrap">
   <section class="hero">
     <div>
-      <div class="brand"><i>r</i>receipts.</div>
+      <div class="brand"><i>r</i>receipts.<button class="live" id="live" hidden><span class="lv"></span><em id="liveT">gmail live</em></button><button class="bell" id="bell" hidden><b id="bellN">0</b> new</button></div>
       <h1>keep the <span class="hl">receipts.</span></h1>
       <p class="lead">every job you apply to, printed and saved: the JD, what you wrote, and where it's at. when a recruiter calls, type their name and you're instantly in the loop. no more "uhh which role was this?"</p>
       <div class="cta">
@@ -302,13 +370,21 @@ textarea{min-height:90px;resize:vertical}
 <div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
 
 <div class="wrap">
+  <section class="band" id="upBand" hidden>
+    <div class="sh"><h2>coming up</h2><p>assessments, calls + interviews with a date on them</p></div>
+    <div class="ups" id="ups"></div>
+  </section>
+  <section class="band" id="feedBand" hidden>
+    <div class="sh"><h2>fresh replies</h2><p>new since you last looked</p><button class="mini" id="feedClear">mark all seen</button></div>
+    <div class="feed2" id="feed2"></div>
+  </section>
   <section class="band">
     <div class="sh"><h2>the tally</h2><p id="tallySub">your hunt so far</p></div>
     <div class="stubs" id="stubs"></div>
     <div class="pipe"><div class="pbar" id="pbar"></div><div class="plg" id="plg"></div></div>
   </section>
   <section class="band">
-    <div class="sh"><h2>nudges</h2><p>follow-ups that are due</p></div>
+    <div class="sh"><h2>chase list</h2><p>follow-ups that are due. AI writes the mail, you hit send</p></div>
     <div class="notes" id="notes"></div>
   </section>
   <section class="band">
@@ -354,6 +430,12 @@ textarea{min-height:90px;resize:vertical}
   </form>
 </div>
 
+<div class="ov" id="draftOv" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="sheet draft"><h2 id="dTitle">follow-up</h2><p class="sub" id="dSub"></p>
+  <div class="dtabs" id="dTabs"><button data-dk="followup" aria-pressed="true">follow-up</button><button data-dk="thanks">thank-you</button><button data-dk="assessment">assessment note</button></div>
+  <div class="dpaper" id="dPaper"><label for="dTo">to</label><input id="dTo" placeholder="their email (optional)"><label for="dSubj">subject</label><input id="dSubj"><label for="dBody">message</label><textarea id="dBody" rows="9"></textarea><div class="dload" id="dLoad"><span></span><span></span><span></span><em>writing it for you…</em></div></div>
+  <div class="row"><button type="button" class="btn pl" id="dRe">↻ rewrite</button><button type="button" class="btn pl" id="dCopy">copy</button><span class="sp"></span><button type="button" class="btn w" id="dGmail">open in Gmail ↗</button><button type="button" class="btn y" id="dSent">I sent it ✓</button></div>
+  <button class="x2" id="dClose" aria-label="Close">✕</button></div></div>
+
 <div class="ov" id="storyOv" role="dialog" aria-modal="true" aria-label="Application story"><div class="sheet story" id="story"></div></div>
 
 <div class="ov" id="callOv" role="dialog" aria-modal="true" aria-label="Call mode">
@@ -371,7 +453,7 @@ textarea{min-height:90px;resize:vertical}
 
 <script>
 {
-const ST=[["applied","applied"],["call","they called"],["interview","interview"],["offer","offer"],["rejected","rejected"]];
+const ST=[["applied","applied"],["assessment","assessment"],["call","they called"],["interview","interview"],["offer","offer"],["rejected","rejected"]];
 const SL=Object.fromEntries(ST);
 const PF=["LinkedIn","Naukri","Internshala","Indeed","Wellfound","Unstop","Instahyre","Cutshort","Company site","Referral","Other"];
 const $=id=>document.getElementById(id);
@@ -386,7 +468,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
 const detect=u=>{try{const h=new URL(u).hostname;const m=[["linkedin","LinkedIn"],["naukri","Naukri"],["internshala","Internshala"],["indeed","Indeed"],["wellfound","Wellfound"],["angel.co","Wellfound"],["unstop","Unstop"],["instahyre","Instahyre"],["cutshort","Cutshort"]].find(([k])=>h.includes(k));return m?m[1]:"Company site"}catch{return""}};
 const ghosting=a=>a.status==="applied"&&a.applied&&days(a.applied)>=21;
-const active=a=>["applied","call","interview"].includes(a.status);
+const active=a=>["applied","assessment","call","interview"].includes(a.status);
 const dueList=()=>items.filter(a=>a.follow&&a.follow<=today()&&active(a)).sort((a,b)=>a.follow.localeCompare(b.follow));
 
 let remoteAI=false,paperKey=null,items=[],filter="all",editing=null,mode="local",col=null,lastDel=null,sampleFn=null,justSaved=null,slamId=null,animateGrid=true;
@@ -448,7 +530,10 @@ function tally(){
 }
 function nudges(){
   const due=dueList();
-  $("notes").innerHTML=due.length?due.map((a,i)=>`<div class="note" style="--i:${i};--rot:${(hash(a.id)%7-3)*.8}deg"><h4>${esc(a.company)}</h4><p>${a.status==="interview"?"interview stage. prep + send a thank-you.":`${esc(a.role)}. quiet since ${esc(nice(a.applied))}, slide a follow-up.`}</p><div class="nb"><button data-done="${esc(a.id)}">done ✓</button><button data-snooze="${esc(a.id)}">snooze 3d</button></div></div>`).join(""):`<p class="allgood">all caught up. nothing to chase today ✌</p>`;
+  const why=a=>{const n=a.applied?days(a.applied):0;return a.status==="assessment"?"assessment due "+nice(a.follow):a.status==="interview"?"after the interview":a.status==="call"?"after the call":"quiet for "+n+"d"};
+  const msg=a=>a.status==="interview"?"send a thank-you + ask for next steps.":a.status==="call"?"thank them for the call, confirm next steps.":a.status==="assessment"?"submit it, then confirm by mail.":`${esc(a.role)}. slide a polite follow-up.`;
+  const show=due.slice(0,8);
+  $("notes").innerHTML=due.length?show.map((a,i)=>`<div class="note" style="--i:${i};--rot:${(hash(a.id)%7-3)*.8}deg"><h4>${esc(a.company)}</h4><span class="why">${esc(why(a))}</span><p>${msg(a)}</p><div class="nb"><button class="dr" data-draft="${esc(a.id)}">✍️ write it</button><button data-done="${esc(a.id)}">done ✓</button><button data-snooze="${esc(a.id)}">+3d</button></div></div>`).join("")+(due.length>8?`<p class="more">+${due.length-8} more waiting…</p>`:""):`<p class="allgood">all caught up. nothing to chase today ✌</p>`;
 }
 function chips(){
   const c=s=>s==="all"?items.length:items.filter(a=>a.status===s).length;
@@ -457,7 +542,7 @@ function chips(){
 function barcode(id){let h=hash(id),out="";for(let i=0;i<34;i++){h=(h*1103515245+12345)>>>0;const w=1+(h>>>16)%4;out+=`<i style="width:${w}px;${i%7===3?"height:80%":""}"></i>`}return out}
 function card(a,i){
   const cls=["rc"];if(a.id===justSaved)cls.push("print");else if(animateGrid)cls.push("in");
-  return `<button class="${cls.join(" ")}" data-id="${esc(a.id)}" style="--i:${Math.min(i,12)};--tilt:${(hash(a.id)%5-2)*.6}deg">
+  return `<button class="${cls.join(" ")}" data-id="${esc(a.id)}" style="--i:${Math.min(i,12)};--tilt:${(hash(a.id)%5-2)*.6}deg">${unseen(a).length?`<span class="newtag">NEW ${unseen(a).length>1?"×"+unseen(a).length:""}</span>`:""}
   <div class="top"><span>via ${esc(a.platform||"—")}</span><span>#${esc(a.id.slice(-5).toUpperCase())}</span></div>
   <span class="stamp${a.id===slamId?" slam":""}" style="color:var(--${esc(a.status)})">${esc(SL[a.status]||a.status)}</span>
   <h3>${esc(a.company)}</h3><p class="role">${esc(a.role)}${a.location?" · "+esc(a.location):""}</p>
@@ -465,11 +550,12 @@ function card(a,i){
   <div class="li"><span>follow-up</span><b>${esc(nice(a.follow))}</b></div>
   <div class="li"><span>JD saved</span><b>${a.jd?"yes ✓":"nope"}</b></div>
   <div class="li"><span>what u wrote</span><b>${a.wrote?"saved ✓":"—"}</b></div>
+  ${latestLine(a)}${nextDue(a)?`<span class="duetag" style="--dc:var(--${esc(nextDue(a).kind||"assessment")})">⏳ ${esc(dueLabel(nextDue(a)))}</span>`:""}
   ${ghosting(a)?'<span class="tagx g">getting ghosted? 3+ wks</span>':""}${a.sample?'<span class="tagx">sample</span>':""}
   <div class="bc">${barcode(a.id)}</div><div class="bcn">${esc(String(hash(a.id)).padStart(10,"0"))}</div></button>`;
 }
 function render(){
-  tally();nudges();chips();
+  tally();nudges();chips();upcoming();feed();
   const q=$("q").value.trim().toLowerCase();
   const list=items.filter(a=>(filter==="all"||a.status===filter)&&(!q||[a.company,a.role,a.platform,a.location].join(" ").toLowerCase().includes(q))).sort((a,b)=>(b.applied||"").localeCompare(a.applied||"")||(b.created||0)-(a.created||0));
   const latest=[...items].sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
@@ -495,7 +581,7 @@ function confetti(){
   const t0=performance.now();
   (function f(t){x.clearRect(0,0,cv.width,cv.height);for(const p of P){p.vy+=.5;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}if(t-t0<3000)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)})(t0);
 }
-async function setStatus(a,s){if(!a||a.status===s)return;slamId=a.id;await persist({...a,status:s,updated:Date.now(),events:[...(a.events||[]),{id:"s"+uid(),t:Date.now(),type:"status",title:"you moved it to "+SL[s],src:"you"}]});if(s==="offer"){confetti();toast("OFFER?! we love to see it")}else toast("stamped: "+SL[s])}
+async function setStatus(a,s){if(!a||a.status===s)return;slamId=a.id;await persist({...a,status:s,updated:Date.now(),events:[...(a.events||[]),{id:"s"+uid(),t:Date.now(),type:"status",kind:s,title:"you moved it to "+SL[s],src:"you"}]});if(s==="offer"){confetti();toast("OFFER?! we love to see it")}else toast("stamped: "+SL[s])}
 
 /* AI: claude.ai artifact uses sample(); on your own site we call /api/extract */
 const aiReady=()=>!!sampleFn||remoteAI;
@@ -505,9 +591,70 @@ async function extractRemote(jd,url){
   return await r.json();
 }
 
+
+/* events helpers */
+const SK="rc.seenEv";let seenEv=null;
+function loadSeen(){try{const v=localStorage.getItem(SK);seenEv=v?new Set(JSON.parse(v)):null}catch{seenEv=null}}
+function saveSeen(){try{localStorage.setItem(SK,JSON.stringify([...seenEv].slice(-3000)))}catch{}}
+function seedSeen(){if(seenEv===null){seenEv=new Set();items.forEach(a=>(a.events||[]).forEach(e=>seenEv.add(e.id)));saveSeen()}}
+const unseen=a=>seenEv?(a.events||[]).filter(e=>e.src&&e.src.startsWith("gmail")&&!seenEv.has(e.id)):[];
+function markSeen(a){if(!seenEv)return;(a.events||[]).forEach(e=>seenEv.add(e.id));saveSeen()}
+const lastEv=a=>(a.events||[]).filter(e=>e.type==="email"||e.type==="wrote").sort((x,y)=>x.t-y.t).pop();
+function latestLine(a){const e=lastEv(a);if(!e)return"";const c=e.kind?`var(--${e.kind})`:"var(--applied)";return `<div class="lst" style="--lc:${c}">${e.type==="wrote"?"✍️":"✉️"} ${esc(e.title)} · ${esc(ago(ymd(e.t)))}</div>`}
+const dueOf=e=>e.due?new Date(e.due.length>10?e.due+":00+05:30":e.due+"T23:59:00+05:30").getTime():0;
+function nextDue(a){if(!active(a))return null;const now=Date.now()-36e5*36;return (a.events||[]).filter(e=>e.due&&dueOf(e)>now).sort((x,y)=>dueOf(x)-dueOf(y))[0]||null}
+function dueLabel(e){const ms=dueOf(e)-Date.now(),h=Math.round(ms/36e5);const what=e.kind==="assessment"?"due":e.kind==="interview"?"interview":e.kind==="call"?"call":"on";if(ms<0)return what+" passed";if(h<24)return what+" in "+Math.max(h,1)+"h";return what+" "+nice(e.due.slice(0,10))+(e.due.length>10?" "+e.due.slice(11):"")}
+function calLink(a,e){const d=e.due.replace(/[-:]/g,"");let dates;if(e.due.length>10){const st=new Date(e.due+":00+05:30"),en=new Date(st.getTime()+36e5),f=x=>x.toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";dates=f(st)+"/"+f(en)}else{const n=new Date(e.due+"T12:00:00");n.setDate(n.getDate()+1);dates=d.slice(0,8)+"/"+n.toLocaleDateString("en-CA").replace(/-/g,"")}
+  const q=new URLSearchParams({action:"TEMPLATE",text:(e.kind==="assessment"?"Assessment: ":e.kind==="interview"?"Interview: ":"Call: ")+a.company+" ("+a.role+")",dates,details:(e.title||"")+(e.meet?"\n"+e.meet:"")+"\n\nvia receipts.",ctz:"Asia/Kolkata"});return "https://calendar.google.com/calendar/render?"+q}
+const safeLink=u=>typeof u==="string"&&/^https:\/\//.test(u)?u:"";
+
+/* coming up */
+function upcoming(){
+  const list=[];items.forEach(a=>{if(!active(a))return;(a.events||[]).forEach(e=>{if(e.due&&dueOf(e)>Date.now()-36e5*48)list.push([a,e])})});
+  const best=new Map();list.sort((x,y)=>dueOf(x[1])-dueOf(y[1])).forEach(([a,e])=>{if(!best.has(a.id))best.set(a.id,[a,e])});
+  const L=[...best.values()];$("upBand").hidden=!L.length;
+  $("ups").innerHTML=L.map(([a,e],i)=>{const ms=dueOf(e)-Date.now(),late=ms<0,h=ms/36e5,big=late?"late":h<24?Math.max(1,Math.round(h))+"h":Math.round(h/24)+"d",col=`var(--${e.kind||"assessment"})`;
+    return `<div class="tk${late?" late":h<24?" hot":""}" style="--c:${col};--i:${i}"><div class="l" data-open="${esc(a.id)}"><small>${esc(e.kind==="assessment"?"assessment":e.kind==="interview"?"interview":e.kind==="call"?"call":"date")}</small><h4>${esc(a.company)}</h4><p>${esc(e.title)}</p><div class="acts"><a href="${esc(calLink(a,e))}" target="_blank" rel="noopener noreferrer">+ calendar</a>${safeLink(e.meet)?`<a href="${esc(e.meet)}" target="_blank" rel="noopener noreferrer">open link ↗</a>`:""}</div></div><div class="r"><b>${esc(big)}</b><span>${late?"overdue":esc(nice(e.due.slice(0,10)))}</span></div></div>`}).join("");
+}
+/* fresh replies */
+function feed(){
+  const F=[];items.forEach(a=>unseen(a).forEach(e=>F.push([a,e])));F.sort((x,y)=>y[1].t-x[1].t);
+  $("feedBand").hidden=!F.length;$("bell").hidden=!F.length;$("bellN").textContent=F.length;
+  const IC={applied:"📨",assessment:"📝",call:"📞",interview:"🎤",offer:"🎉",rejected:"✖"};
+  $("feed2").innerHTML=F.slice(0,6).map(([a,e],i)=>`<button class="fr" data-open="${esc(a.id)}" style="--c:var(--${e.kind||"applied"});--i:${i}"><span class="ic">${IC[e.kind]||"✉️"}</span><span><b>${esc(a.company)}</b><span>${esc(e.title)}</span></span><time>${esc(ago(ymd(e.t)))}</time></button>`).join("")+(F.length>6?`<p class="more">+${F.length-6} more</p>`:"");
+}
+$("bell").onclick=()=>$("feedBand").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
+$("feedClear").onclick=()=>{items.forEach(markSeen);render()};
+function printFresh(fresh){if(!fresh||!fresh.length)return;const f=fresh[0],p=$("paper");p.innerHTML=`<div style="text-align:center">*** NEW REPLY ***</div><div class="pc">${esc(f.company)}</div><div style="margin:6px 0">${esc(f.title)}</div>${fresh.length>1?`<div style="text-align:center">+${fresh.length-1} more</div>`:""}<div style="text-align:center;margin-top:8px">✉ via gmail</div>`;if(!RM){p.classList.remove("printing");void p.offsetWidth;p.classList.add("printing");const l=$("led3");l.className="r";setTimeout(()=>l.className="",1700)}lcdMsgs=["NEW MAIL!",...lcdMsgs];paperKey="fresh"+Date.now()}
+function notify(fresh){if(!fresh||!fresh.length||!("Notification" in window)||Notification.permission!=="granted"||!document.hidden)return;try{const n=new Notification(fresh.length>1?fresh.length+" new job replies":"reply from "+fresh[0].company,{body:fresh[0].title,tag:"receipts"});n.onclick=()=>{focus();n.close()}}catch{}}
+
+/* drafts */
+let dFor=null,dKind="followup";
+function openDraft(a){
+  dFor=a;dKind=a.status==="interview"||a.status==="call"?"thanks":a.status==="assessment"?"assessment":"followup";
+  $("dTitle").textContent="write to "+a.company;$("dSub").textContent=a.role+" · "+SL[a.status]+(a.applied?" · applied "+nice(a.applied):"");
+  $("dTo").value=a.replyTo||((a.contact||"").includes("@")?a.contact:"");$("dSubj").value="";$("dBody").value="";
+  [...$("dTabs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.dk===dKind));
+  $("draftOv").classList.add("open");writeDraft();
+}
+async function writeDraft(){
+  const a=dFor;if(!a)return;$("dPaper").classList.add("busy");$("dPaper").classList.remove("typed");
+  const last=lastEv(a);
+  try{const r=await fetch("/api/draft",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({kind:dKind,company:a.company,role:a.role,status:a.status,applied:a.applied,days:a.applied?days(a.applied):0,platform:a.platform,last:last?last.title:"",wrote:a.wrote||""})});
+    const d=await r.json();if(!r.ok)throw 0;$("dSubj").value=d.subject||"";$("dBody").value=d.body||"";$("dPaper").classList.add("typed")}
+  catch{$("dSubj").value="Following up: "+a.role;$("dBody").value="Hi team,\n\nI applied for the "+a.role+" role at "+a.company+(a.applied?" on "+nice(a.applied):"")+" and wanted to check in on the status. I'm still very interested and happy to share anything else you need.\n\nThanks,";toast("AI was busy, here's a starter you can edit")}
+  $("dPaper").classList.remove("busy");
+}
+$("dTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;dKind=b.dataset.dk;[...$("dTabs").children].forEach(x=>x.setAttribute("aria-pressed",x===b));writeDraft()});
+$("dRe").onclick=writeDraft;
+$("dCopy").onclick=async()=>{try{await navigator.clipboard.writeText("Subject: "+$("dSubj").value+"\n\n"+$("dBody").value);toast("copied. paste it anywhere")}catch{toast("couldn't copy")}};
+$("dGmail").onclick=()=>{const q=new URLSearchParams({view:"cm",fs:"1",to:$("dTo").value.trim(),su:$("dSubj").value,body:$("dBody").value});window.open("https://mail.google.com/mail/?"+q,"_blank","noopener")};
+$("dSent").onclick=async()=>{const a=dFor;if(!a)return;closeOv("draftOv");await persist({...a,follow:addDays(today(),7),followAuto:false,updated:Date.now(),events:[...(a.events||[]),{id:"f"+uid(),t:Date.now(),type:"wrote",kind:"",title:dKind==="thanks"?"you sent a thank-you":"you followed up",text:$("dBody").value,src:"you"}]});toast("logged. next nudge in a week")};
+$("dClose").onclick=()=>closeOv("draftOv");
+
 /* story */
-const KC={applied:"var(--applied)",call:"var(--call)",interview:"var(--interview)",offer:"var(--offer)",rejected:"var(--rejected)",wrote:"#e0409f",jd:"#6b6fa8",note:"#6b6fa8",follow:"var(--call)",status:"#121433",email:"#1a73e8"};
-const KI={applied:"📨",wrote:"✍️",jd:"📄",status:"🔁",email:"✉️",note:"📝",follow:"⏰",call:"📞",interview:"🎤",offer:"🎉",rejected:"✖"};
+const KC={assessment:"var(--assessment)",applied:"var(--applied)",call:"var(--call)",interview:"var(--interview)",offer:"var(--offer)",rejected:"var(--rejected)",wrote:"#e0409f",jd:"#6b6fa8",note:"#6b6fa8",follow:"var(--call)",status:"#121433",email:"#1a73e8"};
+const KI={assessment:"📝",applied:"📨",wrote:"✍️",jd:"📄",status:"🔁",email:"✉️",note:"📝",follow:"⏰",call:"📞",interview:"🎤",offer:"🎉",rejected:"✖"};
 const ymd=t=>new Date(t).toLocaleDateString("en-CA");
 function timeline(a){
   const ev=[],at=(d,o=0)=>d?new Date(d+"T12:00:00").getTime()+o:(a.created||Date.now());
@@ -525,6 +672,7 @@ function rightNow(a){
   const n=a.applied?days(a.applied):0,mail=(a.events||[]).filter(e=>e.type==="email").sort((x,y)=>y.t-x.t)[0];
   let h,s="";
   if(a.status==="applied"){h=n<=0?"just applied. the ball's in their court.":"day "+n+" since you applied. no reply yet.";s=ghosting(a)?"3+ weeks of silence. send a polite nudge.":a.follow?(a.follow<=today()?"follow-up is due today.":"next nudge "+nice(a.follow)+"."):"set a follow-up date so it doesn't slip."}
+  else if(a.status==="assessment"){const d=nextDue(a);h=d?"assessment "+dueLabel(d)+".":"assessment pending. it's on you now.";s=d&&safeLink(d.meet)?"the test link is in the story below.":"do it early, then confirm by mail."}
   else if(a.status==="call"){h="they've called. you're in the funnel.";s="ask for the next step + timeline."}
   else if(a.status==="interview"){h="interview stage. this is the big one.";s="prep the JD, send a thank-you after."}
   else if(a.status==="offer"){h="OFFER. breathe, then negotiate.";s="ask for it in writing."}
@@ -532,7 +680,7 @@ function rightNow(a){
   return `<div class="now"><div class="lb"><i></i>RIGHT NOW</div><b>${esc(h)}</b><p>${esc(s)}</p>${mail?`<div class="lm">last email: ${esc(mail.title)} · ${esc(ago(ymd(mail.t)))}</div>`:""}</div>`;
 }
 function journey(a){
-  const steps=[["applied","applied"],["call","call"],["interview","interview"],["offer","offer"]],rk={applied:0,call:1,interview:2,offer:3};
+  const steps=[["applied","applied"],["assessment","task"],["call","call"],["interview","interview"],["offer","offer"]],rk={applied:0,assessment:1,call:2,interview:3,offer:4};
   let cur=rk[a.status];
   if(a.status==="rejected"){cur=0;(a.events||[]).forEach(e=>{if(e.type==="email"&&rk[e.kind]!==undefined)cur=Math.max(cur,rk[e.kind])})}
   const rej=a.status==="rejected";let out="";
@@ -548,8 +696,10 @@ function storyRender(a){
     const col=KC[e.kind&&e.type==="email"?e.kind:e.type]||KC[e.type]||"var(--applied)";
     const when=e.next?"":nice(ymd(e.t))+" · "+ago(ymd(e.t));
     const link=e.link&&/^https:\/\/mail\.google\.com\//.test(e.link)?`<a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">open email ↗</a>`:"";
+    const dueh=e.due?`<span class="due">⏳ ${esc(dueLabel(e))}</span> <a class="cal" href="${esc(calLink(a,e))}" target="_blank" rel="noopener noreferrer">+ calendar</a>`:"";
+    const meet=safeLink(e.meet)?` <a href="${esc(e.meet)}" target="_blank" rel="noopener noreferrer">open test/meet link ↗</a>`:"";
     const txt=e.text?(e.text.length>180?`<details><summary>read it</summary><blockquote>${esc(e.text)}</blockquote></details>`:`<blockquote>${esc(e.text)}</blockquote>`):"";
-    return `<li class="ev${e.next?" next":""}" style="--c:${col};--i:${i}"><span class="nd">${KI[e.type==="email"?"email":e.type]||"•"}</span><div class="ec"><div class="et"><b>${esc(e.title)}</b><span class="tm">${esc(when)}</span></div>${e.detail?`<p>${esc(e.detail)}</p>`:""}${txt}<div class="tg"><span>${esc(e.src||"you")}</span>${link}</div></div></li>`;
+    return `<li class="ev${e.next?" next":""}" style="--c:${col};--i:${i}"><span class="nd">${KI[e.type==="email"?"email":e.type]||"•"}</span><div class="ec"><div class="et"><b>${esc(e.title)}</b><span class="tm">${esc(when)}</span></div>${e.detail?`<p>${esc(e.detail)}</p>`:""}${txt}${dueh}${meet}<div class="tg"><span>${esc(e.src||"you")}</span>${link}</div></div></li>`;
   }).join("");
   const pts=(a.points||[]).length?`<ul>${a.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:"";
   $("story").innerHTML=`<div class="sth" style="--c:${c}"><button class="x" data-sclose aria-label="Close">✕</button><small>receipt #${esc(a.id.slice(-5).toUpperCase())} · via ${esc(a.platform||"—")}</small><h2>${esc(a.company)}</h2><p class="rl">${esc(a.role)}</p><div class="chp">${a.location?`<span>${esc(a.location)}</span>`:""}<span>applied ${esc(nice(a.applied))}</span>${a.contact?`<span>${esc(a.contact)}</span>`:""}</div><div class="bigstamp">${esc(SL[a.status]||a.status)}</div></div>
@@ -557,15 +707,16 @@ ${rightNow(a)}${journey(a)}
 <div class="tlh"><h3>the story so far</h3><span>${ev.filter(e=>!e.next).length} moments</span></div>
 <ol class="tl">${evh}</ol>
 <div class="sq">${a.summary?`<details open><summary>the job in 10 seconds</summary><p>${esc(a.summary)}</p>${pts}</details>`:""}${a.jd?`<details><summary>full JD you saved</summary><pre>${esc(a.jd)}</pre></details>`:""}${a.notes?`<details><summary>your notes</summary><pre>${esc(a.notes)}</pre></details>`:""}</div>
-<div class="sact"><div class="sbtns2">${ST.map(([k,l])=>`<button data-sst="${k}" style="--c:var(--${k})" aria-pressed="${a.status===k}">${l}</button>`).join("")}</div><button class="btn y" data-sedit>edit receipt</button>${a.url?`<a class="btn pl" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">job post ↗</a>`:""}</div>`;
+<div class="sact"><div class="sbtns2">${ST.map(([k,l])=>`<button data-sst="${k}" style="--c:var(--${k})" aria-pressed="${a.status===k}">${l}</button>`).join("")}</div>${active(a)?`<button class="btn w" data-sdraft>✍️ write to them</button>`:""}<button class="btn y" data-sedit>edit receipt</button>${a.url?`<a class="btn pl" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">job post ↗</a>`:""}</div>`;
 }
 let storyId=null;
-function openStory(id){const a=items.find(x=>x.id===id);if(!a)return;storyId=id;storyRender(a);$("storyOv").classList.add("open");$("storyOv").scrollTop=0}
+function openStory(id){const a=items.find(x=>x.id===id);if(!a)return;storyId=id;storyRender(a);if(unseen(a).length){markSeen(a);setTimeout(render,400)}$("storyOv").classList.add("open");$("storyOv").scrollTop=0}
 $("story").addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;
   const a=items.find(x=>x.id===storyId);
   if(b.hasAttribute("data-sclose"))closeOv("storyOv");
   else if(b.hasAttribute("data-sedit")&&a){closeOv("storyOv");openForm(a)}
+  else if(b.hasAttribute("data-sdraft")&&a){closeOv("storyOv");openDraft(a)}
   else if(b.dataset.sst&&a){await setStatus(a,b.dataset.sst);const n=items.find(x=>x.id===storyId);if(n)storyRender(n)}
 });
 
@@ -592,7 +743,7 @@ $("form").addEventListener("submit",async e=>{
   a.updated=Date.now();delete a.sample;
   if(editing){
     const ev=[...(editing.events||[])],add=(type,title,text)=>ev.push({id:type[0]+uid(),t:Date.now(),type,title,text,src:"you"});
-    if(prev!==a.status)add("status","you moved it to "+SL[a.status]);
+    if(prev!==a.status){add("status","you moved it to "+SL[a.status]);ev[ev.length-1].kind=a.status}if(a.follow!==editing.follow)a.followAuto=false;
     if(a.notes&&a.notes!==(editing.notes||""))add("note","you added notes",a.notes);
     if(editing.wrote&&a.wrote&&a.wrote!==editing.wrote)add("wrote","you edited what you wrote",a.wrote);
     if(!editing.jd&&a.jd)add("jd","you saved the JD");
@@ -671,19 +822,22 @@ $("callClose").onclick=()=>closeOv("callOv");
 $("addBtn").onclick=()=>openForm();$("callBtn").onclick=openCall;
 $("q").addEventListener("input",render);
 document.addEventListener("click",async e=>{
+  const o=e.target.closest(".tk .l");if(o&&!e.target.closest("a")){openStory(o.dataset.open);return}
   const t=e.target.closest("button");if(!t)return;
   if(t.dataset.f){filter=t.dataset.f;animateGrid=true;render()}
   else if(t.classList.contains("rc"))openStory(t.dataset.id);
   else if(t.dataset.act==="add")openForm();
   else if(t.dataset.act==="demo")demo();
-  else if(t.dataset.snooze){const a=items.find(x=>x.id===t.dataset.snooze);if(a)await persist({...a,follow:addDays(today(),3)});toast("snoozed for 3 days")}
-  else if(t.dataset.done){const a=items.find(x=>x.id===t.dataset.done);if(a)await persist({...a,follow:addDays(today(),7)});toast("nice. next nudge in a week")}
+  else if(t.dataset.draft){const a=items.find(x=>x.id===t.dataset.draft);if(a)openDraft(a)}
+  else if(t.dataset.open)openStory(t.dataset.open)
+  else if(t.dataset.snooze){const a=items.find(x=>x.id===t.dataset.snooze);if(a)await persist({...a,follow:addDays(today(),3),followAuto:false});toast("snoozed for 3 days")}
+  else if(t.dataset.done){const a=items.find(x=>x.id===t.dataset.done);if(a)await persist({...a,follow:addDays(today(),7),followAuto:false,events:[...(a.events||[]),{id:"f"+uid(),t:Date.now(),type:"wrote",title:"you followed up",src:"you"}]});toast("nice. next nudge in a week")}
 });
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){closeOv("formOv");closeOv("callOv");closeOv("storyOv")}
+  if(e.key==="Escape"){closeOv("formOv");closeOv("callOv");closeOv("storyOv");closeOv("draftOv")}
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCall()}
 });
-["formOv","callOv","storyOv"].forEach(id=>$(id).addEventListener("mousedown",e=>{if(e.target.id===id)closeOv(id)}));
+["formOv","callOv","storyOv","draftOv"].forEach(id=>$(id).addEventListener("mousedown",e=>{if(e.target.id===id)closeOv(id)}));
 $("copyBk").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(items,null,1));toast("backup copied")}catch{toast("couldn't copy")}};
 
 let tt;function toast(m,undo){$("tMsg").textContent=m;$("tUndo").style.display=undo?"":"none";const el=$("toast");el.style.display="none";void el.offsetWidth;el.style.display="flex";clearTimeout(tt);tt=setTimeout(()=>el.style.display="none",4000)}
@@ -703,31 +857,39 @@ async function demo(){
 let gConn=false,gBusy=false,gBad=false;const GK="rc.gsync";
 const lastSync=()=>+(localStorage.getItem(GK)||0);
 function gLabel(){
-  const b=$("gBtn");if(!b)return;
+  const b=$("gBtn"),lv=$("live");
+  if(lv){lv.hidden=!gConn;lv.classList.toggle("busy",gBusy);lv.classList.toggle("bad",gBad)}
   if(gBusy)return;
+  const m=Math.round((Date.now()-lastSync())/60000),when=!lastSync()?"never":m<1?"just now":m<60?m+"m ago":Math.round(m/60)+"h ago";
+  if($("liveT"))$("liveT").textContent=gBad?"gmail needs reconnect":"gmail live · "+when;
+  if(!b)return;
   if(!gConn||gBad){b.textContent=gBad?"reconnect Gmail":"connect Gmail";return}
-  const m=Math.round((Date.now()-lastSync())/60000);
-  b.textContent="Gmail synced "+(!lastSync()?"never":m<1?"just now":m<60?m+"m ago":Math.round(m/60)+"h ago")+" · sync now";
+  b.textContent="Gmail synced "+when+" · sync now";
 }
 async function gmailSync(full,quiet){
-  if(gBusy)return;gBusy=true;const b=$("gBtn");let tok=null,scanned=0,added=0,merged=0,pages=0;const max=full?10:1;
+  if(gBusy)return;gBusy=true;gLabel();const b=$("gBtn");let scanned=0,added=0,merged=0,fresh=[];
+  const say=t=>{if(b)b.textContent=t;if($("liveT"))$("liveT").textContent=t};
   try{
-    do{
-      if(b)b.textContent="syncing Gmail… "+scanned+" emails read";
-      const r=await fetch("/api/gmail/sync",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({pageToken:tok})});
-      const d=await r.json().catch(()=>({}));
-      if(!r.ok){
-        if(d.error==="reconnect"){gBad=true;if(!quiet)toast("Gmail access expired (Google test mode lasts 7 days). tap reconnect")}
-        else if(!quiet)toast("Gmail sync hit a snag. it'll retry on its own");
-        gBusy=false;gLabel();return;
-      }
-      scanned+=d.scanned;added+=d.added;merged+=d.merged||0;tok=d.nextPageToken;pages++;
-    }while(tok&&pages<max);
+    for(const box of ["in","sent"]){
+      let tok=null,pages=0;const max=full?(box==="in"?10:4):3;
+      do{
+        say("reading "+(box==="in"?"inbox":"sent mail")+"… "+scanned);
+        const r=await fetch("/api/gmail/sync",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({box,pageToken:tok})});
+        const d=await r.json().catch(()=>({}));
+        if(!r.ok){
+          if(d.error==="reconnect"){gBad=true;if(!quiet)toast("Gmail access expired (Google test mode lasts 7 days). tap reconnect")}
+          else if(!quiet)toast("Gmail sync hit a snag. it'll retry on its own");
+          throw "stop";
+        }
+        scanned+=d.scanned;added+=d.added;merged+=d.merged||0;fresh.push(...(d.fresh||[]));tok=d.nextPageToken;pages++;
+        if(d.allSeen&&!full)break;
+      }while(tok&&pages<max);
+    }
     gBad=false;try{localStorage.setItem(GK,String(Date.now()))}catch{}
-    if(added||merged){const rr=await fetch("/api/receipts");if(rr.ok){items=(await rr.json()).items;render()}}
-    if(!quiet||added||merged)toast(added||merged?"Gmail: "+added+" new, "+merged+" updated from "+scanned+" emails":"Gmail: nothing new");
-    if(tok&&full)toast("synced the latest "+scanned+" emails. it keeps going on its own");
-  }catch{if(!quiet)toast("sync failed, will retry")}
+  }catch(e){}
+  const rr=await fetch("/api/receipts").catch(()=>null);if(rr&&rr.ok){items=(await rr.json()).items;seedSeen();render()}
+  if(fresh.length){printFresh(fresh);notify(fresh)}
+  if(!quiet||added||merged){if(scanned||!quiet)toast(added||merged?"✉ "+added+" new, "+merged+" updated from "+scanned+" emails":"all synced. nothing new")}
   gBusy=false;gLabel();
 }
 /* boot */
@@ -747,9 +909,12 @@ items=loadLocal();setWhere();render();
       const extra=local.filter(l=>!have.has(l.id));
       if(extra.length){server=await srv(extra)}
       try{localStorage.removeItem(LK)}catch{}
-      mode="server";items=server;animateGrid=true;setWhere();render();
-      gConn=!!m.gmail;
+      mode="server";items=server;animateGrid=true;loadSeen();seedSeen();setWhere();render();
+      gConn=!!m.gmail;loadSeen();
       box.innerHTML='·<span>'+esc(m.user.email)+'</span> <button id="signOut">sign out</button>·<button id="gBtn"></button>'+(gConn?'<button id="gOff">disconnect</button>':'');
+      if(gConn&&"Notification" in window&&Notification.permission==="default")box.innerHTML+='<button id="nOn">🔔 alerts</button>';
+      if($("nOn"))$("nOn").onclick=async()=>{const r=await Notification.requestPermission();$("nOn").remove();toast(r==="granted"?"alerts on. you'll get pinged on new replies":"alerts stay off")};
+      $("live").onclick=()=>{if(gBad)location.href="/api/gmail/connect";else gmailSync(false,false)};
       gLabel();
       $("gBtn").onclick=()=>{if(!gConn||gBad)location.href="/api/gmail/connect";else gmailSync(true,false)};
       if($("gOff"))$("gOff").onclick=async()=>{await fetch("/api/gmail/disconnect",{method:"POST"});try{localStorage.removeItem(GK)}catch{}toast("Gmail disconnected");setTimeout(()=>location.reload(),900)};
@@ -760,7 +925,8 @@ items=loadLocal();setWhere();render();
         if(gp==="connected"){toast("Gmail connected. pulling your applications…");gmailSync(true,false)}
         else if(!lastSync())gmailSync(true,true);
         else if(Date.now()-lastSync()>6e5)gmailSync(false,true);
-        setInterval(()=>{if(!document.hidden&&gConn&&!gBad&&!gBusy&&Date.now()-lastSync()>6e5)gmailSync(false,true);else gLabel()},60000);
+        setInterval(()=>{if(gConn&&!gBad&&!gBusy&&Date.now()-lastSync()>(document.hidden?15e5:6e5))gmailSync(false,true);else gLabel()},60000);
+        document.addEventListener("visibilitychange",()=>{if(!document.hidden&&gConn&&!gBad&&!gBusy&&Date.now()-lastSync()>3e5)gmailSync(false,true)});
       }
       $("signOut").onclick=async()=>{await fetch("/api/auth/logout",{method:"POST"});try{localStorage.removeItem(LK)}catch{}location.reload()};
     }catch{}

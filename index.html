@@ -952,6 +952,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 </div>
 
 <div class="ov" id="tourOv" role="dialog" aria-modal="true" aria-label="Quick tour"><div class="tour"><div class="tslot"></div><div class="tpap" id="tPap"></div><div class="tnav"><button id="tBack" type="button">back</button><div class="tdots" id="tDots"></div><button class="btn y" id="tNext" type="button">next</button></div><button class="tskip" id="tSkip" type="button">skip the tour</button></div></div>
+<div class="ov" id="gwOv" role="dialog" aria-modal="true" aria-labelledby="gwT"><div class="sheet" style="max-width:460px"><h2 id="gwT">gmail sync is invite-only (for now)</h2><p class="sub">Google is still reviewing receipts., so only people on the tester list can connect Gmail. if you're not on it, Google shows an "access blocked" page. nothing breaks, it just won't connect.</p><p class="sub">want in? email <b>devanshkills@gmail.com</b> from your Gmail and you'll get added. until then, the capture button does the same job.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn y" id="gwGo" type="button">I'm on the list, connect</button><button class="btn pl" id="gwCap" type="button">use capture instead</button></div></div></div>
 <div class="ov" id="formOv" role="dialog" aria-modal="true" aria-labelledby="fTitle">
   <form class="sheet" id="form">
     <h2 id="fTitle">print a new receipt</h2>
@@ -1504,7 +1505,7 @@ document.addEventListener("click",async e=>{
   else if(t.dataset.done){const a=items.find(x=>x.id===t.dataset.done);if(a)await persist({...a,follow:addDays(today(),7),followAuto:false,events:[...(a.events||[]),{id:"f"+uid(),t:Date.now(),type:"wrote",title:"you followed up",src:"you"}]});toast("nice. next nudge in a week")}
 });
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){closeOv("tourOv");closeOv("formOv");closeOv("callOv");closeOv("storyOv");closeOv("draftOv");closeOv("youOv");closeOv("recapOv");closeOv("hrOv");closeOv("fitOv");closeChat();$("resPop").hidden=true}
+  if(e.key==="Escape"){closeOv("tourOv");closeOv("gwOv");closeOv("formOv");closeOv("callOv");closeOv("storyOv");closeOv("draftOv");closeOv("youOv");closeOv("recapOv");closeOv("hrOv");closeOv("fitOv");closeChat();$("resPop").hidden=true}
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="j"){e.preventDefault();openChat()}
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCall()}
 });
@@ -1980,6 +1981,8 @@ function goalRender(){
 }
 $("goalPill").onclick=()=>{const o=[1,2,3,5,8,10],g=+localStorage.getItem("rc.goal")||3;localStorage.setItem("rc.goal",o[(o.indexOf(g)+1)%o.length]);goalRender();toast("daily goal: "+localStorage.getItem("rc.goal")+" a day")};
 let meKnown=false,authOK=false;
+function gmailGo(){$("gwOv").classList.add("open")}
+$("gwGo").onclick=()=>{location.href="/api/gmail/connect"};$("gwCap").onclick=()=>{closeOv("gwOv");openYou("capture")};
 function onbRender(){
   const band=$("onbBand");
   if(!meKnown||!authOK||localStorage.getItem("rc.onbX")){band.hidden=true;return}
@@ -1990,7 +1993,7 @@ function onbRender(){
    ["🧲","get the capture button","one tap logs a job from LinkedIn, Internshala or any site. works on phone too.","1 min",!!localStorage.getItem("rc.capSeen"),()=>openYou("capture")],
    ["📄","add your resume","ana checks how well it fits each job and tells you what to change.","30 sec",resumes.length>0,()=>openYou("resumes")],
    ["🔔","turn on alerts","get a ping for test deadlines, interviews and new replies.","5 sec",nOK,()=>openYou("alerts")]];
-  const B=[["📬","connect Gmail (beta)",gConn,()=>{if(!needSignin())location.href="/api/gmail/connect"}],["🫶","add a hype friend",!!(bd&&bd.enabled),()=>openYou("friends")]];
+  const B=[["📬","connect Gmail (beta)",gConn,()=>{if(!needSignin())gmailGo()}],["🫶","add a hype friend",!!(bd&&bd.enabled),()=>openYou("friends")]];
   const done=S.filter(x=>x[4]).length,ni=S.findIndex(x=>!x[4]);
   const prev=+localStorage.getItem("rc.onbN");
   if(signedIn){if(done>prev&&localStorage.getItem("rc.onbN")!==null&&ni>-1)toast("✓ step done. next up: "+S[ni][1]);try{localStorage.setItem("rc.onbN",done)}catch{}}
@@ -2061,7 +2064,7 @@ items=loadLocal();setWhere();render();
       if($("nOn"))$("nOn").onclick=()=>openYou("alerts");
       $("live").onclick=()=>{if(gBad)location.href="/api/gmail/connect";else gmailSync(false,false)};
       gLabel();
-      $("gBtn").onclick=()=>{if(!gConn||gBad)location.href="/api/gmail/connect";else gmailSync(true,false)};
+      $("gBtn").onclick=()=>{if(gBad)location.href="/api/gmail/connect";else if(!gConn)gmailGo();else gmailSync(true,false)};
       if($("gOff"))$("gOff").onclick=async()=>{await fetch("/api/gmail/disconnect",{method:"POST"});try{localStorage.removeItem(GK)}catch{}toast("Gmail disconnected");setTimeout(()=>location.reload(),900)};
       const qp=new URLSearchParams(location.search),op=qp.get("open");if(op){history.replaceState(null,"","/");setTimeout(()=>openStory(op),500)}
       if(qp.get("you")||qp.get("recap")){const y=qp.get("you");history.replaceState(null,"","/");setTimeout(()=>{if(qp.get("recap"))openRecap();else openYou(y)},600)}
@@ -2069,7 +2072,7 @@ items=loadLocal();setWhere();render();
       if(qp.get("share")){const su=qp.get("url")||((qp.get("text")||"").match(URLR)||[""])[0];history.replaceState(null,"","/");if(su)setTimeout(()=>capLink(su+" "+(qp.get("title")||"")),700)}
       const gp=new URLSearchParams(location.search).get("gmail");
       if(gp)history.replaceState(null,"","/");
-      if(gp==="failed")toast("couldn't connect Gmail. tap connect to try again");
+      if(gp==="failed")toast("Gmail didn't connect. it's invite-only for now, so use the capture button meanwhile");
       if(gConn){
         if(gp==="connected"){toast("Gmail connected. pulling your applications…");gmailSync(true,false)}
         else if(!lastSync())gmailSync(true,true);

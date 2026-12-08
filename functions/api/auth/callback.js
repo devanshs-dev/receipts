@@ -6,6 +6,7 @@ export async function onRequestGet({ request, env }) {
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
   const saved = cookies(request).rc_state;
+  if (url.searchParams.get("error")) return new Response(null, { status: 302, headers: { location: (state || "").startsWith("g-") ? "/?gmail=failed" : "/" } });
   if (!code || !state || !saved || state !== saved) return new Response("login failed (bad state)", { status: 400 });
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.DB) return new Response("login isn't set up yet", { status: 503 });
 

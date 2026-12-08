@@ -8,7 +8,7 @@ const Q_SENT = 'in:sent newer_than:365d {internship intern "job opening" "open r
 const PAGE = 15;
 const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36); };
 const addr = v => { const m = String(v || "").match(/<([^>]+)>/); return (m ? m[1] : String(v || "")).trim().toLowerCase(); };
-const noreply = e => !e || /no-?reply|donotreply|notification|mailer|alerts?@|jobs-noreply|support@|hello@internshala|@internshala\.com|@linkedin\.com|@naukri\.com|@indeed\.com/.test(e);
+const noreply = e => !e || /no-?reply|donotreply|notification|mailer|alerts?@|jobs-noreply|support@|hello@internshala|internshala\.com|linkedin\.com|naukri\.com|indeed\.com|unstop\.com|wellfound\.com|instahyre\.com|greenhouse\.io|lever\.co|workday|ashbyhq/.test(e);
 const httpsOnly = u => (typeof u === "string" && /^https:\/\/[^\s"<>]+$/.test(u) ? u.slice(0, 400) : "");
 
 async function accessToken(env, refresh) {

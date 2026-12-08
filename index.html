@@ -859,14 +859,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .dr em{font-style:normal;font-weight:800;background:var(--offer);color:#fff;padding:2px 12px;border-radius:99px;display:inline-block;animation:send 5s infinite}
 @keyframes send{0%,60%{opacity:.3;transform:none}66%{transform:scale(1.15)}72%,100%{opacity:1;transform:none}}
 .br{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;margin:7px 0}
-.br i{display:block;height:20px;width:var(--w);background:var(--c);border:2px solid var(--k);transform-origin:left;animation:grow 4.4s var(--d) infinite both;position:relative}
+.br i{display:block;height:20px;width:var(--w);background:var(--c);border:2px solid var(--k);transform-origin:left;animation:tgrow 4.4s var(--d) infinite both;position:relative}
 .br i::after{content:attr(data-r);position:absolute;left:calc(100% + 6px);top:0;font-style:normal;white-space:nowrap;font-weight:800}
-@keyframes grow{0%{transform:scaleX(0)}30%,94%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+@keyframes tgrow{0%{transform:scaleX(0)}30%,94%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
 .d5 .hint{font:600 19px Caveat,cursive;color:var(--interview);margin:6px 0 0;transform:rotate(-2deg)}
 .ck{display:flex;gap:10px;align-items:center;padding:4px 0}
 .ck i{width:20px;height:20px;border:2px solid var(--k);background:#fff;display:grid;place-items:center;flex:none;font-style:normal}
-.ck i::after{content:"✓";color:var(--offer);font-weight:900;animation:pop 6s calc(var(--i)*.55s) infinite both}
-@keyframes pop{0%{transform:scale(0)}8%,90%{transform:scale(1)}100%{transform:scale(0)}}
+.ck i::after{content:"✓";color:var(--offer);font-weight:900;animation:tpop 6s calc(var(--i)*.55s) infinite both}
+@keyframes tpop{0%{transform:scale(0)}8%,90%{transform:scale(1)}100%{transform:scale(0)}}
 @media (prefers-reduced-motion:reduce){.tdemo *,.tdemo *::after,.tpap.print{animation:none!important;opacity:1!important}.dr p{width:32ch}}
 </style>
 </head>

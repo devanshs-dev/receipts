@@ -340,6 +340,95 @@ textarea{min-height:90px;resize:vertical}
 .sact .btn{min-height:42px}
 @media (max-width:640px){.tk{flex-basis:84vw}.brand{gap:8px}}
 @media (prefers-reduced-motion:reduce){.tk,.fr,.bell,.newtag,.tk.hot .r b,.lv{animation:none!important}}
+
+/* quick box */
+.qbox{margin-top:22px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 6px 6px 18px;max-width:560px;box-shadow:0 6px 0 #0d1aa8,0 20px 40px -18px rgba(0,0,40,.8);transition:transform .2s}
+.qbox:focus-within{transform:translateY(-2px) rotate(-.4deg)}
+.qi{color:#a62bff;font-size:20px;animation:twinkle 2.4s infinite}
+@keyframes twinkle{50%{transform:rotate(90deg) scale(1.2);color:var(--pink)}}
+.qbox input{flex:1;border:0;background:transparent;min-height:44px;padding:0;font-size:16px;color:var(--ink)}
+.qbox input:focus{outline:0;border:0}
+.qgo{flex:0 0 46px;height:46px;border-radius:50%;border:0;background:var(--y);color:var(--yink);font:900 20px Unbounded;box-shadow:0 3px 0 #a88f00}
+.qgo:active{transform:translateY(3px);box-shadow:none}
+.qbox.busy .qgo{animation:sp .8s linear infinite;background:var(--pink)}
+.qhint{margin:10px 0 0 18px;font:700 19px Caveat,cursive;color:#dfe3ff}
+.hb{border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:4px 12px;font:700 13px "DM Sans"}
+.hb:hover{background:#fff;color:var(--ink)}
+.sp2{flex:1}
+/* resume popover */
+.pop{position:absolute;z-index:30;width:min(380px,94vw);background:#fff;color:var(--ink);border-radius:18px;padding:12px;box-shadow:0 26px 50px -20px rgba(0,0,40,.9);animation:up .3s cubic-bezier(.2,1.3,.4,1)}
+.pop h4{margin:4px 6px 8px;font:800 14px Unbounded}
+.pr2{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px}
+.pr2:hover{background:#f4f5ff}
+.pr2 .rk{flex:0 0 38px;height:46px;border-radius:6px;background:linear-gradient(#fff,#eef0ff);border:2px solid var(--line);display:grid;place-items:center;font:800 10px "JetBrains Mono";color:var(--applied)}
+.pr2 b{display:block;font-size:15px}.pr2 small{color:var(--soft)}
+.pr2 .ra{margin-left:auto;display:flex;gap:6px}
+.pr2 .ra button,.pr2 .ra a{white-space:nowrap;border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-weight:700;font-size:12px;color:var(--ink);text-decoration:none}
+.pop .empty2{padding:10px;color:var(--soft);font-size:14px}
+/* fab + chat */
+.fab{position:fixed;right:20px;bottom:20px;z-index:25;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:0 20px 0 16px;height:58px;background:#121433;color:#fff;font:800 15px Unbounded;box-shadow:0 6px 0 #000,0 20px 40px -10px rgba(0,0,0,.7);animation:fabIn .8s 1s cubic-bezier(.2,1.6,.4,1) both}
+.fab span{font-size:22px;color:var(--y);animation:twinkle 2.4s infinite}
+.fab em{font-style:normal}
+.fab:hover{transform:translateY(-2px)}
+@keyframes fabIn{from{transform:translateY(120px) rotate(-20deg)}}
+.chat{position:fixed;right:16px;bottom:16px;top:16px;width:min(420px,calc(100vw - 32px));z-index:35;background:#fffdf4;color:var(--ink);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,30,.9);transform:translateX(calc(100% + 40px)) rotate(4deg);transition:transform .45s cubic-bezier(.2,1.1,.3,1);visibility:hidden}
+.chat.open{transform:none;visibility:visible}
+.chat header{display:flex;align-items:center;gap:10px;padding:16px 16px 14px;background:#121433;color:#fff}
+.chat header b{font:800 16px Unbounded}.chat header small{opacity:.6;font-size:12px}
+.chat header button{margin-left:auto;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:transparent;color:#fff}
+.cdot{width:10px;height:10px;border-radius:50%;background:#24e07a;animation:lvp 2s infinite}
+.cmsgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background-image:radial-gradient(#e6e8f6 1px,transparent 1.3px);background-size:18px 18px}
+.bub{max-width:88%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.45;animation:bubIn .35s cubic-bezier(.2,1.3,.4,1);overflow-wrap:anywhere}
+@keyframes bubIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.bub.u{align-self:flex-end;background:var(--y);color:var(--yink);border-bottom-right-radius:4px;font-weight:600}
+.bub.a{align-self:flex-start;background:#fff;border:2px solid var(--line);border-bottom-left-radius:4px}
+.bub.a p{margin:0 0 8px}.bub.a p:last-child{margin:0}.bub.a ul,.bub.a ol{margin:4px 0 8px;padding-left:20px}
+.bub .cpy{display:block;margin-top:8px;border:0;background:#eef0ff;color:var(--applied);border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px}
+.acts2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.acts2 span{background:#e7fbef;color:#076b41;border-radius:999px;padding:3px 10px;font:700 12px "JetBrains Mono";animation:pop .4s cubic-bezier(.2,1.8,.4,1) both}
+.acts2 span.no{background:#ffe9ee;color:#b0002a}
+.typing{align-self:flex-start;display:flex;gap:5px;padding:14px 16px;background:#fff;border:2px solid var(--line);border-radius:18px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--soft);animation:bob .9s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.csug{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+.csug button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-weight:700;font-size:13px;color:var(--ink)}
+.csug button:hover{border-color:var(--applied);color:var(--applied)}
+.cin2{display:flex;gap:8px;padding:12px;border-top:2px dashed var(--line);background:#fff}
+.cin2 textarea{min-height:46px;max-height:140px;border-radius:16px;resize:none;font-size:15px}
+.cin2 button{flex:0 0 46px;height:46px;border-radius:50%;border:0;background:var(--applied);color:#fff;font:900 20px Unbounded;align-self:flex-end}
+/* you sheet */
+.you{max-width:760px}
+.ytabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.ytabs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:700}
+.ytabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ypane h3{font:800 16px Unbounded;margin:20px 0 10px}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.rcard{position:relative;background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 14px 12px;animation:cardIn .45s calc(var(--i)*60ms) cubic-bezier(.2,1.2,.4,1) both}
+.rcard .pg{height:84px;border-radius:6px;margin-bottom:12px;background:repeating-linear-gradient(#fff 0 9px,#eef0fb 9px 11px);border:2px solid var(--line);position:relative;overflow:hidden}
+.rcard .pg::before{content:"";position:absolute;left:10px;top:10px;width:40%;height:10px;border-radius:3px;background:var(--c)}
+.rcard .pg::after{content:attr(data-t);position:absolute;right:8px;bottom:6px;font:800 11px "JetBrains Mono";color:var(--c);text-transform:uppercase}
+.rcard b{display:block;font-size:15px}.rcard small{color:var(--soft);font-size:12.5px}
+.rcard .star{position:absolute;z-index:2;top:20px;right:20px;font-size:18px;filter:grayscale(1);opacity:.35;border:0;background:none}
+.rcard .star.on{filter:none;opacity:1;animation:pop .4s}
+.rcard .rb{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rcard .rb button,.rcard .rb a{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-weight:700;font-size:12px;color:var(--ink);text-decoration:none}
+.rcard .rb .del{color:var(--rejected);border-color:#ffd0da}
+.radd{margin-top:8px;border-top:2px dashed var(--line);padding-top:4px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px;border:2.5px dashed #c8ccec;border-radius:16px;background:#f7f8ff;cursor:pointer;transition:.2s;font-weight:400}
+.drop b{font:800 15px Unbounded}.drop span{color:var(--soft);font-size:13px}
+.drop.over,.drop:hover{border-color:var(--applied);background:#eef0ff;transform:scale(1.01)}
+.drop.has{border-style:solid;border-color:var(--offer);background:#e7fbef}
+.aiexp{background:#f0f2ff;border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:15px}
+.newlink{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;animation:up .4s}
+.newlink code{flex:1 1 280px;background:#121433;color:#7dffb1;padding:12px 14px;border-radius:12px;font:600 12.5px "JetBrains Mono";overflow-wrap:anywhere}
+.warn{flex-basis:100%;margin:0;color:#b0002a;font-size:13px;font-weight:600}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.steps>div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.steps h4{margin:0 0 6px;font:800 15px Unbounded}.steps ol{margin:0;padding-left:18px;font-size:14px;color:#33375f}
+.links{display:grid;gap:8px}.links div{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}
+.links small{color:var(--soft)}.links button{margin-left:auto;border:2px solid #ffd0da;color:var(--rejected);background:#fff;border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px}
+.rchip{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:3px 12px;font-weight:600;font-size:13px}
+@media (max-width:640px){.steps{grid-template-columns:1fr}.fab em{display:none}.fab{padding:0 18px}.chat{top:auto;height:86vh;right:8px;left:8px;width:auto;bottom:8px}}
+@media (prefers-reduced-motion:reduce){.fab,.qi,.fab span,.bub,.rcard{animation:none!important}.chat{transition:none}}
 </style>
 </head>
 <body>
@@ -347,13 +436,15 @@ textarea{min-height:90px;resize:vertical}
 <div class="wrap">
   <section class="hero">
     <div>
-      <div class="brand"><i>r</i>receipts.<button class="live" id="live" hidden><span class="lv"></span><em id="liveT">gmail live</em></button><button class="bell" id="bell" hidden><b id="bellN">0</b> new</button></div>
+      <div class="brand"><i>r</i>receipts.<button class="live" id="live" hidden><span class="lv"></span><em id="liveT">gmail live</em></button><button class="bell" id="bell" hidden><b id="bellN">0</b> new</button><span class="sp2"></span><button class="hb" id="resBtn">📄 resumes</button><button class="hb" id="youBtn">👤 you</button></div>
       <h1>keep the <span class="hl">receipts.</span></h1>
       <p class="lead">every job you apply to, printed and saved: the JD, what you wrote, and where it's at. when a recruiter calls, type their name and you're instantly in the loop. no more "uhh which role was this?"</p>
       <div class="cta">
         <button class="btn y big" id="addBtn">+ print a new receipt</button>
         <button class="btn w big" id="callBtn"><span class="dot"></span> I'm on a call <span class="kbd">⌘K</span></button>
       </div>
+      <form class="qbox" id="qbox" autocomplete="off"><span class="qi">✦</span><input id="qIn" aria-label="Tell receipts what happened" placeholder=""><button class="qgo" aria-label="Log it">→</button></form>
+      <div class="qhint" id="qHint">just type what happened. AI files it for you.</div>
     </div>
     <div class="pr" aria-hidden="true">
       <span class="sticker s1">no more blanking</span>
@@ -423,12 +514,49 @@ textarea{min-height:90px;resize:vertical}
     </div>
     <div class="step"><i>3</i> your side</div>
     <div class="f">
+      <div class="full"><label for="resumeSel">resume I sent</label><select id="resumeSel"></select></div>
       <div class="full"><label for="wrote">what I wrote when applying</label><textarea id="wrote" rows="4" placeholder="cover note, answers to their questions, which resume version…"></textarea></div>
       <div class="full"><label for="notes2">notes</label><textarea id="notes2" rows="2" placeholder="call notes, salary talk, vibes…"></textarea></div>
     </div>
     <div class="row"><button type="button" class="btn red" id="delBtn">delete</button><span class="sp"></span><button type="button" class="btn pl" id="cancelBtn">cancel</button><button class="btn y" type="submit">save + print</button></div>
   </form>
 </div>
+
+<div class="pop" id="resPop" hidden></div>
+
+<button class="fab" id="fab" aria-label="Open AI chat"><span>✦</span><em>ask AI</em></button>
+<aside class="chat" id="chat" aria-label="AI chat" aria-hidden="true">
+  <header><span class="cdot"></span><b>receipts AI</b><small>knows all your applications</small><button id="chatX" aria-label="Close chat">✕</button></header>
+  <div class="cmsgs" id="cmsgs"></div>
+  <div class="csug" id="csug"></div>
+  <form class="cin2" id="cform" autocomplete="off"><textarea id="cIn" rows="1" placeholder="ask anything or tell me what happened…"></textarea><button aria-label="Send">↑</button></form>
+</aside>
+
+<div class="ov" id="youOv" role="dialog" aria-modal="true" aria-labelledby="yTitle"><div class="sheet you">
+  <button class="x2" id="youX" aria-label="Close">✕</button>
+  <h2 id="yTitle">your corner</h2><p class="sub">set this up once. the AI uses it to write like you.</p>
+  <div class="ytabs" id="ytabs"><button data-yt="resumes" aria-pressed="true">📄 resumes</button><button data-yt="profile">👤 profile</button><button data-yt="ai">🔌 connect AI</button><button data-yt="data">💾 data</button></div>
+  <div class="ypane" data-yp="resumes"><div id="rList" class="rlist"></div>
+    <form class="radd" id="rAdd"><h3>add a resume</h3><div class="f"><div><label for="rName">name</label><input id="rName" placeholder="Design resume" required></div><div><label for="rTag">for</label><input id="rTag" placeholder="design, marketing, dev…" list="rTags"><datalist id="rTags"><option>design</option><option>marketing</option><option>content</option><option>dev</option><option>general</option></datalist></div>
+    <div class="full"><label class="drop" id="rDrop"><input type="file" id="rFile" accept=".pdf,.doc,.docx,image/png,image/jpeg" hidden><b>drop your PDF here</b><span id="rFileN">or tap to pick · max 1.2 MB</span></label></div>
+    <div class="full"><label for="rLink">…or a link (Drive, Canva, Notion)</label><input id="rLink" type="url" placeholder="https://"></div>
+    <div class="full"><label for="rText">resume text for AI (optional, paste it)</label><textarea id="rText" rows="3" placeholder="paste the text of this resume so AI can tailor cold emails"></textarea></div></div>
+    <div class="row"><span class="sp"></span><button class="btn y">save resume</button></div></form></div>
+  <div class="ypane" data-yp="profile" hidden><form id="pForm"><div class="f">
+    <div><label for="pName">name</label><input id="pName"></div><div><label for="pHead">one-liner</label><input id="pHead" placeholder="designer who ships brand + motion"></div>
+    <div class="full"><label for="pTargets">roles you're going for</label><input id="pTargets" placeholder="brand design intern, marketing associate…"></div>
+    <div class="full"><label for="pAbout">about you (2-3 lines)</label><textarea id="pAbout" rows="3"></textarea></div>
+    <div class="full"><label for="pLinks">links (portfolio, LinkedIn, GitHub)</label><textarea id="pLinks" rows="2"></textarea></div>
+    <div><label for="pTone">tone for emails</label><select id="pTone"><option>friendly + confident</option><option>formal</option><option>short + punchy</option><option>warm + humble</option></select></div></div>
+    <div class="row"><span class="sp"></span><button class="btn y">save profile</button></div></form></div>
+  <div class="ypane" data-yp="ai" hidden>
+    <div class="aiexp"><b>use receipts inside your own Claude or ChatGPT.</b> write cold emails there, and it logs every send, reply and follow-up here by itself. it can also read your applications, resumes + profile.</div>
+    <button class="btn y" id="mkLink">🔗 make my connector link</button>
+    <div class="newlink" id="newLink" hidden><code id="linkV"></code><button class="btn pl" id="linkCp">copy</button><p class="warn">this link = access to your tracker. don't share it. you can revoke it any time below.</p></div>
+    <div class="steps"><div><h4>Claude</h4><ol><li>Settings → Connectors</li><li>Add custom connector</li><li>name it <b>receipts</b>, paste the link, add</li><li>in a chat: "log this cold email to receipts"</li></ol></div><div><h4>ChatGPT</h4><ol><li>Settings → Apps &amp; Connectors</li><li>turn on developer mode (Advanced)</li><li>Create → paste the link, no auth</li><li>needs a plan that allows custom connectors</li></ol></div></div>
+    <h3>active links</h3><div id="links" class="links"></div></div>
+  <div class="ypane" data-yp="data" hidden><p class="sub">your data is yours. take it anywhere.</p><div class="row"><button class="btn y" id="csvBtn">⬇ export CSV</button><button class="btn pl" id="jsonBtn">copy JSON backup</button></div></div>
+</div></div>
 
 <div class="ov" id="draftOv" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="sheet draft"><h2 id="dTitle">follow-up</h2><p class="sub" id="dSub"></p>
   <div class="dtabs" id="dTabs"><button data-dk="followup" aria-pressed="true">follow-up</button><button data-dk="thanks">thank-you</button><button data-dk="assessment">assessment note</button></div>
@@ -702,7 +830,7 @@ function storyRender(a){
     return `<li class="ev${e.next?" next":""}" style="--c:${col};--i:${i}"><span class="nd">${KI[e.type==="email"?"email":e.type]||"•"}</span><div class="ec"><div class="et"><b>${esc(e.title)}</b><span class="tm">${esc(when)}</span></div>${e.detail?`<p>${esc(e.detail)}</p>`:""}${txt}${dueh}${meet}<div class="tg"><span>${esc(e.src||"you")}</span>${link}</div></div></li>`;
   }).join("");
   const pts=(a.points||[]).length?`<ul>${a.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:"";
-  $("story").innerHTML=`<div class="sth" style="--c:${c}"><button class="x" data-sclose aria-label="Close">✕</button><small>receipt #${esc(a.id.slice(-5).toUpperCase())} · via ${esc(a.platform||"—")}</small><h2>${esc(a.company)}</h2><p class="rl">${esc(a.role)}</p><div class="chp">${a.location?`<span>${esc(a.location)}</span>`:""}<span>applied ${esc(nice(a.applied))}</span>${a.contact?`<span>${esc(a.contact)}</span>`:""}</div><div class="bigstamp">${esc(SL[a.status]||a.status)}</div></div>
+  $("story").innerHTML=`<div class="sth" style="--c:${c}"><button class="x" data-sclose aria-label="Close">✕</button><small>receipt #${esc(a.id.slice(-5).toUpperCase())} · via ${esc(a.platform||"—")}</small><h2>${esc(a.company)}</h2><p class="rl">${esc(a.role)}</p><div class="chp">${a.location?`<span>${esc(a.location)}</span>`:""}<span>applied ${esc(nice(a.applied))}</span>${a.contact?`<span>${esc(a.contact)}</span>`:""}${a.resumeName?`<span>📄 ${esc(a.resumeName)}</span>`:""}</div><div class="bigstamp">${esc(SL[a.status]||a.status)}</div></div>
 ${rightNow(a)}${journey(a)}
 <div class="tlh"><h3>the story so far</h3><span>${ev.filter(e=>!e.next).length} moments</span></div>
 <ol class="tl">${evh}</ol>
@@ -723,10 +851,11 @@ $("story").addEventListener("click",async e=>{
 /* form */
 $("platform").innerHTML=PF.map(p=>`<option>${p}</option>`).join("");
 $("status").innerHTML=ST.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
-const F={url:"url",jd:"jd",company:"company",role:"role",platform:"platform",location:"location",applied:"applied",status:"status",follow:"follow",contact:"contact",summary:"summary",wrote:"wrote",notes:"notes2"};
+const F={resumeName:"resumeSel",url:"url",jd:"jd",company:"company",role:"role",platform:"platform",location:"location",applied:"applied",status:"status",follow:"follow",contact:"contact",summary:"summary",wrote:"wrote",notes:"notes2"};
 function openForm(a){
+  const rn=(a&&a.resumeName)||"";$("resumeSel").innerHTML=`<option value="">— not set —</option>`+[...new Set([...resumes.map(r=>r.name),rn].filter(Boolean))].map(n=>`<option>${esc(n)}</option>`).join("");
   editing=a||null;$("fTitle").textContent=a?"edit receipt":"print a new receipt";$("delBtn").style.display=a?"":"none";
-  const d=a||{applied:today(),status:"applied",follow:addDays(today(),7),platform:"LinkedIn"};
+  const d=a||{applied:today(),status:"applied",follow:addDays(today(),7),platform:"LinkedIn",resumeName:(resumes.find(r=>r.isDefault)||{}).name||""};
   for(const[k,id]of Object.entries(F))$(id).value=d[k]||"";$("points").value=(d.points||[]).join("\n");
   $("aiMsg").textContent=aiReady()?"pulls the company, role, a 10-sec summary and talking points":"AI auto-fill isn't switched on for this site yet. fill it by hand, still ~30 sec.";
   $("aiBtn").disabled=!aiReady();
@@ -834,10 +963,11 @@ document.addEventListener("click",async e=>{
   else if(t.dataset.done){const a=items.find(x=>x.id===t.dataset.done);if(a)await persist({...a,follow:addDays(today(),7),followAuto:false,events:[...(a.events||[]),{id:"f"+uid(),t:Date.now(),type:"wrote",title:"you followed up",src:"you"}]});toast("nice. next nudge in a week")}
 });
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){closeOv("formOv");closeOv("callOv");closeOv("storyOv");closeOv("draftOv")}
+  if(e.key==="Escape"){closeOv("formOv");closeOv("callOv");closeOv("storyOv");closeOv("draftOv");closeOv("youOv");closeChat();$("resPop").hidden=true}
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="j"){e.preventDefault();openChat()}
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCall()}
 });
-["formOv","callOv","storyOv","draftOv"].forEach(id=>$(id).addEventListener("mousedown",e=>{if(e.target.id===id)closeOv(id)}));
+["formOv","callOv","storyOv","draftOv","youOv"].forEach(id=>$(id).addEventListener("mousedown",e=>{if(e.target.id===id)closeOv(id)}));
 $("copyBk").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(items,null,1));toast("backup copied")}catch{toast("couldn't copy")}};
 
 let tt;function toast(m,undo){$("tMsg").textContent=m;$("tUndo").style.display=undo?"":"none";const el=$("toast");el.style.display="none";void el.offsetWidth;el.style.display="flex";clearTimeout(tt);tt=setTimeout(()=>el.style.display="none",4000)}
@@ -892,6 +1022,113 @@ async function gmailSync(full,quiet){
   if(!quiet||added||merged){if(scanned||!quiet)toast(added||merged?"✉ "+added+" new, "+merged+" updated from "+scanned+" emails":"all synced. nothing new")}
   gBusy=false;gLabel();
 }
+
+/* ===== signed-in extras: resumes, you, chat, quick box ===== */
+let resumes=[],signedIn=false;
+const needSignin=()=>{if(signedIn)return false;toast("sign in with Google first (bottom of the page)");return true};
+async function loadResumes(){try{const r=await fetch("/api/resumes");if(r.ok)resumes=(await r.json()).resumes||[]}catch{}}
+const fmtKB=n=>n?(n>1e6?(n/1e6).toFixed(1)+" MB":Math.round(n/1e3)+" KB"):"link";
+const tagCol=t=>({design:"var(--interview)",marketing:"var(--call)",content:"var(--pink)",dev:"var(--applied)"}[(t||"").toLowerCase()]||"var(--offer)");
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||"copied")}catch{toast("couldn't copy")}}
+/* resume popover */
+function resPop(){
+  if(needSignin())return;const p=$("resPop");if(!p.hidden){p.hidden=true;return}
+  const b=$("resBtn").getBoundingClientRect();p.style.left=Math.max(8,Math.min(b.left+scrollX,innerWidth-350))+"px";p.style.top=(b.bottom+scrollY+8)+"px";
+  p.innerHTML=`<h4>your resumes</h4>`+(resumes.length?resumes.map(r=>`<div class="pr2"><span class="rk" style="color:${tagCol(r.tag)}">${r.hasFile?"PDF":"LINK"}</span><span><b>${esc(r.name)}${r.isDefault?" ★":""}</b><small>${esc(r.tag||"general")} · ${fmtKB(r.size)}</small></span><span class="ra">${r.shareUrl?`<button data-rcopy="${esc(r.shareUrl)}">copy link</button>`:""}${r.hasFile?`<a href="/api/resumes/${esc(r.id)}?dl" download>⬇</a>`:`<a href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">open</a>`}</span></div>`).join(""):`<p class="empty2">no resumes yet. add your design, marketing… versions once, then copy them in one tap.</p>`)+`<div class="pr2"><button class="btn y" style="min-height:40px;width:100%" data-yopen="resumes">+ add / manage resumes</button></div>`;
+  p.hidden=false;
+}
+$("resBtn").onclick=e=>{e.stopPropagation();resPop()};
+document.addEventListener("click",e=>{const p=$("resPop");if(!p.hidden&&!p.contains(e.target)&&e.target!==$("resBtn"))p.hidden=true;
+  const c=e.target.closest("[data-rcopy]");if(c){copyText(c.dataset.rcopy,"resume link copied. paste it anywhere");return}
+  const y=e.target.closest("[data-yopen]");if(y){p.hidden=true;openYou(y.dataset.yopen)}});
+/* you sheet */
+function yTab(t){[...$("ytabs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.yt===t));document.querySelectorAll(".ypane").forEach(x=>x.hidden=x.dataset.yp!==t);if(t==="ai")loadLinks();if(t==="profile")loadProfile();if(t==="resumes")rRender()}
+$("ytabs").onclick=e=>{const b=e.target.closest("button");if(b)yTab(b.dataset.yt)};
+function openYou(t){if(needSignin())return;$("youOv").classList.add("open");yTab(t||"resumes")}
+$("youBtn").onclick=()=>openYou("resumes");$("youX").onclick=()=>closeOv("youOv");
+function rRender(){
+  $("rList").innerHTML=resumes.length?resumes.map((r,i)=>`<div class="rcard" style="--c:${tagCol(r.tag)};--i:${i}"><button class="star${r.isDefault?" on":""}" data-rdef="${esc(r.id)}" title="default for new receipts">★</button><div class="pg" data-t="${esc(r.tag||"general")}"></div><b>${esc(r.name)}</b><small>${r.hasFile?esc(r.filename)+" · "+fmtKB(r.size):"link"}${r.hasText?" · AI-ready":""}</small><div class="rb">${r.shareUrl?`<button data-rcopy="${esc(r.shareUrl)}">copy link</button>`:""}${r.hasFile?`<a href="/api/resumes/${esc(r.id)}" target="_blank">view</a><a href="/api/resumes/${esc(r.id)}?dl" download>⬇</a>`:`<a href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">open</a>`}<button class="del" data-rdel="${esc(r.id)}">delete</button></div></div>`).join(""):`<p class="sub">no resumes yet. add each version once (design, marketing…). then copy a share link or download it in one tap, anywhere on the site.</p>`;
+}
+async function rAct(id,action){const r=await fetch("/api/resumes",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id,action})});if(r.ok){resumes=(await r.json()).resumes;rRender()}}
+$("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rdel]");if(d&&confirmDel(d))rAct(d.dataset.rdel,"delete");const s=e.target.closest("[data-rdef]");if(s){rAct(s.dataset.rdef,"default");toast("default resume set")}});
+function confirmDel(b){if(b.dataset.armed){return true}b.dataset.armed=1;b.textContent="sure? tap again";setTimeout(()=>{delete b.dataset.armed;b.textContent="delete"},2500);return false}
+let rFileData=null;
+const pickFile=f=>{if(!f)return;if(f.size>1.2e6){toast("too big. export a lighter PDF (max 1.2 MB)");return}const rd=new FileReader();rd.onload=()=>{rFileData={data:String(rd.result).split(",")[1],mime:f.type||"application/pdf",filename:f.name};$("rFileN").textContent="✓ "+f.name+" · "+fmtKB(f.size);$("rDrop").classList.add("has");if(!$("rName").value)$("rName").value=f.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ")};rd.readAsDataURL(f)};
+$("rFile").onchange=e=>pickFile(e.target.files[0]);
+["dragover","dragenter"].forEach(ev=>$("rDrop").addEventListener(ev,e=>{e.preventDefault();$("rDrop").classList.add("over")}));
+["dragleave","drop"].forEach(ev=>$("rDrop").addEventListener(ev,e=>{e.preventDefault();$("rDrop").classList.remove("over")}));
+$("rDrop").addEventListener("drop",e=>pickFile(e.dataTransfer.files[0]));
+$("rAdd").onsubmit=async e=>{e.preventDefault();
+  const body={name:$("rName").value.trim(),tag:$("rTag").value.trim(),link:$("rLink").value.trim(),text:$("rText").value.trim(),...(rFileData||{})};
+  if(!rFileData&&!body.link){toast("add a file or a link");return}
+  const btn=e.submitter;btn.disabled=true;btn.textContent="saving…";
+  const r=await fetch("/api/resumes",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));
+  btn.disabled=false;btn.textContent="save resume";
+  if(!r.ok){toast(d.error||"couldn't save");return}
+  resumes=d.resumes;rFileData=null;$("rAdd").reset();$("rDrop").classList.remove("has");$("rFileN").textContent="or tap to pick · max 1.2 MB";rRender();toast("resume saved ✓");
+};
+/* profile */
+const PF2={name:"pName",headline:"pHead",targets:"pTargets",about:"pAbout",links:"pLinks",tone:"pTone"};
+async function loadProfile(){try{const p=await (await fetch("/api/profile")).json();for(const[k,id]of Object.entries(PF2))if(p[k])$(id).value=p[k]}catch{}}
+$("pForm").onsubmit=async e=>{e.preventDefault();const b={};for(const[k,id]of Object.entries(PF2))b[k]=$(id).value.trim();const r=await fetch("/api/profile",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});toast(r.ok?"saved. AI will write like you now":"couldn't save")};
+/* connect AI */
+async function loadLinks(){try{const d=await (await fetch("/api/ai-connect")).json();linksRender(d.links||[])}catch{}}
+function linksRender(L){$("links").innerHTML=L.length?L.map(l=>`<div>🔌 <b>${esc(l.label)}</b><small>made ${esc(nice(new Date(l.created).toLocaleDateString("en-CA")))} · ${l.lastUsed?"used "+esc(ago(new Date(l.lastUsed).toLocaleDateString("en-CA"))):"never used"}</small><button data-revoke="${esc(l.id)}">revoke</button></div>`).join(""):`<p class="sub">no links yet.</p>`}
+$("mkLink").onclick=async()=>{const r=await fetch("/api/ai-connect",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({label:"my AI · "+new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"})})});const d=await r.json();if(!r.ok){toast(d.error||"couldn't make link");return}$("linkV").textContent=d.url;$("newLink").hidden=false;linksRender(d.links);copyText(d.url,"link copied. paste it in Claude / ChatGPT")};
+$("linkCp").onclick=()=>copyText($("linkV").textContent,"copied");
+$("links").onclick=async e=>{const b=e.target.closest("[data-revoke]");if(!b||!confirmDel2(b))return;const r=await fetch("/api/ai-connect",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({revoke:b.dataset.revoke})});if(r.ok){linksRender((await r.json()).links);toast("revoked. that AI can't reach receipts anymore")}};
+function confirmDel2(b){if(b.dataset.armed)return true;b.dataset.armed=1;b.textContent="sure?";setTimeout(()=>{delete b.dataset.armed;b.textContent="revoke"},2500);return false}
+/* data */
+$("csvBtn").onclick=()=>{const cols=["company","role","platform","location","status","applied","follow","contact","resumeName","url","summary","notes"];const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv=[cols.join(","),...items.map(a=>cols.map(c=>q(a[c])).join(","))].join("\n");const u=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));const l=document.createElement("a");l.href=u;l.download="receipts-"+today()+".csv";l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$("jsonBtn").onclick=()=>copyText(JSON.stringify(items,null,1),"backup copied");
+
+/* chat */
+let chatLog=[];try{chatLog=JSON.parse(sessionStorage.getItem("rc.chat")||"[]")}catch{}
+const SUG=["what should I do today?","who's ghosting me?","write a cold email for a design internship","prep me for my next interview","which resume should I send to a marketing role?"];
+function md(t){const e=esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");const L=e.split(/\n/);let h="",inl=false,ol=false;for(const l of L){const m=l.match(/^\s*(?:[-*•]|(\d+)\.)\s+(.*)/);if(m){const tag=m[1]?"ol":"ul";if(!inl){h+=`<${tag}>`;inl=true;ol=!!m[1]}h+=`<li>${m[2]}</li>`}else{if(inl){h+=ol?"</ol>":"</ul>";inl=false}if(l.trim())h+=`<p>${l}</p>`}}if(inl)h+=ol?"</ol>":"</ul>";return h}
+function chatRender(){
+  const box=$("cmsgs");
+  box.innerHTML=(chatLog.length?"":`<div class="bub a"><p>heyy 👋 i can see all ${items.length} of your applications.</p><p>ask me what to do next, get a cold email written, prep for an interview, or just tell me what happened and i'll log it.</p></div>`)+chatLog.map(m=>m.role==="user"?`<div class="bub u">${esc(m.text)}</div>`:`<div class="bub a">${md(m.text)}${m.actions&&m.actions.length?`<div class="acts2">${m.actions.map(a=>`<span class="${a.ok?"":"no"}">${a.ok?"✓":"✕"} ${esc(a.summary)}</span>`).join("")}</div>`:""}${m.text.length>220?`<button class="cpy" data-ccopy>copy</button>`:""}</div>`).join("");
+  $("csug").innerHTML=chatLog.length>2?"":SUG.map(x=>`<button>${esc(x)}</button>`).join("");
+  box.scrollTop=box.scrollHeight;
+}
+function openChat(){if(needSignin())return;$("chat").classList.add("open");$("chat").setAttribute("aria-hidden","false");$("fab").hidden=true;chatRender();setTimeout(()=>$("cIn").focus(),300)}
+function closeChat(){$("chat").classList.remove("open");$("chat").setAttribute("aria-hidden","true");$("fab").hidden=false}
+$("fab").onclick=openChat;$("chatX").onclick=closeChat;
+$("csug").onclick=e=>{const b=e.target.closest("button");if(b)sendChat(b.textContent)};
+$("cmsgs").onclick=e=>{const b=e.target.closest("[data-ccopy]");if(b)copyText(b.parentElement.innerText.replace(/copy$/,"").trim(),"copied")};
+$("cIn").addEventListener("input",()=>{const t=$("cIn");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,140)+"px"});
+$("cIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("cform").requestSubmit()}});
+$("cform").onsubmit=e=>{e.preventDefault();const t=$("cIn").value.trim();if(t){$("cIn").value="";$("cIn").style.height="auto";sendChat(t)}};
+async function askAI(text,mode){
+  const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({mode,messages:[...chatLog.slice(-10).map(m=>({role:m.role,text:m.text})),{role:"user",text}]})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)return{reply:d.error==="rate_limited"?"slow down bestie, try again in a bit":d.reply||"AI is busy rn, try again in a sec.",actions:[]};
+  return d;
+}
+let chatBusy=false;
+async function sendChat(text){
+  if(chatBusy)return;chatBusy=true;chatLog.push({role:"user",text});chatRender();
+  $("cmsgs").insertAdjacentHTML("beforeend",`<div class="typing"><i></i><i></i><i></i></div>`);$("cmsgs").scrollTop=1e9;
+  const d=await askAI(text,"chat");chatLog.push({role:"assistant",text:d.reply||"…",actions:d.actions||[]});
+  try{sessionStorage.setItem("rc.chat",JSON.stringify(chatLog.slice(-30)))}catch{}
+  chatRender();chatBusy=false;if(d.changed)refreshItems();
+}
+async function refreshItems(){const rr=await fetch("/api/receipts").catch(()=>null);if(rr&&rr.ok){items=(await rr.json()).items;animateGrid=true;render()}}
+/* quick box */
+const QX=["applied to Zomato brand design intern on linkedin","got rejected by Swiggy 😭","Argmac interview friday 4pm","sent cold email to hr@studio.com for motion design","CRED called, next round is a portfolio review"];
+let qi=0,qc=0,qdel=false;
+function qType(){const inp=$("qIn");if(document.activeElement===inp||inp.value){inp.placeholder="";setTimeout(qType,1200);return}const w=QX[qi];if(!qdel){qc++;if(qc>w.length){qdel=true;setTimeout(qType,1600);return}}else{qc--;if(qc<0){qdel=false;qc=0;qi=(qi+1)%QX.length}}inp.placeholder=w.slice(0,qc)+(qdel?"":"|");setTimeout(qType,qdel?22:55)}
+if(!RM)qType();else $("qIn").placeholder=QX[0];
+$("qbox").onsubmit=async e=>{e.preventDefault();const t=$("qIn").value.trim();if(!t||needSignin())return;
+  $("qbox").classList.add("busy");$("qHint").textContent="filing it…";
+  const d=await askAI(t,"capture");$("qbox").classList.remove("busy");$("qIn").value="";
+  chatLog.push({role:"user",text:t},{role:"assistant",text:d.reply||"done",actions:d.actions||[]});try{sessionStorage.setItem("rc.chat",JSON.stringify(chatLog.slice(-30)))}catch{}
+  $("qHint").textContent=(d.actions&&d.actions.length?"✓ ":"")+(d.reply||"done").replace(/\*\*/g,"").slice(0,140);
+  if(d.changed)refreshItems();
+  setTimeout(()=>{$("qHint").textContent="just type what happened. AI files it for you."},9000);
+};
+
 /* boot */
 items=loadLocal();setWhere();render();
 (async()=>{
@@ -909,6 +1146,7 @@ items=loadLocal();setWhere();render();
       const extra=local.filter(l=>!have.has(l.id));
       if(extra.length){server=await srv(extra)}
       try{localStorage.removeItem(LK)}catch{}
+      signedIn=true;loadResumes();
       mode="server";items=server;animateGrid=true;loadSeen();seedSeen();setWhere();render();
       gConn=!!m.gmail;loadSeen();
       box.innerHTML='·<span>'+esc(m.user.email)+'</span> <button id="signOut">sign out</button>·<button id="gBtn"></button>'+(gConn?'<button id="gOff">disconnect</button>':'');

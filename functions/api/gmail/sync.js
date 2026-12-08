@@ -88,7 +88,7 @@ platform = where they applied (LinkedIn, Naukri, Internshala, Indeed, Wellfound,
 EMAILS:
 ${JSON.stringify(input)}`;
   let parsed;
-  try { parsed = parseArr(await callModel(c.p, c.key, env, prompt)); } catch { return json({ error: "ai_failed" }, 502); }
+  try { parsed = parseArr(await callModel(c.p, c.key, env, prompt)); } catch (e) { return json({ error: "ai_failed", detail: String(e && e.message || e).slice(0, 60) }, 502); }
 
   // second pass: read bodies of assessment / call / interview / offer emails for dates + links
   const deep = sent ? [] : parsed.filter(p => msgs[p?.i] && ["assessment", "call", "interview", "offer"].includes(p.status)).slice(0, 6);

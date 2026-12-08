@@ -126,6 +126,7 @@ section.band{padding:clamp(34px,5vw,60px) 0 0}
 @keyframes cardIn{from{opacity:0;transform:translateY(40px) rotate(-4deg) scale(.94)}}
 .rc.print{animation:cardPrint 1.3s steps(12) both}
 @keyframes cardPrint{from{clip-path:inset(0 0 100% 0);transform:translateY(-40px)}to{clip-path:inset(0 0 0 0)}}
+.rc .top span:last-child{opacity:0}
 .rc .top{display:flex;justify-content:space-between;font:600 12px/1 "JetBrains Mono",monospace;color:var(--soft)}
 .rc h3{font:800 22px/1.12 Unbounded,sans-serif;margin:14px 0 4px;padding-right:76px;overflow-wrap:anywhere}
 .rc .role{margin:0 0 14px;color:var(--soft);font-weight:600;font-size:15px}
@@ -134,7 +135,7 @@ section.band{padding:clamp(34px,5vw,60px) 0 0}
 .bc{display:flex;align-items:flex-end;gap:1.5px;height:30px;margin-top:12px}
 .bc i{display:block;background:var(--ink);height:100%}
 .bcn{font:600 11px "JetBrains Mono";color:var(--soft);letter-spacing:.2em;margin-top:3px}
-.stamp{position:absolute;top:44px;right:10px;transform:rotate(12deg);font:900 12px/1 Unbounded,sans-serif;text-transform:uppercase;padding:7px 8px;border:3px double currentColor;border-radius:7px;mix-blend-mode:multiply;opacity:.88;
+.stamp{position:absolute;top:66px;right:10px;transform:rotate(12deg);font:900 12px/1 Unbounded,sans-serif;text-transform:uppercase;padding:7px 8px;border:3px double currentColor;border-radius:7px;mix-blend-mode:multiply;opacity:.88;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)'/%3E%3C/svg%3E")}
 .stamp.slam{animation:slam .45s cubic-bezier(.2,1.6,.4,1) both}
@@ -493,6 +494,14 @@ textarea{min-height:90px;resize:vertical}
 .ftc summary{cursor:pointer;font-weight:700}.ftc .btn{margin-top:10px}
 .fload{display:flex;gap:10px;align-items:center;padding:26px 0;font-weight:700;color:var(--soft)}.fload span{width:10px;height:10px;border-radius:50%;background:var(--applied);animation:bnc 1s infinite}.fload span:nth-child(2){animation-delay:.15s}.fload span:nth-child(3){animation-delay:.3s}@keyframes bnc{50%{transform:translateY(-8px);opacity:.4}}
 @media (prefers-reduced-motion:reduce){.fhero .fg,.ftb i,.fload span{animation:none!important}}
+
+.capc{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px;background:#fff}.capc h4{margin:0 0 4px;font:800 14px Unbounded,sans-serif}.capc h4 em{background:var(--y);color:var(--yink);font:800 10px Unbounded;font-style:normal;padding:3px 8px;border-radius:99px;margin-left:6px;text-transform:uppercase}.capc p{margin:0 0 8px;color:var(--soft)}
+.steps2{margin:6px 0 12px;padding-left:20px;color:var(--ink)}.steps2 li{margin:3px 0}.steps2 code,.capc code{background:#f0f2ff;padding:1px 6px;border-radius:6px;font:600 12.5px "JetBrains Mono",monospace}
+.cbar{height:10px;background:#e3e5f3;border-radius:99px;overflow:hidden;margin-top:10px}.cbar i{display:block;height:100%;border-radius:99px;transition:width .6s}
+.goalrow{margin-top:12px}.goal{background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:99px;padding:7px 14px;font:600 14px "DM Sans",sans-serif;cursor:pointer;backdrop-filter:blur(4px)}.goal b{font:800 14px Unbounded,sans-serif}.goal.hit{background:var(--y);color:var(--yink);border-color:var(--y)}
+#onb{background:#fff;color:var(--ink);border-radius:20px;padding:16px;box-shadow:var(--shadow)}.onbh{display:flex;justify-content:space-between;align-items:center}.onbh b{font:800 16px Unbounded,sans-serif}.onbh .x2{position:static}.onbp{height:8px;background:#e3e5f3;border-radius:99px;overflow:hidden;margin:10px 0 14px}.onbp i{display:block;height:100%;background:var(--offer);border-radius:99px;transition:width .6s}
+.onbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.onbi{text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;display:grid;gap:2px;cursor:pointer;transition:transform .15s,border-color .15s}.onbi:hover{transform:translateY(-2px);border-color:var(--applied)}.onbi span{font-size:22px}.onbi b{font-size:14px}.onbi small{color:var(--soft);font-size:12.5px;line-height:1.3}.onbi.done{background:#e6fbef;border-color:#9de6bf}.onbi.done span{color:var(--offer);font-weight:900}
+.legal{opacity:.85}.legal a{color:inherit}
 </style>
 </head>
 <body>
@@ -508,7 +517,8 @@ textarea{min-height:90px;resize:vertical}
         <button class="btn w big" id="callBtn"><span class="dot"></span> I'm on a call <span class="kbd">⌘K</span></button>
       </div>
       <form class="qbox" id="qbox" autocomplete="off"><span class="qi">✦</span><input id="qIn" aria-label="Tell receipts what happened" placeholder=""><button class="qgo" aria-label="Log it">→</button></form>
-      <div class="qhint" id="qHint">just type what happened. ana files it for you.</div>
+      <div class="qhint" id="qHint">type what happened, or paste a job link. ana files it.</div>
+      <div class="goalrow"><button class="goal" id="goalPill" aria-label="Daily goal"></button></div>
     </div>
     <div class="pr" aria-hidden="true">
       <span class="sticker s1">no more blanking</span>
@@ -525,6 +535,7 @@ textarea{min-height:90px;resize:vertical}
 <div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
 
 <div class="wrap">
+  <section class="band" id="onbBand" hidden><div id="onb"></div></section>
   <section class="band" id="upBand" hidden>
     <div class="sh"><h2>coming up</h2><p>assessments, calls + interviews with a date on them</p></div>
     <div class="ups" id="ups"></div>
@@ -550,7 +561,7 @@ textarea{min-height:90px;resize:vertical}
     </div>
     <main id="grid" class="grid"></main>
   </section>
-  <div class="foot"><span id="where">saved on this device</span>·<button id="copyBk">copy backup</button><span id="authBox"></span></div>
+  <div class="foot"><span id="where">saved on this device</span>·<span class="legal"><a href="/legal/privacy">privacy</a> · <a href="/legal/terms">terms</a></span>·<button id="copyBk">copy backup</button><span id="authBox"></span></div>
 </div>
 
 <div class="ov" id="formOv" role="dialog" aria-modal="true" aria-labelledby="fTitle">
@@ -599,7 +610,7 @@ textarea{min-height:90px;resize:vertical}
 <div class="ov" id="youOv" role="dialog" aria-modal="true" aria-labelledby="yTitle"><div class="sheet you">
   <button class="x2" id="youX" aria-label="Close">✕</button>
   <h2 id="yTitle">your corner</h2><p class="sub">set this up once. ana uses it to write like you.</p>
-  <div class="ytabs" id="ytabs"><button data-yt="resumes" aria-pressed="true">📄 resumes</button><button data-yt="profile">👤 profile</button><button data-yt="people">👥 people</button><button data-yt="friends">🫶 friends<b class="tabn" id="frN" hidden></b></button><button data-yt="alerts">🔔 alerts</button><button data-yt="ai">🔌 connect AI</button><button data-yt="data">💾 data</button></div>
+  <div class="ytabs" id="ytabs"><button data-yt="resumes" aria-pressed="true">📄 resumes</button><button data-yt="capture">🧲 capture</button><button data-yt="profile">👤 profile</button><button data-yt="people">👥 people</button><button data-yt="friends">🫶 friends<b class="tabn" id="frN" hidden></b></button><button data-yt="alerts">🔔 alerts</button><button data-yt="ai">🔌 connect AI</button><button data-yt="data">💾 data</button></div>
   <div class="ypane" data-yp="resumes"><div id="rList" class="rlist"></div>
     <form class="radd" id="rAdd"><h3>add a resume</h3><div class="f"><div><label for="rName">name</label><input id="rName" placeholder="Design resume" required></div><div><label for="rTag">for</label><input id="rTag" placeholder="design, marketing, dev…" list="rTags"><datalist id="rTags"><option>design</option><option>marketing</option><option>content</option><option>dev</option><option>general</option></datalist></div>
     <div class="full"><label class="drop" id="rDrop"><input type="file" id="rFile" accept=".pdf,.doc,.docx,image/png,image/jpeg" hidden><b>drop your PDF here</b><span id="rFileN">or tap to pick · max 1.2 MB</span></label></div>
@@ -613,6 +624,7 @@ textarea{min-height:90px;resize:vertical}
     <div class="full"><label for="pLinks">links (portfolio, LinkedIn, GitHub)</label><textarea id="pLinks" rows="2"></textarea></div>
     <div><label for="pTone">tone for emails</label><select id="pTone"><option>friendly + confident</option><option>formal</option><option>short + punchy</option><option>warm + humble</option></select></div></div>
     <div class="row"><span class="sp"></span><button class="btn y">save profile</button></div></form></div>
+  <div class="ypane" data-yp="capture" hidden><div id="capBox"><p class="sub">loading…</p></div></div>
   <div class="ypane" data-yp="people" hidden><p class="sub" style="margin-top:0">every recruiter and HR you've dealt with, so you know who is who before you reply.</p><input class="pq" id="pq" type="search" placeholder="search a name, email or company…" aria-label="Search people"><div class="plist" id="pList"></div></div>
   <div class="ypane" data-yp="friends" hidden>
     <div class="aiexp"><b>let a friend or mentor watch your hunt.</b> they get a read-only board (no notes, JD, emails or contacts). they can send you cheers and you get a ping.</div>
@@ -633,7 +645,9 @@ textarea{min-height:90px;resize:vertical}
     <div class="newlink" id="newLink" hidden><code id="linkV"></code><button class="btn pl" id="linkCp">copy</button><p class="warn">this link = access to your tracker. don't share it. you can revoke it any time below.</p></div>
     <div class="steps"><div><h4>Claude</h4><ol><li>Settings → Connectors</li><li>Add custom connector</li><li>name it <b>receipts</b>, paste the link, add</li><li>in a chat: "log this cold email to receipts"</li></ol></div><div><h4>ChatGPT</h4><ol><li>Settings → Apps &amp; Connectors</li><li>turn on developer mode (Advanced)</li><li>Create → paste the link, no auth</li><li>needs a plan that allows custom connectors</li></ol></div></div>
     <h3>active links</h3><div id="links" class="links"></div></div>
-  <div class="ypane" data-yp="data" hidden><p class="sub">your data is yours. take it anywhere.</p><div class="row"><button class="btn y" id="csvBtn">⬇ export CSV</button><button class="btn pl" id="jsonBtn">copy JSON backup</button></div></div>
+  <div class="ypane" data-yp="data" hidden><p class="sub">your data is yours. take it anywhere, or bring it here.</p><div class="row"><button class="btn y" id="csvBtn">⬇ export CSV</button><button class="btn pl" id="jsonBtn">copy JSON backup</button><button class="btn pl" id="impBtn">⬆ import CSV</button></div><input type="file" id="csvIn" accept=".csv,text/csv" hidden><p class="sub" style="margin-top:6px">importing from a sheet or Notion? any CSV with a "company" column works (role, status, date, link, notes are picked up too).</p>
+    <h3>⚡ ana credits</h3><div id="credBox"><p class="sub">loading…</p></div>
+    <h3>🧨 delete everything</h3><p class="sub" style="margin-top:0">wipes your receipts, resumes, profile, Gmail link and settings from our servers. can't be undone.</p><div class="bdurl"><input id="delIn" placeholder='type DELETE' style="flex:1 1 160px" autocomplete="off"><button class="btn red" id="delGo" disabled>delete my account</button></div></div>
 </div></div>
 
 <div class="ov" id="draftOv" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="sheet draft"><h2 id="dTitle">follow-up</h2><p class="sub" id="dSub"></p>
@@ -764,7 +778,7 @@ function card(a,i){
   <div class="bc">${barcode(a.id)}</div><div class="bcn">${esc(String(hash(a.id)).padStart(10,"0"))}</div></button>`;
 }
 function render(){
-  tally();nudges();chips();upcoming();feed();
+  tally();goalRender();nudges();chips();upcoming();feed();onbRender();
   const q=$("q").value.trim().toLowerCase();
   const list=items.filter(a=>(filter==="all"||a.status===filter)&&(!q||[a.company,a.role,a.platform,a.location].join(" ").toLowerCase().includes(q))).sort((a,b)=>(b.applied||"").localeCompare(a.applied||"")||(b.created||0)-(a.created||0));
   const latest=[...items].sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
@@ -796,7 +810,7 @@ async function setStatus(a,s){if(!a||a.status===s)return;slamId=a.id;await persi
 const aiReady=()=>!!sampleFn||remoteAI;
 async function extractRemote(jd,url){
   const r=await fetch("/api/extract",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jd,url})});
-  if(!r.ok){throw {code:r.status===429?"rate_limited":r.status===503?"not_configured":"failed"}}
+  if(!r.ok){const dj=await r.json().catch(()=>({}));throw {code:r.status===429?"rate_limited":r.status===503?"not_configured":"failed",msg:dj.reply}}
   return await r.json();
 }
 
@@ -850,8 +864,8 @@ async function writeDraft(){
   const a=dFor;if(!a)return;$("dPaper").classList.add("busy");$("dPaper").classList.remove("typed");
   const last=lastEv(a);
   try{const r=await fetch("/api/draft",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({kind:dKind,company:a.company,role:a.role,status:a.status,applied:a.applied,days:a.applied?days(a.applied):0,platform:a.platform,last:last?last.title:"",wrote:a.wrote||""})});
-    const d=await r.json();if(!r.ok)throw 0;$("dSubj").value=d.subject||"";$("dBody").value=d.body||"";$("dPaper").classList.add("typed")}
-  catch{$("dSubj").value="Following up: "+a.role;$("dBody").value="Hi team,\n\nI applied for the "+a.role+" role at "+a.company+(a.applied?" on "+nice(a.applied):"")+" and wanted to check in on the status. I'm still very interested and happy to share anything else you need.\n\nThanks,";toast("ana was busy, here's a starter you can edit")}
+    const d=await r.json();if(!r.ok){window._dm=d.reply;throw 0}$("dSubj").value=d.subject||"";$("dBody").value=d.body||"";$("dPaper").classList.add("typed")}
+  catch{$("dSubj").value="Following up: "+a.role;$("dBody").value="Hi team,\n\nI applied for the "+a.role+" role at "+a.company+(a.applied?" on "+nice(a.applied):"")+" and wanted to check in on the status. I'm still very interested and happy to share anything else you need.\n\nThanks,";toast(window._dm||"ana was busy, here's a starter you can edit")}
   $("dPaper").classList.remove("busy");
 }
 $("dTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;dKind=b.dataset.dk;[...$("dTabs").children].forEach(x=>x.setAttribute("aria-pressed",x===b));writeDraft()});
@@ -994,7 +1008,7 @@ ${jd.slice(0,12000)||"(not provided)"}`,{modelTier:"quick"});
     put("summary",j.summary);if(Array.isArray(j.points))put("points",j.points.join("\n"));
     const p=detect(url);if(p)$("platform").value=p;
     $("aiMsg").textContent="done ✨ give it a quick check, then save";
-  }catch(e){$("aiMsg").textContent=e&&e.code==="rate_limited"?"too many tries, wait a min":e&&e.code==="not_granted"?"AI access wasn't allowed. fill it by hand":e&&e.code==="not_configured"?"AI isn't set up on this site yet. fill it by hand":"couldn't read that one. fill it by hand"}
+  }catch(e){$("aiMsg").textContent=e&&e.msg?e.msg:e&&e.code==="rate_limited"?"too many tries, wait a min":e&&e.code==="not_granted"?"AI access wasn't allowed. fill it by hand":e&&e.code==="not_configured"?"AI isn't set up on this site yet. fill it by hand":"couldn't read that one. fill it by hand"}
   $("aiBtn").disabled=false;$("aiBox").classList.remove("busy");
 };
 
@@ -1126,7 +1140,7 @@ document.addEventListener("click",e=>{const p=$("resPop");if(!p.hidden&&!p.conta
   const c=e.target.closest("[data-rcopy]");if(c){copyText(c.dataset.rcopy,"resume link copied. paste it anywhere");return}
   const y=e.target.closest("[data-yopen]");if(y){p.hidden=true;openYou(y.dataset.yopen)}});
 /* you sheet */
-function yTab(t){[...$("ytabs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.yt===t));document.querySelectorAll(".ypane").forEach(x=>x.hidden=x.dataset.yp!==t);if(t==="ai")loadLinks();if(t==="alerts")alertsRender();if(t==="people")pRender();if(t==="friends")friendsLoad();if(t==="profile")loadProfile();if(t==="resumes")rRender()}
+function yTab(t){[...$("ytabs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.yt===t));document.querySelectorAll(".ypane").forEach(x=>x.hidden=x.dataset.yp!==t);if(t==="ai")loadLinks();if(t==="alerts")alertsRender();if(t==="people")pRender();if(t==="capture")capLoad();if(t==="data")credLoad();if(t==="friends")friendsLoad();if(t==="profile")loadProfile();if(t==="resumes")rRender()}
 $("ytabs").onclick=e=>{const b=e.target.closest("button");if(b)yTab(b.dataset.yt)};
 function openYou(t){if(needSignin())return;$("youOv").classList.add("open");yTab(t||"resumes")}
 $("youBtn").onclick=()=>openYou("resumes");$("youX").onclick=()=>closeOv("youOv");
@@ -1205,12 +1219,13 @@ let qi=0,qc=0,qdel=false;
 function qType(){const inp=$("qIn");if(document.activeElement===inp||inp.value){inp.placeholder="";setTimeout(qType,1200);return}const w=QX[qi];if(!qdel){qc++;if(qc>w.length){qdel=true;setTimeout(qType,1600);return}}else{qc--;if(qc<0){qdel=false;qc=0;qi=(qi+1)%QX.length}}inp.placeholder=w.slice(0,qc)+(qdel?"":"|");setTimeout(qType,qdel?22:55)}
 if(!RM)qType();else $("qIn").placeholder=QX[0];
 $("qbox").onsubmit=async e=>{e.preventDefault();const t=$("qIn").value.trim();if(!t||needSignin())return;
+  if(URLR.test(t)&&!/\b(reject|declin|interview|call(ed)?|offer|assessment|replied|ghost)/i.test(t)){await capLink(t);return}
   $("qbox").classList.add("busy");$("qHint").textContent="ana is filing it…";
   const d=await askAI(t,"capture");$("qbox").classList.remove("busy");$("qIn").value="";
   chatLog.push({role:"user",text:t},{role:"assistant",text:d.reply||"done",actions:d.actions||[]});try{sessionStorage.setItem("rc.chat",JSON.stringify(chatLog.slice(-30)))}catch{}
   $("qHint").textContent=(d.actions&&d.actions.length?"✓ ":"")+(d.reply||"done").replace(/\*\*/g,"").slice(0,140);
   if(d.changed)refreshItems();
-  setTimeout(()=>{$("qHint").textContent="just type what happened. ana files it for you."},9000);
+  setTimeout(()=>{$("qHint").textContent="type what happened, or paste a job link. ana files it."},9000);
 };
 
 
@@ -1372,7 +1387,7 @@ async function openFit(ctx){
   let r,d={};
   try{r=await fetch("/api/fit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({appId:ctx.appId,jd:ctx.jd,company:ctx.company,role:ctx.role})});d=await r.json().catch(()=>({}))}catch{r=null}
   if(!r||!r.ok){
-    const e=d.error,msg=e==="no_jd"?"paste the job description first. ana needs the JD to compare.":e==="no_resume"?"ana can't see a resume yet. upload a PDF (or paste your resume text) in 📄 resumes first.":e==="ai_not_configured"?"ana isn't set up on this site yet.":e==="rate_limited"?"easy, 20 checks an hour. try again later.":e==="signin"?"sign in with Google to use this.":"ana is a bit busy. try again in a sec.";
+    const e=d.error,msg=e==="no_jd"?"paste the job description first. ana needs the JD to compare.":e==="no_resume"?"ana can't see a resume yet. upload a PDF (or paste your resume text) in 📄 resumes first.":e==="ai_not_configured"?"ana isn't set up on this site yet.":e==="rate_limited"?"easy, 20 checks an hour. try again later.":e==="signin"?"sign in with Google to use this.":(d.reply||"ana is a bit busy. try again in a sec.");
     fitMsg(`<h2>does my resume fit?</h2><p class="sub">${esc(msg)}</p><div class="row">${e==="no_resume"?`<button class="btn y" id="fitRes">open my resumes</button>`:`<button class="btn y" id="fitRetry">try again</button>`}</div>`);
     const b1=$("fitRes");if(b1)b1.onclick=()=>{closeOv("fitOv");openYou("resumes")};const b2=$("fitRetry");if(b2)b2.onclick=()=>openFit(ctx);return}
   const col=s=>s>=75?"var(--offer)":s>=50?"var(--call)":"var(--rejected)",top=d.results[0];
@@ -1394,6 +1409,89 @@ async function fitSave(id,res,name){
 }
 $("fitBtn").onclick=()=>openFit({jd:$("jd").value,company:$("company").value,role:$("role").value,onUse:n=>{if(![...$("resumeSel").options].some(o=>o.value===n)){const o=document.createElement("option");o.textContent=n;$("resumeSel").appendChild(o)}$("resumeSel").value=n}});
 
+/* ---- ana credits + own key */
+let aiU=null;
+async function credLoad(){try{const r=await fetch("/api/ai-key");aiU=r.ok?await r.json():null}catch{aiU=null}credRender()}
+function credRender(){
+  const el=$("credBox");if(!aiU){el.innerHTML=`<p class="sub">couldn't load.</p>`;return}
+  if(aiU.own){el.innerHTML=`<div class="bdbox"><b>using your own Gemini key ✓</b><p class="sub" style="margin:6px 0 10px">ana runs on your key, so you never hit the shared limit.</p><button class="btn red" data-ck="rm">remove my key</button></div>`;return}
+  const pct=Math.min(100,Math.round(aiU.used/aiU.cap*100));
+  el.innerHTML=`<div class="bdbox"><b>${aiU.used} / ${aiU.cap} credits used today</b><div class="cbar"><i style="width:${pct}%;background:${pct>85?"var(--rejected)":pct>60?"var(--call)":"var(--offer)"}"></i></div><p class="sub" style="margin:8px 0 0">every ana action costs 1 (fill, draft, chat, resume fit, link capture). resets at midnight IST.${aiU.resting?" <b>ana is resting for a minute (shared limit).</b>":""}</p></div>
+  <details class="bdbox"><summary><b>need more? use your own free Gemini key</b></summary><ol class="steps2"><li>open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> and tap <b>Create API key</b></li><li>copy it and paste below</li></ol><input id="gkIn" type="password" autocomplete="off" placeholder="paste your key (starts with AIza…)"><div class="row"><button class="btn y" data-ck="save">save + test key</button></div><p class="sub" style="margin:8px 0 0">stored encrypted. only used for your own ana.</p></details>`;
+}
+$("youOv").addEventListener("click",async e=>{const b=e.target.closest("[data-ck]");if(!b)return;
+  try{
+    const key=b.dataset.ck==="save"?($("gkIn").value||"").trim():"";if(b.dataset.ck==="save"&&!key){toast("paste your key first");return}
+    b.disabled=true;const r=await fetch("/api/ai-key",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key})});const d=await r.json();
+    if(!r.ok){toast(d.reply||"couldn't save the key");b.disabled=false;return}
+    aiU=d;credRender();toast(key?"key works. ana is on your key now ✓":"key removed")
+  }catch{toast("couldn't reach the site")}});
+/* ---- capture from anywhere */
+let cap=null;
+async function capLoad(){try{const r=await fetch("/api/capture-key");cap=r.ok?await r.json():null}catch{cap=null}capRender();try{localStorage.setItem("rc.capSeen","1")}catch{};onbRender()}
+function capRender(){
+  const el=$("capBox");if(!cap||!cap.token){el.innerHTML=`<p class="sub">couldn't load. sign in first.</p>`;return}
+  const base=cap.base,link=`${base}/api/capture?t=${cap.token}&url=`;
+  el.innerHTML=`<div class="aiexp"><b>log an application from anywhere. no email needed.</b> many sites never email you, so capture happens where you apply.</div>
+  <div class="capc"><h4>1 · Chrome extension <em>best</em></h4><p>logs it by itself when you apply on <b>any</b> site: LinkedIn, Internshala, company pages, forms. if a site shows no confirmation it asks "I applied ✓" in one tap.</p><ol class="steps2"><li>download + unzip it</li><li>open <code>chrome://extensions</code>, turn on <b>Developer mode</b></li><li><b>Load unpacked</b> → pick the unzipped folder</li><li>open this site once while signed in. done.</li></ol><a class="btn y" href="/receipts-extension.zip" download>⬇ download extension</a></div>
+  <div class="capc"><h4>2 · any browser: a bookmark button</h4><p>drag this button to your bookmarks bar. on any job page, tap it.</p><div class="row"><a class="btn pl" id="bmk" href="#" draggable="true" onclick="return false">🧾 save to receipts</a><button class="btn w" data-cp="bm">copy bookmark code</button></div></div>
+  <div class="capc"><h4>3 · Android: share to receipts</h4><p>install the app (👤 you → alerts → install), then in LinkedIn / Chrome tap <b>Share → receipts.</b></p></div>
+  <div class="capc"><h4>4 · iPhone: a Shortcut</h4><ol class="steps2"><li>Shortcuts app → <b>+</b> → name it "receipts"</li><li>tap ⓘ → turn on <b>Show in Share Sheet</b>, accept <b>URLs</b></li><li>add action <b>Open URLs</b> and set it to the link below, then add <b>Shortcut Input</b> at the end of it</li></ol><div class="bdurl"><code>${esc(link)}</code><button class="btn pl" data-cp="link">copy</button></div></div>
+  <div class="capc"><h4>5 · just paste a link</h4><p>paste any job link in the box at the top of the page. ana reads it and files it.</p></div>
+  <p class="sub">your capture key is private (anyone with it can add receipts to your account). <button class="btn red" data-cp="reset" style="margin-left:6px">reset key</button></p>`;
+  $("bmk").setAttribute("href",`javascript:(()=>{const q=new URLSearchParams({t:"${cap.token}",url:location.href,title:document.title,text:String(getSelection()).slice(0,1500)});window.open("${base}/api/capture?"+q,"rcap","width=440,height=320")})()`);
+}
+$("youOv").addEventListener("click",async e=>{const b=e.target.closest("[data-cp]");if(!b||!cap)return;const k=b.dataset.cp;
+  if(k==="link")copyText(`${cap.base}/api/capture?t=${cap.token}&url=`,"link copied");
+  else if(k==="bm")copyText($("bmk").getAttribute("href"),"bookmark code copied");
+  else if(k==="reset"){if(!arm(b))return;const r=await fetch("/api/capture-key",{method:"POST"});if(r.ok){cap=await r.json();capRender();toast("new key. re-add your bookmark / shortcut / extension keeps working")}}});
+const URLR=/https?:\/\/[^\s<>"]+/i;
+async function capLink(t){
+  const url=(t.match(URLR)||[""])[0].replace(/[),.;]+$/,""),title=t.replace(URLR,"").trim();
+  $("qbox").classList.add("busy");$("qHint").textContent="reading the link…";
+  let r,d={};try{r=await fetch("/api/capture",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({url,title,source:"link"})});d=await r.json().catch(()=>({}))}catch{r=null}
+  $("qbox").classList.remove("busy");$("qIn").value="";
+  if(r&&r.ok&&d.ok){$("qHint").textContent=(d.dup?"already on your board: ":"✓ logged: ")+d.company+" · "+d.role+(d.review?" (check the details)":"");await refreshItems();if(!d.dup&&d.id)setTimeout(()=>openStory(d.id),500)}
+  else $("qHint").textContent=d.reply||"couldn't read that link. use + print a new receipt.";
+  setTimeout(()=>{$("qHint").textContent="just type what happened. ana files it for you."},9000);
+}
+/* ---- csv import */
+function parseCSV(t){const rows=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===","||ch==="\t"||ch===";"){r.push(c);c=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);c="";if(r.some(x=>x.trim()))rows.push(r);r=[]}else c+=ch}r.push(c);if(r.some(x=>x.trim()))rows.push(r);return rows}
+const HM={company:["company","employer","organisation","organization","companyname"],role:["role","title","position","jobtitle","job"],platform:["platform","source","via","appliedvia","site","board"],location:["location","city","place"],status:["status","stage","state"],applied:["applied","date","dateapplied","applieddate","applicationdate","appliedon"],follow:["follow","followup","followupdate"],contact:["contact","recruiter","hr","hrcontact"],url:["url","link","joblink","joburl"],notes:["notes","note","comments","comment"],resumeName:["resume","resumename","cv"]};
+function csvStatus(s){s=String(s||"").toLowerCase();return /offer|selected|hired/.test(s)?"offer":/reject|declin|not selected|unsuccess/.test(s)?"rejected":/ghost|no response|no reply/.test(s)?"ghosted":/interview|final|onsite|round/.test(s)?"interview":/call|screen|phone|hr/.test(s)?"call":/assess|test|task|assign/.test(s)?"assessment":"applied"}
+function csvDate(s){s=String(s||"").trim();if(!s)return"";let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return`${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`;m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/);if(m){const y=m[3].length===2?"20"+m[3]:m[3];return`${y}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`}const d=new Date(s+" 12:00");return isNaN(d)?"":d.toLocaleDateString("en-CA")}
+async function importCSV(text){
+  const rows=parseCSV(text);if(rows.length<2)return{n:0,skip:0,err:"that file looks empty"};
+  const head=rows[0].map(h=>h.toLowerCase().replace(/[^a-z]/g,"")),col={};for(const k in HM)col[k]=head.findIndex(h=>HM[k].includes(h));
+  if(col.company<0)return{n:0,skip:0,err:"couldn't find a company column. name it \"company\"."};
+  const key=a=>(a.company+"|"+a.role).toLowerCase().replace(/[^a-z0-9|]/g,""),have=new Set(items.map(key)),out=[];let skip=0,now=Date.now();
+  for(const r of rows.slice(1,401)){const g=k=>col[k]>=0?String(r[col[k]]||"").trim():"";const company=g("company");if(!company){skip++;continue}
+    const a={id:uid(),company:company.slice(0,120),role:(g("role")||"role").slice(0,160),platform:g("platform").slice(0,40)||"Other",location:g("location").slice(0,120),applied:csvDate(g("applied"))||today(),status:csvStatus(g("status")),follow:csvDate(g("follow")),followAuto:false,contact:g("contact").slice(0,160),summary:"",points:[],wrote:"",notes:g("notes").slice(0,1500),jd:"",url:/^https:\/\//.test(g("url"))?g("url").slice(0,500):"",resumeName:g("resumeName").slice(0,80),created:now,updated:now,source:"import",events:[]};
+    if(have.has(key(a))){skip++;continue}have.add(key(a));out.push(a)}
+  if(!out.length)return{n:0,skip};
+  if(mode==="server"){try{items=await srv(out)}catch{return{n:0,skip,err:"couldn't save, try again"}}}else{items.push(...out);saveLocal()}
+  animateGrid=true;render();return{n:out.length,skip};
+}
+$("impBtn").onclick=()=>$("csvIn").click();
+$("csvIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const r=await importCSV(await f.text());toast(r.err||`imported ${r.n} receipt${r.n===1?"":"s"}${r.skip?` · skipped ${r.skip} (empty or already there)`:""}`)};
+/* ---- delete account */
+$("delIn").oninput=()=>{$("delGo").disabled=$("delIn").value.trim()!=="DELETE"};
+$("delGo").onclick=async()=>{const r=await fetch("/api/account",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({confirm:"DELETE"})});if(r.ok){try{localStorage.clear()}catch{}location.href="/"}else toast("couldn't delete, try again")};
+/* ---- daily goal + getting started */
+function goalRender(){
+  const n=items.filter(a=>!a.sample&&a.applied===today()).length,g=+localStorage.getItem("rc.goal")||3,S=myStats();
+  $("goalPill").innerHTML=`🎯 <b>${n}/${g}</b> today${S.streak>1?` · 🔥 ${S.streak}-day streak`:""}${n>=g?" · goal hit 🎉":""}`;$("goalPill").classList.toggle("hit",n>=g);
+  if(n>=g&&items.length&&localStorage.getItem("rc.goalDay")!==today()){localStorage.setItem("rc.goalDay",today());if(!RM)toast("daily goal hit 🎉 that's the habit")}
+}
+$("goalPill").onclick=()=>{const o=[1,2,3,5,8,10],g=+localStorage.getItem("rc.goal")||3;localStorage.setItem("rc.goal",o[(o.indexOf(g)+1)%o.length]);goalRender();toast("daily goal: "+localStorage.getItem("rc.goal")+" a day")};
+function onbRender(){
+  const band=$("onbBand");if(!signedIn||localStorage.getItem("rc.onbX")){band.hidden=true;return}
+  const S=[["🧲","get the capture button","log applications from any site, no email needed",!!localStorage.getItem("rc.capSeen"),()=>openYou("capture")],["📄","add your resume","ana scores it against every job",resumes.length>0,()=>openYou("resumes")],["📬","connect Gmail","replies + interviews fill in by themselves",gConn,()=>{location.href="/api/gmail/connect"}],["🔔","turn on alerts","never miss a deadline or a reply",typeof Notification!=="undefined"&&Notification.permission==="granted",()=>openYou("alerts")],["🫶","share with a friend","accountability + cheers",!!(bd&&bd.enabled),()=>openYou("friends")]];
+  const done=S.filter(s=>s[3]).length;if(done===S.length){band.hidden=true;return}
+  band.hidden=false;$("onb").innerHTML=`<div class="onbh"><b>get set up · ${done}/${S.length}</b><button class="x2" id="onbX" aria-label="Hide setup">✕</button></div><div class="onbp"><i style="width:${done/S.length*100}%"></i></div><div class="onbs">${S.map((s,i)=>`<button class="onbi${s[3]?" done":""}" data-onb="${i}"><span>${s[3]?"✓":s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></button>`).join("")}</div>`;
+  $("onbX").onclick=()=>{localStorage.setItem("rc.onbX","1");band.hidden=true};
+  $("onb").onclick=e=>{const b=e.target.closest("[data-onb]");if(b)S[+b.dataset.onb][4]()};
+}
 /* boot */
 items=loadLocal();setWhere();render();
 (async()=>{
@@ -1423,7 +1521,8 @@ items=loadLocal();setWhere();render();
       if($("gOff"))$("gOff").onclick=async()=>{await fetch("/api/gmail/disconnect",{method:"POST"});try{localStorage.removeItem(GK)}catch{}toast("Gmail disconnected");setTimeout(()=>location.reload(),900)};
       const qp=new URLSearchParams(location.search),op=qp.get("open");if(op){history.replaceState(null,"","/");setTimeout(()=>openStory(op),500)}
       if(qp.get("you")||qp.get("recap")){const y=qp.get("you");history.replaceState(null,"","/");setTimeout(()=>{if(qp.get("recap"))openRecap();else openYou(y)},600)}
-      bapi().then(d=>{bd=d;cheerBadge(d.unseen||0)}).catch(()=>{});
+      bapi().then(d=>{bd=d;cheerBadge(d.unseen||0);onbRender()}).catch(()=>{});
+      if(qp.get("share")){const su=qp.get("url")||((qp.get("text")||"").match(URLR)||[""])[0];history.replaceState(null,"","/");if(su)setTimeout(()=>capLink(su+" "+(qp.get("title")||"")),700)}
       const gp=new URLSearchParams(location.search).get("gmail");
       if(gp)history.replaceState(null,"","/");
       if(gp==="failed")toast("couldn't connect Gmail. tap connect to try again");

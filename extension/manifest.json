@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "receipts. capture",
-  "version": "2.0.0",
-  "description": "Auto-saves every job you apply to into receipts. Plus one-tap capture.",
+  "version": "3.0.0",
+  "description": "Logs every job you apply to, from any website. No email needed.",
   "action": {
     "default_popup": "popup.html",
     "default_title": "save to receipts."
@@ -10,7 +10,8 @@
   "permissions": [
     "activeTab",
     "scripting",
-    "storage"
+    "storage",
+    "contextMenus"
   ],
   "host_permissions": [
     "https://receipts-28k.pages.dev/*"
@@ -26,28 +27,26 @@
   "content_scripts": [
     {
       "matches": [
-        "https://*.linkedin.com/jobs/*",
-        "https://*.linkedin.com/jobs*",
-        "https://internshala.com/*",
-        "https://*.internshala.com/*",
-        "https://*.naukri.com/*",
-        "https://*.indeed.com/*",
-        "https://in.indeed.com/*",
-        "https://wellfound.com/*",
-        "https://unstop.com/*",
-        "https://*.instahyre.com/*",
-        "https://cutshort.io/*",
-        "https://boards.greenhouse.io/*",
-        "https://job-boards.greenhouse.io/*",
-        "https://jobs.lever.co/*",
-        "https://*.myworkdayjobs.com/*",
-        "https://jobs.ashbyhq.com/*"
+        "https://*/*",
+        "http://*/*"
+      ],
+      "exclude_matches": [
+        "https://receipts-28k.pages.dev/*"
       ],
       "js": [
         "grab.js",
         "content.js"
       ],
-      "run_at": "document_idle"
+      "run_at": "document_idle",
+      "all_frames": false
     }
-  ]
+  ],
+  "commands": {
+    "save-job": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "save this page to receipts."
+    }
+  }
 }

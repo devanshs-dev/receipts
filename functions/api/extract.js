@@ -7,6 +7,8 @@
 //   AI_MODEL         optional for anthropic (default claude-haiku-5-5). REQUIRED for openai and gemini:
 //                    set it to a current model name from that provider's docs.
 
+import { getUser } from "../../lib/auth.js";
+import { ai, aiFail } from "../../lib/limits.js";
 const MAX_JD = 12000;
 const hits = new Map(); // best-effort per-IP limit; resets when the isolate restarts
 
@@ -29,49 +31,12 @@ JOB LINK: ${url || "none"}
 JOB DESCRIPTION:
 ${jd || "(not provided)"}`;
 
-async function callModel(p, key, env, prompt) {
-  if (p === "anthropic") {
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: env.AI_MODEL || "claude-haiku-5-5", max_tokens: 700, messages: [{ role: "user", content: prompt }] }),
-    });
-    if (!r.ok) throw new Error("anthropic " + r.status);
-    const d = await r.json();
-    return (d.content || []).map((b) => b.text || "").join("");
-  }
-  if (p === "openai") {
-    const r = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: { authorization: "Bearer " + key, "content-type": "application/json" },
-      body: JSON.stringify({ model: env.AI_MODEL, messages: [{ role: "user", content: prompt }], response_format: { type: "json_object" } }),
-    });
-    if (!r.ok) throw new Error("openai " + r.status);
-    const d = await r.json();
-    return d.choices?.[0]?.message?.content || "";
-  }
-  const r = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(env.AI_MODEL)}:generateContent`,
-    {
-      method: "POST",
-      headers: { "x-goog-api-key": key, "content-type": "application/json" },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }),
-    }
-  );
-  if (!r.ok) throw new Error("gemini " + r.status);
-  const d = await r.json();
-  return d.candidates?.[0]?.content?.parts?.map((x) => x.text || "").join("") || "";
-}
-
 export async function onRequestGet({ env }) {
   const c = configured(env);
   return json({ ok: c.ok, provider: c.p });
 }
 
 export async function onRequestPost({ request, env }) {
-  const c = configured(env);
-  if (!c.ok) return json({ error: "not_configured" }, 503);
-
   // same-site only
   const origin = request.headers.get("origin");
   if (origin && origin !== new URL(request.url).origin && !origin.startsWith("chrome-extension://")) return json({ error: "forbidden" }, 403);
@@ -93,7 +58,8 @@ export async function onRequestPost({ request, env }) {
   if (jd.trim().length < 80) return json({ error: "jd_required" }, 400);
 
   try {
-    const text = await callModel(c.p, c.key, env, buildPrompt(url, jd));
+    const u = await getUser(request, env);
+    const text = await ai(env, u ? u.id : "ip:" + ip, buildPrompt(url, jd));
     const m = text.match(/\{[\s\S]*\}/);
     const j = JSON.parse(m ? m[0] : "{}");
     const s = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
@@ -102,6 +68,6 @@ export async function onRequestPost({ request, env }) {
       points: Array.isArray(j.points) ? j.points.slice(0, 3).map((x) => s(x, 240)) : [],
     });
   } catch (e) {
-    return json({ error: "ai_failed" }, 502);
+    return aiFail(e, json);
   }
 }

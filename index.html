@@ -658,7 +658,7 @@ const KI={assessment:"📝",applied:"📨",wrote:"✍️",jd:"📄",status:"🔁
 const ymd=t=>new Date(t).toLocaleDateString("en-CA");
 function timeline(a){
   const ev=[],at=(d,o=0)=>d?new Date(d+"T12:00:00").getTime()+o:(a.created||Date.now());
-  ev.push({id:"d-applied",t:at(a.applied),type:"applied",title:"you applied"+(a.platform?" via "+a.platform:""),detail:[a.role,a.location].filter(Boolean).join(" · "),src:"you"});
+  if(!(a.events||[]).some(e=>e.type==="applied"))ev.push({id:"d-applied",t:at(a.applied),type:"applied",title:"you applied"+(a.platform?" via "+a.platform:""),detail:[a.role,a.location].filter(Boolean).join(" · "),src:"you"});
   if(a.wrote)ev.push({id:"d-wrote",t:at(a.applied,1),type:"wrote",title:"what you wrote when applying",text:a.wrote,src:"you"});
   if(a.jd||a.url)ev.push({id:"d-jd",t:at(a.applied,2),type:"jd",title:a.jd?"JD saved. you can't get caught blank":"job link saved",detail:a.summary||"",src:"you"});
   const st=a.events||[];st.forEach(e=>ev.push(e));

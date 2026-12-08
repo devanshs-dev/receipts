@@ -952,7 +952,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 </div>
 
 <div class="ov" id="tourOv" role="dialog" aria-modal="true" aria-label="Quick tour"><div class="tour"><div class="tslot"></div><div class="tpap" id="tPap"></div><div class="tnav"><button id="tBack" type="button">back</button><div class="tdots" id="tDots"></div><button class="btn y" id="tNext" type="button">next</button></div><button class="tskip" id="tSkip" type="button">skip the tour</button></div></div>
-<div class="ov" id="gwOv" role="dialog" aria-modal="true" aria-labelledby="gwT"><div class="sheet" style="max-width:460px"><h2 id="gwT">gmail sync is invite-only (for now)</h2><p class="sub">Google is still reviewing receipts., so only people on the tester list can connect Gmail. if you're not on it, Google shows an "access blocked" page. nothing breaks, it just won't connect.</p><p class="sub">want in? email <b>devanshkills@gmail.com</b> from your Gmail and you'll get added. until then, the capture button does the same job.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn y" id="gwGo" type="button">I'm on the list, connect</button><button class="btn pl" id="gwCap" type="button">use capture instead</button></div></div></div>
+<div class="ov" id="gwOv" role="dialog" aria-modal="true" aria-labelledby="gwT"><div class="sheet" style="max-width:460px"><h2 id="gwT">gmail sync is in early access</h2><p class="sub">Google is still reviewing receipts. so it shows a <b>"Google hasn't verified this app"</b> screen. that's expected. tap <b>Advanced</b>, then <b>Continue</b>. we only read job emails to update your receipts.</p><p class="sub">early access is limited to the first 100 people. if it doesn't work for you, the capture button does the same job.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn y" id="gwGo" type="button">connect Gmail</button><button class="btn pl" id="gwCap" type="button">use capture instead</button></div></div></div></div>
 <div class="ov" id="formOv" role="dialog" aria-modal="true" aria-labelledby="fTitle">
   <form class="sheet" id="form">
     <h2 id="fTitle">print a new receipt</h2>
@@ -2072,7 +2072,7 @@ items=loadLocal();setWhere();render();
       if(qp.get("share")){const su=qp.get("url")||((qp.get("text")||"").match(URLR)||[""])[0];history.replaceState(null,"","/");if(su)setTimeout(()=>capLink(su+" "+(qp.get("title")||"")),700)}
       const gp=new URLSearchParams(location.search).get("gmail");
       if(gp)history.replaceState(null,"","/");
-      if(gp==="failed")toast("Gmail didn't connect. it's invite-only for now, so use the capture button meanwhile");
+      if(gp==="failed")toast("Gmail didn't connect. try again, or use the capture button meanwhile");
       if(gConn){
         if(gp==="connected"){toast("Gmail connected. pulling your applications…");gmailSync(true,false)}
         else if(!lastSync())gmailSync(true,true);
